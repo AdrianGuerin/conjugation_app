@@ -400,34 +400,37 @@ footer {
 
 footer a { color: var(--accent); }
 
-/* On a phone with the keyboard up (see keyboard.js), drop the top bar and
-   footer and tighten the spacing so the verb header, tense card, input and
-   Check button all fit in the small strip above the keyboard. */
+/* On a phone during a drill (see keyboard.js), drop the top bar and footer and
+   tighten the spacing so the verb header, tense card, input and Check button
+   all fit in the small strip above the keyboard. */
 @media (max-width: 600px) {
-  .kb-open .topbar,
-  .kb-open footer {
+  .compact .topbar,
+  .compact footer {
     display: none;
   }
-  .kb-open main#app {
-    padding-top: 3.5rem;
+  .compact main#app {
+    padding-top: 5rem; /* room for the Correct/Not quite banner above the header */
     padding-bottom: 0.5rem;
   }
-  .kb-open .stage {
+  .compact .feedback {
+    padding: 0.5rem 1rem;
+  }
+  .compact .stage {
     gap: 0.6rem;
   }
-  .kb-open .card {
+  .compact .card {
     padding: 0.9rem 1.25rem;
   }
-  .kb-open #tenseLabel {
+  .compact #tenseLabel {
     margin-bottom: 0.6rem;
   }
-  .kb-open #answerForm {
+  .compact #answerForm {
     gap: 0.5rem;
   }
-  .kb-open #answerInput {
+  .compact #answerInput {
     padding: 0.5rem 0.75rem;
   }
-  .kb-open button.primary {
+  .compact button.primary {
     padding: 0.55rem 1.5rem;
   }
 }
