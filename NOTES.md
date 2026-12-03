@@ -263,3 +263,27 @@ reference only, not bulk-usable): the Académie française data
 Verbes Français" (LVF) lexicon — the latter classifies verbs by conjugation group
 and auxiliary (avoir/être) but doesn't store actual conjugated forms, so it could
 only ever cross-check the être-verb list, not spelling.
+
+## Parked UI ideas
+
+### Smoother tense-to-tense transitions (not built; decide later)
+
+Today each tense takes two actions: Check, then Next. Options discussed:
+
+1. **Auto-advance after a correct answer** (~0.8s, wrong answers still wait).
+2. **Check as you type**: exact match (including accents) counts as correct
+   immediately. Riskiest for feel; accent-lenient answers still need Enter.
+3. **Keep the keyboard open between tenses**: stop the Check button taking focus
+   from the input (Android closes the keyboard on the tap and reopens it for
+   the next tense). Small, safe, helps with everything else.
+4. **Wrong answers move on by themselves** (~2.5s or any key). Hands-free, but
+   the correction can be missed.
+5. **Options setting** "Auto-advance: Off / Correct only / Always" in the ⚙
+   popup, so manual pacing stays available. Optional thin timer bar on the card
+   during the delay.
+
+Recommendation when revisited: 3 + 1, "Correct only" on by default, with the
+Options toggle. Leave 2 for later.
+
+Also parked: tense-selection menu in Options; re-adding Italian gap verbs via
+Morph-it; deeper homograph audit for Spanish/French ranking; Lexique383 license.

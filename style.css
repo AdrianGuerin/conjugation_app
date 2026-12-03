@@ -363,7 +363,9 @@ button.primary:active { transform: translateY(0); }
 
 .dot.done-correct { background: var(--good); }
 .dot.done-incorrect { background: var(--bad); }
-.dot.current { background: var(--accent); }
+/* Neutral (not the orange accent, which reads as "wrong" next to the green and
+   red result dots). */
+.dot.current { background: var(--ink); transform: scale(1.25); }
 
 .hidden { display: none !important; }
 
