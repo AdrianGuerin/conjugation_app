@@ -399,3 +399,35 @@ footer {
 }
 
 footer a { color: var(--accent); }
+
+/* On a phone with the keyboard up (see keyboard.js), drop the top bar and
+   footer and tighten the spacing so the verb header, tense card, input and
+   Check button all fit in the small strip above the keyboard. */
+@media (max-width: 600px) {
+  .kb-open .topbar,
+  .kb-open footer {
+    display: none;
+  }
+  .kb-open main#app {
+    padding-top: 3.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .kb-open .stage {
+    gap: 0.6rem;
+  }
+  .kb-open .card {
+    padding: 0.9rem 1.25rem;
+  }
+  .kb-open #tenseLabel {
+    margin-bottom: 0.6rem;
+  }
+  .kb-open #answerForm {
+    gap: 0.5rem;
+  }
+  .kb-open #answerInput {
+    padding: 0.5rem 0.75rem;
+  }
+  .kb-open button.primary {
+    padding: 0.55rem 1.5rem;
+  }
+}
