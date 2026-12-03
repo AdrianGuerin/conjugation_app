@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coniuga — Italian Verb Drill</title>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -30,6 +31,8 @@
           <!-- Future: tense-selection checkboxes go here. -->
         </div>
       </div>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light/dark mode"></button>
+      <a id="coffeeBtn" class="icon-btn" href="https://buy.stripe.com/6oUfZh4BE1GLgis46DgA801" target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee (opens Stripe)">☕</a>
       <span id="streak" class="streak" title="Current correct streak">🔥 0</span>
     </div>
   </header>
@@ -71,7 +74,7 @@
   </main>
 
   <footer>
-    <p class="muted small">Data: Verbiste (GPL-2.0), forms computed from radical+template rules · Progress saved in this browser only</p>
+    <p class="muted small">Data: Verbiste (GPL-2.0), forms computed from radical+template rules · Progress saved in this browser only · <a href="https://buy.stripe.com/6oUfZh4BE1GLgis46DgA801" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
   </footer>
 
 <script src="app.italian.js"></script>

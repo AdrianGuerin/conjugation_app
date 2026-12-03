@@ -12,8 +12,25 @@
   --shadow: 0 1px 2px rgba(40,30,20,0.06), 0 8px 24px rgba(40,30,20,0.06);
 }
 
+/* Dark palette, used when the toggle is set to dark (theme.js sets data-theme),
+   or when nothing is saved and the device is in dark mode. Keep both blocks identical. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1815;
+  --card: #262019;
+  --ink: #f1ebe2;
+  --muted: #a89a89;
+  --accent: #e08a5c;
+  --accent-ink: #221a12;
+  --good: #6fbf8b;
+  --bad: #e0725c;
+  --border: #3a3128;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.3);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #1c1815;
     --card: #262019;
     --ink: #f1ebe2;
@@ -354,3 +371,31 @@ footer {
   text-align: center;
   padding: 1rem;
 }
+
+/* Theme toggle and tip link: fixed-size round buttons next to Options, so
+   swapping ☀ / ☾ (different glyph widths) never shifts the top bar. */
+.icon-btn {
+  width: 2.1rem;
+  height: 1.9rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex: none;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+footer a { color: var(--accent); }

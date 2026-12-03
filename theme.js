@@ -1,0 +1,51 @@
+// Light/dark mode toggle, shared by index.html, index.fr.html and index.it.html.
+// Loaded in <head> so a saved choice applies before the page paints.
+//
+// No saved choice = follow the device. Toggling to the opposite of the
+// device's mode saves an override; toggling back to match the device clears
+// it again, so there's no separate "match device" setting to manage.
+(function () {
+  var KEY = 'conjuga_theme_v1';
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var override = null; // 'light' | 'dark' | null
+
+  try {
+    var t = localStorage.getItem(KEY);
+    if (t === 'light' || t === 'dark') override = t;
+  } catch (e) {
+    // localStorage can be blocked on file:// pages; the toggle still works per visit.
+  }
+
+  function isDark() {
+    return override ? override === 'dark' : mq.matches;
+  }
+
+  function apply() {
+    if (override) document.documentElement.setAttribute('data-theme', override);
+    else document.documentElement.removeAttribute('data-theme');
+    var btn = document.getElementById('themeBtn');
+    if (!btn) return;
+    var dark = isDark();
+    btn.textContent = dark ? '☀' : '☾'; // ☀ / ☾
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.setAttribute('aria-label', btn.title);
+  }
+
+  apply();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('themeBtn');
+    if (!btn) return;
+    apply();
+    btn.addEventListener('click', function () {
+      var wantDark = !isDark();
+      override = wantDark === mq.matches ? null : wantDark ? 'dark' : 'light';
+      try {
+        if (override) localStorage.setItem(KEY, override);
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+    });
+    mq.addEventListener('change', apply);
+  });
+})();
