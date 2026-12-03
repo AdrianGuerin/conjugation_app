@@ -3,7 +3,7 @@
 // Phone browsers scroll the page to keep a focused input visible above the
 // on-screen keyboard, which used to push the verb/pronoun header off the top.
 // So while a drill is in progress we set a `compact` class on <html>;
-// style.css uses it (on small screens only) to hide the top bar and footer and
+// style.css uses it (on small screens only) to hide the footer and
 // tighten the spacing, so everything fits above the keyboard. The class stays
 // on for the whole drill -- not just while the keyboard is up -- so the layout
 // doesn't flip back and forth when the keyboard closes after "Check".
