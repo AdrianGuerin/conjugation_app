@@ -287,3 +287,17 @@ Options toggle. Leave 2 for later.
 
 Also parked: tense-selection menu in Options; re-adding Italian gap verbs via
 Morph-it; deeper homograph audit for Spanish/French ranking; Lexique383 license.
+
+## First-run tutorial
+
+`tour.js` + `tour.css` are a self-contained guided-tour engine (no dependencies,
+nothing app-specific; reads the host app's CSS variables with fallbacks).
+`tour-steps.js` holds the Conjuga/Conjugue/Coniuga steps (wording adapts to
+language and phone vs desktop) and triggers: it auto-runs once per browser
+(`localStorage` key `conjuga_tour_v1`, shared by the three pages) and can be
+replayed from ⚙ → "Show tutorial". If storage is unavailable it doesn't auto-run.
+To reuse in another app: copy `tour.js`/`tour.css`, write a steps file
+(`{target, title, text}`; no target = centered card), call
+`Tour.autoStart('<unique key>', steps)`, and add a replay button that calls
+`Tour.start(steps)`. While the tour is open it captures Enter/Esc/arrow keys so
+the app's own key handlers don't fire.
