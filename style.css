@@ -822,3 +822,154 @@ button.secondary:hover {
     display: none;
   }
 }
+
+/* ---- 📖 practice menu: phone layout, pronoun chip ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ds-chip:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+
+.ds-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.topbar {
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  /* On a phone the practice menu spans the screen under the top bar instead
+     of hanging off the book button. */
+  .options-wrap {
+    position: static;
+  }
+  .options-panel {
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    top: 100%;
+  }
+}
+
+/* ---- Settings, Stats and What's new dialogs (same look as Repaso's) ---- */
+dialog {
+  width: min(520px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+dialog::backdrop { background: rgba(20, 14, 10, 0.45); }
+dialog h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+dialog form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* Title bar stays in view while the dialog scrolls; its X closes it. */
+.dialog-head {
+  position: sticky; top: -1.5rem; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  margin: -1.5rem -1.5rem 0; padding: 1.1rem 1.5rem 0.6rem;
+  background: var(--card); border-bottom: 1px solid var(--border);
+}
+.dialog-head h2 { margin: 0; }
+.close-x {
+  width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--border);
+  background: transparent; color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.close-x:hover { color: var(--accent); border-color: var(--accent); }
+
+dialog fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem 1rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+dialog legend { font-weight: 600; padding: 0 0.35rem; }
+dialog fieldset p { margin: 0; }
+
+.check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; cursor: pointer; }
+.check input { accent-color: var(--accent); }
+dialog .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.pill {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.pill:disabled { opacity: 0.5; cursor: default; }
+a.pill { text-decoration: none; display: inline-flex; align-items: center; }
+.file-pill { display: inline-flex; align-items: center; }
+.dialog-actions { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin-top: 0.25rem; }
+dialog a { color: var(--accent); }
+
+dialog.sheet {
+  margin: auto auto 0;
+  width: min(560px, 100vw);
+  max-width: 100vw;
+  border-radius: 18px 18px 0 0;
+  border-bottom: 0;
+  padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+dialog.sheet[open] { animation: sheet-up 0.22s ease-out; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { dialog.sheet[open] { animation: none; } }
+dialog.sheet form { gap: 0.9rem; }
+dialog.sheet h2 { margin: 0; font-size: 1.1rem; }
+.grab { width: 40px; height: 4px; border-radius: 2px; background: var(--border); margin: 0 auto; }
+dialog.sheet button.primary { width: 100%; }
+.news { max-height: 55vh; overflow-y: auto; }
+.news h3 { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.news ul { margin: 0 0 1rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; line-height: 1.45; }
+
+/* ---- Stats ---- */
+.st-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.st-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.25rem;
+  text-align: center;
+}
+.st-tile b { display: block; font-size: 1.25rem; }
+.st-tile span { font-size: 0.72rem; color: var(--muted); }
+.st-bar { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; }
+.st-bar .st-name { width: 6.5rem; flex: none; }
+.st-bar .st-track { flex: 1; height: 0.6rem; background: var(--border); border-radius: 0.3rem; overflow: hidden; }
+.st-bar .st-fill { display: block; height: 100%; background: var(--good, #2f7d4f); }
+.st-bar .st-fill.mid { background: #d9902f; }
+.st-bar .st-fill.low { background: var(--bad, #c1402e); }
+.st-bar .st-val { width: 4.2rem; flex: none; text-align: right; color: var(--muted); }
+.st-sep { border: 0; border-top: 1px solid var(--border); margin: 0.2rem 0; width: 100%; }
+.st-verb {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%;
+  padding: 0.4rem 0; font: inherit; font-size: 0.9rem; text-align: left; color: var(--ink);
+  background: none; border: 0; border-top: 1px solid var(--border); cursor: pointer;
+}
+.st-verb:first-of-type { border-top: 0; }
+.st-verb:hover b { color: var(--accent); }
+.st-verb .st-en { flex: 1; color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-verb .st-val { color: var(--bad, #c1402e); font-weight: 600; }

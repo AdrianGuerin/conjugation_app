@@ -333,3 +333,11 @@ se lever, sedersi...); the reflexive ones are not drilled.
   appeler, répéter, nettoyer). Third-group -ir/-oir and the rest are irregular.
 - Impersonal Spanish `ocurrir` has no yo/tú/nosotros forms; the drill now only offers
   pronouns the verb has (before, asking for e.g. its yo form had no answer to check against).
+
+## Review, stats and settings
+
+- `progress.js` keeps per-language progress in localStorage (`<prefix>_progress_v1`): days practiced, per-step and per-verb right/wrong counts, the to-review list (verb -> missed tenses) and a reviewed counter. The in-session repeat queue (after 4, then 12 other verbs) is memory only.
+- Top bar: language, 📖 (what to practice this session: verbs, tenses, pronouns, strict accents), streak, light/dark, coffee, ⚙ Settings.
+- ⚙ Settings (`settings.js`) copies Repaso's layout: Progress (Stats), Appearance, Your data (backup file of the `conjuga*`, `conjugue*`, `coniuga*`, `verb_tier`, `drill_*` keys), Support, Help (tutorial, What's new, version).
+- `stats.js`: tiles, coverage, accuracy by tense and verb type (regular/irregular, then the language's endings), hardest verbs (4+ answers; tap to practice), reset.
+- Release routine: add a dated entry at the top of `whatsnew.js` and bump its `version`.

@@ -31,6 +31,21 @@
     btn.setAttribute('aria-label', btn.title);
   }
 
+  // Used by the Settings dialog: 'system' (match device), 'light' or 'dark'.
+  window.ConjugaTheme = {
+    get: function () {
+      return override || 'system';
+    },
+    set: function (v) {
+      override = v === 'light' || v === 'dark' ? v : null;
+      try {
+        if (override) localStorage.setItem(KEY, override);
+        else localStorage.removeItem(KEY);
+      } catch (e) {}
+      apply();
+    }
+  };
+
   apply();
 
   document.addEventListener('DOMContentLoaded', function () {

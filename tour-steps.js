@@ -24,18 +24,17 @@
 
     var optionBits = [
       'choose your verbs (Top 20, 50, 100 or the Essentials list, and all, regular only or irregular only)',
-      'pick which tenses to practise'
+      'pick which tenses to practice'
     ];
     if (hasVosotros) optionBits.push('include or skip vosotros');
     optionBits.push('require exact accents');
-    var optionsText =
-      'Here you can ' + optionBits.join(', ') + '. You can also replay this tutorial from here.';
+    var optionsText = 'Here you can ' + optionBits.join(', ') + '.';
 
     return [
       {
         title: 'Welcome to ' + appName + '!',
         text:
-          'Practise verb conjugations until they stick. You get a verb and a pronoun, ' +
+          'Practice verb conjugations until they stick. You get a verb and a pronoun, ' +
           'then type its form in each tense. This quick tour shows you around.'
       },
       {
@@ -60,17 +59,12 @@
         text: isPhone()
           ? 'Switch between Spanish, French and Italian here.'
           : 'Switch language here. Point at a language to also pick how many of the most ' +
-            'common verbs to practise: top 20, 50, 100 or the Essentials list.'
+            'common verbs to practice: top 20, 50, 100 or the Essentials list.'
       },
       {
         target: '#optionsToggle',
-        title: 'Options',
+        title: 'What to practice',
         text: optionsText
-      },
-      {
-        target: '#themeBtn',
-        title: 'Light or dark',
-        text: 'Switch between light and dark mode. It follows your device until you change it.'
       },
       {
         target: '#streak',
@@ -78,13 +72,23 @@
         text: 'How many answers in a row you have got right.'
       },
       {
+        target: '#themeBtn',
+        title: 'Light or dark',
+        text: 'Switch between light and dark mode. It follows your device until you change it.'
+      },
+      {
         target: '#coffeeBtn',
         title: 'Enjoying it?',
         text: 'If this is useful to you, you can buy me a coffee. Totally optional!'
       },
       {
+        target: '#settingsBtn',
+        title: 'Settings',
+        text: 'Your stats (days practiced, accuracy, hardest verbs), light or dark, a backup file, what is new, and this tutorial again.'
+      },
+      {
         title: "You're all set",
-        text: 'Press Start drilling to begin. You can replay this tour any time from Options.'
+        text: 'Press Start drilling to begin. You can replay this tour any time from Settings.'
       }
     ];
   }
@@ -94,18 +98,12 @@
     else fn();
   }
 
+  // Settings -> Help -> Show tutorial.
+  window.startTour = function () {
+    Tour.start(buildSteps());
+  };
+
   ready(function () {
-    // Manual replay from the Options popup.
-    var btn = document.getElementById('tourBtn');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        var panel = document.getElementById('optionsPanel');
-        var toggle = document.getElementById('optionsToggle');
-        if (panel) panel.classList.add('hidden');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
-        Tour.start(buildSteps());
-      });
-    }
     // First visit: show it once the page has settled.
     Tour.autoStart(KEY, buildSteps(), 800);
   });

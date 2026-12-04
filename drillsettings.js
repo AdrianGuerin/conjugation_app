@@ -1,4 +1,4 @@
-// Drill settings shared by all three language pages: which verbs to practise
+// Drill settings shared by all three language pages: which verbs to practice
 // (Top 20/50/100 or Essentials, and all / regular only / irregular only) and
 // which tenses to include. It builds the "Verbs" and "Tenses" sections of the
 // Options popup and answers two questions for the app code:
@@ -182,7 +182,7 @@
     var tchips = el('div', 'ds-chips');
     function toggleChip(chip, isOn, flip) {
       chip.addEventListener('click', function () {
-        // Keep at least one thing to practise.
+        // Keep at least one thing to practice.
         if (isOn() && stepCount() === 1) return;
         flip();
         saveTenses();

@@ -1,7 +1,7 @@
 // What the drill remembers about how you are doing, shared by all three pages.
 //
 //   Progress.init(prefix)        prefix is per language, e.g. "conjuga"
-//   Progress.record(step, ok)    one answer; step is a tense name, "gerund" or "participle"
+//   Progress.record(step, ok, verb)  one answer; step is a tense name, "gerund" or "participle"
 //   Progress.roundDone(verb, missed, kind, repeatStage)
 //   Progress.takeRepeat(pool, prev)  a missed verb that is due to come back, or null
 //   Progress.reviewList() / reviewCount() / hasReview(verb) / reviewSteps(verb)
@@ -17,7 +17,7 @@
 // Everything is kept in this browser only (localStorage), per language.
 (function () {
   var key = null;
-  var data = { days: {}, steps: {}, review: {}, reviewed: 0 };
+  var data = { days: {}, steps: {}, verbs: {}, review: {}, reviewed: 0 };
   var queue = []; // { verb, gap, stage }
 
   var GAP_FIRST = 5;  // next pick that is 5th from now = 4 other verbs between
@@ -29,6 +29,7 @@
       if (saved && typeof saved === 'object') {
         data.days = saved.days || {};
         data.steps = saved.steps || {};
+        data.verbs = saved.verbs || {};
         data.review = saved.review || {};
         data.reviewed = saved.reviewed || 0;
       }
@@ -48,12 +49,16 @@
     load();
   }
 
-  // One answer: feeds the per-tense accuracy and the days-practised count.
-  function record(step, ok) {
+  // One answer: feeds the per-tense accuracy and the days-practiced count.
+  function record(step, ok, verb) {
     var t = today();
     data.days[t] = (data.days[t] || 0) + 1;
     var s = data.steps[step] || (data.steps[step] = { c: 0, i: 0 });
     if (ok) s.c++; else s.i++;
+    if (verb) {
+      var v = data.verbs[verb] || (data.verbs[verb] = { c: 0, i: 0 });
+      if (ok) v.c++; else v.i++;
+    }
     save();
   }
 
@@ -102,6 +107,12 @@
     return null;
   }
 
+  function reset() {
+    data = { days: {}, steps: {}, verbs: {}, review: {}, reviewed: 0 };
+    queue = [];
+    save();
+  }
+
   function reviewList() { return Object.keys(data.review); }
   function reviewCount() { return Object.keys(data.review).length; }
   function hasReview(verb) { return Object.prototype.hasOwnProperty.call(data.review, verb); }
@@ -109,6 +120,7 @@
 
   window.Progress = {
     init: init,
+    reset: reset,
     record: record,
     roundDone: roundDone,
     takeRepeat: takeRepeat,

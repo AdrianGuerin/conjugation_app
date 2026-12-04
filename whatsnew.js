@@ -1,0 +1,26 @@
+// What's new, newest first. Add an entry at the top for each release, and bump
+// `version` (shown under Settings -> Help). Dates are written the way people say them.
+window.WHATS_NEW = {
+  version: '1.1',
+  entries: [
+    {
+      date: '4 December 2026',
+      items: [
+        'New <strong>Settings</strong> (⚙) with <strong>Stats</strong>, light/dark choice, a backup file, this list and the tutorial.',
+        'The 📖 button now holds what to practice this session: verbs, tenses, vosotros and strict accents.',
+        '<strong>Stats</strong>: days practiced, accuracy by tense and verb type, coverage of each verb list, and your hardest verbs (tap one to practice it).',
+        '<strong>Download backup</strong> and <strong>Restore from file</strong> keep your progress when you change device or browser.'
+      ]
+    },
+    {
+      date: '3 December 2026',
+      items: [
+        '<strong>Review</strong>: missed verbs go on a to-review list and come back later in the same session. <strong>Retry missed</strong> repeats just what you got wrong.',
+        '<strong>Essentials</strong> verb list, and a <strong>Regular / Irregular</strong> filter to drill only irregular verbs.',
+        '<strong>Tense chooser</strong>: practice only the tenses you pick.',
+        '<strong>Next verb</strong> starts the next verb straight away.',
+        'A first-run tutorial.'
+      ]
+    }
+  ]
+};

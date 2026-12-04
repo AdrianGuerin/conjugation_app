@@ -201,12 +201,14 @@ function nextReviewVerb() {
 }
 
 // Returns false when a review pass has just ended (the results card is showing).
-function prepareRound() {
+function prepareRound(forced) {
   const prevVerb = round ? round.verb.infinitive : null;
   let verb;
   let kind = "normal";
   let repeatStage;
-  if (isReview()) {
+  if (forced) {
+    verb = forced;
+  } else if (isReview()) {
     verb = nextReviewVerb();
     if (!verb) {
       finishReviewPass();
@@ -359,7 +361,7 @@ function submitAnswer() {
   const result = checkAnswer(els.answerInput.value, correctForm, strict);
 
   recordResult(round.verb.infinitive, result.correct);
-  Progress.record(stepKey(step), result.correct);
+  Progress.record(stepKey(step), result.correct, round.verb.infinitive);
   if (!result.correct) round.missed.push(stepKey(step));
   setStreak(result.correct ? getStreak() + 1 : 0);
 
@@ -457,6 +459,18 @@ function startReview() {
 }
 els.reviewBtn.addEventListener("click", startReview);
 els.retryBtn.addEventListener("click", retryMissed);
+
+// Stats -> "Hardest verbs": practice that verb now, leaving any review pass.
+function practiceVerb(inf) {
+  const v = allVerbs.find((x) => x.infinitive === inf);
+  if (!v) return;
+  if (isReview()) {
+    els.verbListSize.value = (reviewPass && reviewPass.prevTier) || lastTier;
+    els.verbListSize.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  prepareRound(v);
+  startRound();
+}
 
 els.startRoundBtn.addEventListener("click", startRound);
 // "Next verb" goes straight into the next round; only the very first verb waits
@@ -562,6 +576,27 @@ function initWithData(data) {
     getVerbs: () => allVerbs,
     onChange: (kind) => {
       if (kind === "verbs") refreshPool();
+    },
+  });
+  Stats.init({
+    getVerbs: () => allVerbs,
+    tenses: ACTIVE_TENSES.map((t) => ({ key: t, label: t })).concat(
+      EXTRA_FORMS.map((e) => ({ key: e.key, label: e.label }))
+    ),
+    endings: [
+      { label: "-er verbs", re: /er$/ },
+      { label: "-ir verbs", re: /(^|[^o])ir$/ },
+      { label: "-re verbs", re: /re$/ },
+      { label: "-oir verbs", re: /oir$/ },
+    ],
+    practice: practiceVerb,
+    onReset: () => {
+      if (isReview()) {
+        els.verbListSize.value = (reviewPass && reviewPass.prevTier) || lastTier;
+        els.verbListSize.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      DrillSettings.refresh();
+      updateReviewBanner();
     },
   });
   applyTierSize();
