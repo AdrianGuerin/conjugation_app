@@ -196,6 +196,20 @@
     });
     form.appendChild(data);
 
+    // Support
+    var sup = fieldset('Support ' + cfg.appName);
+    sup.appendChild(
+      el('p', 'muted small', cfg.appName + ' is free. If it helps you practice, you can leave a tip of any amount. Payment is handled by Stripe.')
+    );
+    var srow = el('div', 'row');
+    var coffee = el('a', 'pill', '☕ Buy me a coffee');
+    coffee.href = cfg.coffeeUrl;
+    coffee.target = '_blank';
+    coffee.rel = 'noopener';
+    srow.appendChild(coffee);
+    sup.appendChild(srow);
+    form.appendChild(sup);
+
     // Help
     var help = fieldset('Help');
     var hrow = el('div', 'row');
@@ -247,7 +261,7 @@
     };
   }
 
-  // cfg: { appName }
+  // cfg: { appName, coffeeUrl }
   window.Settings = {
     init: function (cfg) {
       var ui = build(cfg);
@@ -263,9 +277,11 @@
   };
 
   function auto() {
+    var coffee = document.getElementById('coffeeBtn');
     var title = document.querySelector('.topbar h1');
     window.Settings.init({
-      appName: title ? title.textContent : 'This app'
+      appName: title ? title.textContent : 'This app',
+      coffeeUrl: coffee ? coffee.href : '#'
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto);
