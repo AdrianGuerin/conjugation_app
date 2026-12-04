@@ -308,9 +308,13 @@ function finishRound() {
 }
 
 els.startRoundBtn.addEventListener("click", startRound);
-els.nextRoundBtn.addEventListener("click", () => {
+// "Next verb" goes straight into the next round; only the very first verb waits
+// behind the "Start drilling" button.
+function nextVerb() {
   prepareRound();
-});
+  startRound();
+}
+els.nextRoundBtn.addEventListener("click", nextVerb);
 
 // Neither button lives in a form, so Enter doesn't reach them by default.
 // preventDefault() here also stops a focused button's own native Enter->click
@@ -328,7 +332,7 @@ document.addEventListener("keydown", (e) => {
     startRound();
   } else if (!els.roundSummary.classList.contains("hidden")) {
     e.preventDefault();
-    prepareRound();
+    nextVerb();
   }
 });
 
