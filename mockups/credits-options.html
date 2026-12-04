@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data & credits — options for Conjuga and Repaso</title>
+<!--
+  Each phone is an iframe that loads the app's own stylesheet and copies its real
+  markup (Settings dialog, What's new sheet, top bar, footer), so what you see is
+  the apps' actual style. Conjuga uses ../style.css; Repaso uses repaso-style.css,
+  a copy of Better Flash Cards/style.css taken 2026-12-04.
+-->
+<style>
+  body { margin: 0; padding: 20px; font-family: system-ui, sans-serif; background: #e9e3d9; color: #2a2420; }
+  h1 { font-size: 20px; margin: 0 0 4px; text-align: center; }
+  .intro { max-width: 760px; margin: 0 auto 20px; font-size: 13.5px; color: #6f665c; text-align: center; line-height: 1.45; }
+  .opt { background: #f6f2ec; border-radius: 14px; padding: 16px; margin: 0 auto 22px; max-width: 1220px; }
+  .opt.rec { outline: 2px solid #c1502e; }
+  .opt h2 { font-size: 17px; margin: 0 0 3px; }
+  .opt > p { font-size: 13px; color: #6f665c; margin: 0 0 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; }
+  figure { margin: 0; width: 375px; }
+  figcaption { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a8076; margin: 0 0 5px; }
+  iframe { width: 375px; height: 700px; border: 1px solid #d9d0c4; border-radius: 18px; background: #fff; display: block; }
+  .note { font-size: 12px; color: #6f665c; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<h1>Data &amp; credits: where should the sources live?</h1>
+<p class="intro">Built from each app's own stylesheet and Settings / What's new markup. A dashed outline marks what's new. The sources are corrected: Italian is Morph-it!, licences are named, and the lists that set verb order are credited.</p>
+
+<div class="opt">
+  <h2>1 · A section in Settings</h2>
+  <p>A "Data &amp; credits" section at the end of Settings. The Data note leaves Conjuga's front page.</p>
+  <div class="row" id="opt1"></div>
+</div>
+
+<div class="opt">
+  <h2>2 · A "Data &amp; credits" link at the bottom of the front page</h2>
+  <p>The footer keeps one short line. The link opens a sheet built like What's new.</p>
+  <div class="row" id="opt2"></div>
+</div>
+
+<div class="opt rec">
+  <h2>3 · Both: one sheet, two ways in (recommended)</h2>
+  <p>The sheet from option 2, opened from the footer link and from a third button in Settings → Help.</p>
+  <div class="row" id="opt3"></div>
+</div>
+
+<div class="opt">
+  <h2>4 · Add-on for Repaso: the source under each Library deck</h2>
+  <p>Goes with any option above. Each deck file already includes its source and licence.</p>
+  <div class="row" id="opt4"></div>
+</div>
+
+<script>
+// ---------- shared pieces ----------
+const HL = 'style="outline:2px dashed #c1502e;outline-offset:3px;border-radius:6px"';
+
+const CONJUGA = {
+  css: '../style.css',
+  header: `<header class="topbar">
+    <h1>Conjuga</h1>
+    <div class="topbar-controls">
+      <select class="lang-switch" aria-label="Language"><option selected>🇪🇸 Español</option></select>
+      <select class="tier-select" aria-label="Verb list size"><option selected>Top 50 verbs</option></select>
+      <div class="options-wrap"><button type="button" class="options-toggle icon-btn">&#128214;</button></div>
+      <span class="streak">&#128293; 0</span>
+      <button type="button" class="icon-btn">☾</button>
+      <a class="icon-btn" href="#">&#9749;</a>
+      <button type="button" class="icon-btn">&#9881;</button>
+    </div>
+  </header>`,
+  main: `<main id="app"><div class="stage">
+    <div class="session-header"><div class="header-main"><span id="headerVerb">poder</span> <span class="header-dot">·</span> <span id="headerPronoun">ellos / ellas / ustedes</span></div>
+    <div class="header-english muted">to be able, can</div></div>
+    <div class="card-wrap"><section class="card"><p class="eyebrow">Ready?</p><button class="primary">Start drilling</button></section></div>
+  </div></main>`,
+  footerNow: `<footer><p class="muted small">Data: Jehle Spanish Verb Database · Progress saved in this browser only · <a href="#">☕ Buy me a coffee</a></p></footer>`,
+  footerPlain: `<footer><p class="muted small">Progress saved in this browser only · <a href="#">☕ Buy me a coffee</a></p></footer>`,
+  footerLink: `<footer><p class="muted small">Progress saved in this browser only · <a href="#" ${HL}>Data &amp; credits</a> · <a href="#">☕ Buy me a coffee</a></p></footer>`,
+  settingsTop: `<div class="dialog-head"><h2>Settings</h2><button class="close-x" type="button">✕</button></div>
+    <fieldset><legend>Progress</legend><div class="row"><button class="pill" type="button">📊 Stats</button></div></fieldset>
+    <fieldset><legend>Appearance</legend><label class="check"><input type="radio" name="t" checked> Match device</label><label class="check"><input type="radio" name="t"> Light</label><label class="check"><input type="radio" name="t"> Dark</label></fieldset>
+    <fieldset><legend>Your data</legend><p class="muted small">Your progress and choices live in this browser only. Save a backup file to move them to another device or browser.</p><div class="row"><button class="pill" type="button">Download backup</button><span class="pill">Restore from file</span></div></fieldset>
+    <fieldset><legend>Support Conjuga</legend><p class="muted small">Conjuga is free. If it helps you practice, you can leave a tip of any amount. Payment is handled by Stripe.</p><div class="row"><a class="pill" href="#">☕ Buy me a coffee</a></div></fieldset>`,
+  version: '1.1',
+  creditsSection: `<p class="muted small"><strong>Spanish</strong>: conjugations and meanings from <a href="#">Fred Jehle's Spanish Verb Database</a> (CC BY-NC-SA 3.0).</p>
+    <p class="muted small"><strong>French</strong>: <a href="#">Verbiste</a> via conjugation-fr (GPL-2.0), checked against Lefff.</p>
+    <p class="muted small"><strong>Italian</strong>: <a href="#">Morph-it!</a> (CC BY-SA 2.0 / LGPL).</p>
+    <p class="muted small"><strong>Verb order</strong>: <a href="#">FrequencyWords</a> (CC BY-SA 4.0) for Spanish and French, <a href="#">LeFFI</a> (CC BY-SA 4.0) for Italian.</p>`,
+  creditsSheet: `<h3>Spanish</h3><ul>
+      <li>Conjugations and English meanings: <a href="#">Fred Jehle's Spanish Verb Database</a> (CC BY-NC-SA 3.0).</li>
+      <li>Verb order: <a href="#">FrequencyWords</a> by Hermit Dave, from OpenSubtitles (CC BY-SA 4.0).</li></ul>
+    <h3>French</h3><ul>
+      <li>Conjugations: <a href="#">Verbiste</a>, via conjugation-fr (GPL-2.0), checked against <a href="#">Lefff</a> (LGPL-LR).</li>
+      <li>Verb order: <a href="#">FrequencyWords</a> (CC BY-SA 4.0).</li></ul>
+    <h3>Italian</h3><ul>
+      <li>Conjugations: <a href="#">Morph-it!</a> by Baroni &amp; Zanchetta (CC BY-SA 2.0 / LGPL).</li>
+      <li>Verb order: <a href="#">LeFFI</a> (CC BY-SA 4.0).</li></ul>
+    <h3>Your data</h3><ul><li>Progress is saved in this browser only. Nothing is sent anywhere.</li></ul>`,
+  sheetButton: 'Got it'
+};
+
+const REPASO = {
+  css: 'repaso-style.css',
+  header: `<header class="topbar"><h1>Repaso</h1><div class="topbar-controls">
+    <select class="pill" aria-label="Deck"><option>All decks</option></select>
+    <button type="button" class="pill">Study</button>
+    <button type="button" class="pill">☾</button>
+    <a class="pill" href="#">☕</a>
+    <button type="button" class="pill">⚙</button></div></header>`,
+  main: `<main id="app"><section class="stage">
+    <div class="counts"><span class="new">20 new</span><span class="zero">0 learning</span><span class="zero">0 due</span></div>
+    <div class="stack"><div class="ghost-card" aria-hidden="true"></div>
+      <div class="flashcard"><div class="inner"><div class="face front">
+        <p class="eyebrow">Spanish: 500 most common words</p><div class="term">de</div><div class="tap-hint">Tap to reveal</div>
+      </div></div></div></div>
+    <div class="controls"><div class="grades">
+      <button class="grade forgot"><span>← Again</span><small>1 min</small></button>
+      <button class="grade gotit"><span>Got it →</span><small>10 min</small></button></div>
+      <div class="under"><span class="muted small">Tap to flip · swipe to grade</span><button class="link small" disabled>Undo</button></div></div>
+  </section></main>`,
+  footerPlain: `<footer><p class="muted small">Progress saved in this browser · <a href="#">☕ Buy me a coffee</a></p></footer>`,
+  footerLink: `<footer><p class="muted small">Progress saved in this browser · <a href="#" ${HL}>Data &amp; credits</a> · <a href="#">☕ Buy me a coffee</a></p></footer>`,
+  settingsTop: `<div class="dialog-head"><h2>Settings</h2><button type="button" class="close-x">✕</button></div>
+    <fieldset><legend>Grading</legend><label class="check"><input type="radio" name="g" checked> 2 options — ← Again · Got it →</label><label class="check"><input type="radio" name="g"> 3 options — adds ↑ Struggled</label></fieldset>
+    <fieldset><legend>Appearance</legend><label class="check"><input type="radio" name="t" checked> Match device</label><label class="check"><input type="radio" name="t"> Light</label><label class="check"><input type="radio" name="t"> Dark</label></fieldset>
+    <fieldset><legend>Daily limit</legend><label class="field inline">New cards per day <input type="number" value="20"></label></fieldset>
+    <fieldset><legend>Words in more than one deck</legend><label class="check"><input type="checkbox" checked> Share progress between decks</label></fieldset>
+    <fieldset><legend>Sync between devices</legend><p class="muted small">Sync is off. Progress is saved in this browser only.</p><div class="row"><button type="button" class="pill">Connect</button></div></fieldset>
+    <fieldset><legend>Support Repaso</legend><p class="muted small">Repaso is free. If it helps you study, you can leave a tip of any amount. Payment is handled by Stripe.</p><div class="row"><a class="pill" href="#">☕ Buy me a coffee</a></div></fieldset>`,
+  settingsAfterHelp: `<fieldset><legend>Backup file</legend><div class="row"><button type="button" class="pill">Download backup</button><span class="pill">Restore from file</span></div></fieldset>`,
+  version: '1.16',
+  creditsSection: `<p class="muted small"><strong>Word lists</strong>: <a href="#">FrequencyWords</a> by Hermit Dave (CC BY-SA 4.0).</p>
+    <p class="muted small"><strong>Meanings</strong>: <a href="#">English Wiktionary</a> via kaikki.org and doozan/spanish_data (CC BY-SA), trimmed and hand-fixed.</p>
+    <p class="muted small"><strong>Scheduling</strong>: <a href="#">ts-fsrs</a> (MIT).</p>
+    <p class="muted small">The built-in decks are shared under CC BY-SA 4.0.</p>`,
+  creditsSheet: `<h3>Decks</h3><ul>
+      <li>Word lists: <a href="#">FrequencyWords</a> by Hermit Dave, from OpenSubtitles (CC BY-SA 4.0).</li>
+      <li>Meanings: <a href="#">English Wiktionary</a>, via <a href="#">kaikki.org</a> for French and Italian and <a href="#">doozan/spanish_data</a> for Spanish (CC BY-SA). Trimmed and hand-fixed.</li>
+      <li>Essentials decks: hand-picked words.</li>
+      <li>The built-in decks are shared under CC BY-SA 4.0.</li></ul>
+    <h3>Scheduling</h3><ul><li><a href="#">ts-fsrs</a>, the FSRS spaced-repetition algorithm (MIT).</li></ul>
+    <h3>Your data</h3><ul><li>Progress is saved in this browser unless you turn on Sync.</li></ul>`,
+  sheetButton: 'Close'
+};
+
+function help(app, withCredits) {
+  return `<fieldset><legend>Help</legend><div class="row">
+      <button class="pill" type="button">Show tutorial</button><button class="pill" type="button">What's new</button>
+      ${withCredits ? `<button class="pill" type="button" ${HL}>Data &amp; credits</button>` : ''}
+    </div><p class="muted small">Version ${app.version}</p></fieldset>`;
+}
+
+function settings(app, { creditsButton = false, creditsSection = false } = {}) {
+  const section = creditsSection ? `<fieldset ${HL}><legend>Data &amp; credits</legend>${app.creditsSection}</fieldset>` : '';
+  return `<dialog id="settingsDialog" data-open data-scroll="bottom"><form method="dialog">
+    ${app.settingsTop}${help(app, creditsButton)}${app.settingsAfterHelp || ''}${section}
+    <div class="dialog-actions"><button class="primary" type="button">Done</button></div></form></dialog>`;
+}
+
+function sheet(app) {
+  return `<dialog class="sheet" id="newsDialog" data-open><form method="dialog">
+    <div class="grab" aria-hidden="true"></div><h2>Data &amp; credits</h2>
+    <div class="news">${app.creditsSheet}</div>
+    <button class="primary" type="button">${app.sheetButton}</button></form></dialog>`;
+}
+
+function frame(app, body) {
+  const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${app.css}"><style>html,body{overflow-x:hidden}</style></head>
+    <body>${body}<script>
+      document.querySelectorAll('dialog[data-open]').forEach(function (d) {
+        d.showModal();
+        if (d.dataset.scroll === 'bottom') { d.scrollTop = 1e6; var f = d.querySelector('form'); if (f) f.scrollTop = 1e6; }
+      });
+      document.addEventListener('click', function (e) { e.preventDefault(); }, true);
+    <\/script></body></html>`;
+  const f = document.createElement('iframe');
+  f.srcdoc = doc;
+  return f;
+}
+
+function add(rowId, caption, app, body, note) {
+  const fig = document.createElement('figure');
+  const cap = document.createElement('figcaption');
+  cap.textContent = caption;
+  fig.append(cap, frame(app, body));
+  if (note) { const p = document.createElement('p'); p.className = 'note'; p.textContent = note; fig.append(p); }
+  document.getElementById(rowId).append(fig);
+}
+
+const page = (app, footer, extra = '') => app.header + app.main + footer + extra;
+
+// ---------- option 1 ----------
+add('opt1', 'Conjuga · Settings, scrolled to the end', CONJUGA, page(CONJUGA, CONJUGA.footerPlain, settings(CONJUGA, { creditsSection: true })));
+add('opt1', 'Repaso · Settings, scrolled to the end', REPASO, page(REPASO, REPASO.footerPlain, settings(REPASO, { creditsSection: true })));
+add('opt1', 'Conjuga · front page, Data note removed', CONJUGA, page(CONJUGA, CONJUGA.footerPlain),
+  'Cleanest front page, but the credits are two taps deep.');
+
+// ---------- option 2 ----------
+add('opt2', 'Conjuga · front page', CONJUGA, page(CONJUGA, CONJUGA.footerLink));
+add('opt2', 'Conjuga · sheet open', CONJUGA, page(CONJUGA, CONJUGA.footerLink, sheet(CONJUGA)),
+  'One sheet for all three languages, so it reads the same from Conjugue and Coniuga.');
+add('opt2', 'Repaso · sheet open', REPASO, page(REPASO, REPASO.footerLink, sheet(REPASO)),
+  "Repaso's footer gets the same link.");
+
+// ---------- option 3 ----------
+add('opt3', 'Conjuga · Settings → Help', CONJUGA, page(CONJUGA, CONJUGA.footerLink, settings(CONJUGA, { creditsButton: true })));
+add('opt3', 'Repaso · Settings → Help', REPASO, page(REPASO, REPASO.footerLink, settings(REPASO, { creditsButton: true })));
+add('opt3', 'Repaso · front page', REPASO, page(REPASO, REPASO.footerLink),
+  'Both ways in open the sheets shown in option 2.');
+
+// ---------- option 4 ----------
+const deck = (name, cards, added, source) => `<li><div class="info"><div class="name">${name}</div>
+  <div class="muted small">${cards} cards</div>
+  <div class="muted small" ${HL}>${source}</div></div>
+  <div class="actions"><button class="pill">${added ? 'Added ✓' : 'Add'}</button></div></li>`;
+const library = `<main id="app"><section class="panel">
+  <div class="panel-head library-head"><h2>Library</h2></div>
+  <ul class="deck-list">
+    <li class="lang">Spanish</li>
+    ${deck('Essentials: everyday words by topic', '545', false, 'Hand-picked words · CC BY-SA 4.0')}
+    ${deck('Beginner: 500 most common words', '500', true, 'FrequencyWords + Wiktionary (doozan/spanish_data) · CC BY-SA 4.0')}
+    ${deck('Intermediate: next 1,000 most common words', '1,000', false, 'FrequencyWords + Wiktionary (doozan/spanish_data) · CC BY-SA 4.0')}
+    <li class="lang">French</li>
+    ${deck('Beginner: 500 most common words', '500', false, 'FrequencyWords + Wiktionary via kaikki.org · CC BY-SA 4.0')}
+  </ul></section></main>`;
+add('opt4', 'Repaso · Study → Library', REPASO, REPASO.header + library + REPASO.footerPlain,
+  'Each line would come from a short "credit" field added to decks/index.json, so the Library needs no extra downloads.');
+</script>
+</body>
+</html>

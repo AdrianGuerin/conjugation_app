@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuga — Data &amp; credits (planned)</title>
+<!--
+  Each phone is an iframe that loads Conjuga's own style.css and the real markup
+  of its top bar, footer, Settings dialog and What's new sheet. Open it from the
+  local server (scripts/serve.ps1) at /mockups/credits-plan.html.
+-->
+<style>
+  body { margin: 0; padding: 20px; font-family: system-ui, sans-serif; background: #e9e3d9; color: #2a2420; }
+  h1 { font-size: 20px; margin: 0 0 4px; text-align: center; }
+  .intro { max-width: 760px; margin: 0 auto 20px; font-size: 13.5px; color: #6f665c; text-align: center; line-height: 1.45; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+  figure { margin: 0; width: 375px; }
+  figcaption { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a8076; margin: 0 0 5px; }
+  iframe { width: 375px; height: 720px; border: 1px solid #d9d0c4; border-radius: 18px; background: #fff; display: block; }
+  .note { font-size: 12px; color: #6f665c; margin: 6px 0 0; line-height: 1.4; }
+</style>
+</head>
+<body>
+<h1>Conjuga · Data &amp; credits</h1>
+<p class="intro">The planned version, in Conjuga's own style. A dashed outline marks what's new. Conjugue and Coniuga get the same footer, button and sheet.</p>
+<div class="row" id="row"></div>
+
+<script>
+const HL = 'style="outline:2px dashed #c1502e;outline-offset:3px;border-radius:6px"';
+
+const header = `<header class="topbar">
+  <h1>Conjuga</h1>
+  <div class="topbar-controls">
+    <select class="lang-switch" aria-label="Language"><option selected>🇪🇸 Español</option></select>
+    <select class="tier-select" aria-label="Verb list size"><option selected>Top 50 verbs</option></select>
+    <div class="options-wrap"><button type="button" class="options-toggle icon-btn">&#128214;</button></div>
+    <span class="streak">&#128293; 0</span>
+    <button type="button" class="icon-btn">☾</button>
+    <a class="icon-btn" href="#">&#9749;</a>
+    <button type="button" class="icon-btn">&#9881;</button>
+  </div>
+</header>`;
+
+const main = `<main id="app"><div class="stage">
+  <div class="session-header"><div class="header-main"><span id="headerVerb">poder</span> <span class="header-dot">·</span> <span id="headerPronoun">ellos / ellas / ustedes</span></div>
+  <div class="header-english muted">to be able, can</div></div>
+  <div class="card-wrap"><section class="card"><p class="eyebrow">Ready?</p><button class="primary">Start drilling</button></section></div>
+</div></main>`;
+
+const footer = (hl) => `<footer><p class="muted small">Progress saved in this browser only · <a href="#" ${hl ? HL : ''}>Data &amp; credits</a> · <a href="#">☕ Buy me a coffee</a></p></footer>`;
+
+const settings = `<dialog data-open data-scroll="bottom"><form method="dialog">
+  <div class="dialog-head"><h2>Settings</h2><button class="close-x" type="button">✕</button></div>
+  <fieldset><legend>Progress</legend><div class="row"><button class="pill" type="button">📊 Stats</button></div></fieldset>
+  <fieldset><legend>Appearance</legend><label class="check"><input type="radio" name="t" checked> Match device</label><label class="check"><input type="radio" name="t"> Light</label><label class="check"><input type="radio" name="t"> Dark</label></fieldset>
+  <fieldset><legend>Your data</legend><p class="muted small">Your progress and choices live in this browser only. Save a backup file to move them to another device or browser.</p><div class="row"><button class="pill" type="button">Download backup</button><span class="pill">Restore from file</span></div></fieldset>
+  <fieldset><legend>Support Conjuga</legend><p class="muted small">Conjuga is free. If it helps you practice, you can leave a tip of any amount. Payment is handled by Stripe.</p><div class="row"><a class="pill" href="#">☕ Buy me a coffee</a></div></fieldset>
+  <fieldset><legend>Help</legend><div class="row">
+    <button class="pill" type="button">Show tutorial</button><button class="pill" type="button">What's new</button>
+    <button class="pill" type="button" ${HL}>Data &amp; credits</button></div>
+    <p class="muted small">Version 1.2</p></fieldset>
+  <div class="dialog-actions"><button class="primary" type="button">Done</button></div>
+</form></dialog>`;
+
+// What credits.js would hold; settings.js would draw it like the What's new sheet.
+const sheet = (scroll) => `<dialog class="sheet" data-open ${scroll ? 'data-scroll="bottom"' : ''}><form method="dialog">
+  <div class="grab" aria-hidden="true"></div><h2>Data &amp; credits</h2>
+  <div class="news">
+    <h3>Spanish</h3><ul>
+      <li>Conjugations and English meanings: <a href="#">Fred Jehle's Spanish Verb Database</a> (CC BY-NC-SA 3.0).</li>
+      <li>Verb order: <a href="#">FrequencyWords</a> by Hermit Dave, from OpenSubtitles (CC BY-SA 4.0).</li></ul>
+    <h3>French</h3><ul>
+      <li>Conjugations: <a href="#">Verbiste</a>, via <a href="#">conjugation-fr</a> (GPL-2.0), checked against <a href="#">Lefff</a> (LGPL-LR).</li>
+      <li>Verb order: <a href="#">FrequencyWords</a> (CC BY-SA 4.0).</li></ul>
+    <h3>Italian</h3><ul>
+      <li>Conjugations: <a href="#">Morph-it!</a> by Marco Baroni and Eros Zanchetta (CC BY-SA 2.0 / LGPL).</li>
+      <li>Verb order: <a href="#">LeFFI</a> (CC BY-SA 4.0).</li></ul>
+    <h3>About the data</h3><ul>
+      <li>Verb lists and English meanings for French and Italian are our own. Each data file keeps its source's licence.</li>
+      <li>Your progress is saved in this browser only. Nothing is sent anywhere.</li></ul>
+  </div>
+  <button class="primary" type="button">Got it</button>
+</form></dialog>`;
+
+function frame(body) {
+  const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../style.css"><style>html,body{overflow-x:hidden}</style></head>
+    <body>${body}<script>
+      document.querySelectorAll('dialog[data-open]').forEach(function (d) {
+        d.showModal();
+        if (d.dataset.scroll === 'bottom') { d.scrollTop = 1e6; var f = d.querySelector('form'); if (f) f.scrollTop = 1e6; var n = d.querySelector('.news'); if (n) n.scrollTop = 1e6; }
+      });
+      document.addEventListener('click', function (e) { e.preventDefault(); }, true);
+    <\/script></body></html>`;
+  const f = document.createElement('iframe');
+  f.srcdoc = doc;
+  return f;
+}
+
+function add(caption, body, note) {
+  const fig = document.createElement('figure');
+  const cap = document.createElement('figcaption');
+  cap.textContent = caption;
+  fig.append(cap, frame(body));
+  if (note) { const p = document.createElement('p'); p.className = 'note'; p.textContent = note; fig.append(p); }
+  document.getElementById('row').append(fig);
+}
+
+add('1 · Front page', header + main + footer(true),
+  'The "Data:" note is gone; the footer links to the credits instead.');
+add('2 · Settings → Help', header + main + footer(false) + settings,
+  'A third button next to Show tutorial and What\'s new. Version goes to 1.2.');
+add('3 · Data & credits sheet', header + main + footer(false) + sheet(false),
+  'Same sheet as What\'s new. All three languages, so it reads the same from Conjugue and Coniuga.');
+add('3 · Same sheet, scrolled', header + main + footer(false) + sheet(true));
+</script>
+</body>
+</html>

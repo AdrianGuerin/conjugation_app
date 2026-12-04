@@ -74,14 +74,9 @@
         text: 'Switch between light and dark mode. It follows your device until you change it.'
       },
       {
-        target: '#coffeeBtn',
-        title: 'Enjoying it?',
-        text: 'If this is useful to you, you can buy me a coffee. Totally optional!'
-      },
-      {
         target: '#settingsBtn',
         title: 'Settings',
-        text: 'Your stats (days practiced, accuracy, hardest verbs), light or dark, a backup file, what is new, and this tutorial again.'
+        text: 'Your stats (days practiced, accuracy, hardest verbs), light or dark, a backup file, what is new, where the data comes from, and this tutorial again.'
       },
       {
         title: "You're all set",

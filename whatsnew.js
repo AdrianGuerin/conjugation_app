@@ -1,11 +1,13 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> Help). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.1',
+  version: '1.2',
   entries: [
     {
       date: '4 December 2026',
       items: [
+        '<strong>Data &amp; credits</strong>: where the conjugations and verb lists come from, with their licences. Open it from Settings → Help or the link at the bottom of the page.',
+        'A new app icon.',
         'New <strong>Settings</strong> (⚙) with <strong>Stats</strong>, light/dark choice, a backup file, this list and the tutorial.',
         'The 📖 button now holds what to practice this session: verbs, tenses, vosotros and strict accents.',
         '<strong>Stats</strong>: days practiced, accuracy by tense and verb type, coverage of each verb list, and your hardest verbs (tap one to practice it).',

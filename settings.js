@@ -32,26 +32,27 @@
     });
   }
 
-  function buildNews() {
-    var news = window.WHATS_NEW || { entries: [] };
+  // A bottom sheet of headed bullet lists: What's new, and Data & credits.
+  // groups: [{ heading, items: [html] }]; the html is our own text (whatsnew.js, credits.js).
+  function buildSheet(id, title, groups) {
     var dlg = el('dialog', 'sheet');
-    dlg.id = 'newsDialog';
-    dlg.setAttribute('aria-labelledby', 'newsTitle');
+    dlg.id = id;
+    dlg.setAttribute('aria-labelledby', id + 'Title');
     var form = el('form');
     form.method = 'dialog';
     var grab = el('div', 'grab');
     grab.setAttribute('aria-hidden', 'true');
     form.appendChild(grab);
-    var h = el('h2', null, "What's new");
-    h.id = 'newsTitle';
+    var h = el('h2', null, title);
+    h.id = id + 'Title';
     form.appendChild(h);
     var list = el('div', 'news');
-    news.entries.forEach(function (e) {
-      list.appendChild(el('h3', null, e.date));
+    groups.forEach(function (g) {
+      list.appendChild(el('h3', null, g.heading));
       var ul = el('ul');
-      e.items.forEach(function (t) {
+      g.items.forEach(function (t) {
         var li = el('li');
-        li.innerHTML = t; // our own text, written in whatsnew.js
+        li.innerHTML = t;
         ul.appendChild(li);
       });
       list.appendChild(ul);
@@ -64,6 +65,20 @@
     document.body.appendChild(dlg);
     closeOnOutside(dlg);
     return dlg;
+  }
+
+  function buildNews() {
+    var news = window.WHATS_NEW || { entries: [] };
+    return buildSheet('newsDialog', "What's new", news.entries.map(function (e) {
+      return { heading: e.date, items: e.items };
+    }));
+  }
+
+  function buildCredits() {
+    var credits = window.CREDITS || { sections: [] };
+    return buildSheet('creditsDialog', 'Data & credits', credits.sections.map(function (s) {
+      return { heading: s.title, items: s.items };
+    }));
   }
 
   function backup() {
@@ -181,20 +196,6 @@
     });
     form.appendChild(data);
 
-    // Support
-    var sup = fieldset('Support ' + cfg.appName);
-    sup.appendChild(
-      el('p', 'muted small', cfg.appName + ' is free. If it helps you practice, you can leave a tip of any amount. Payment is handled by Stripe.')
-    );
-    var srow = el('div', 'row');
-    var coffee = el('a', 'pill', '☕ Buy me a coffee');
-    coffee.href = cfg.coffeeUrl;
-    coffee.target = '_blank';
-    coffee.rel = 'noopener';
-    srow.appendChild(coffee);
-    sup.appendChild(srow);
-    form.appendChild(sup);
-
     // Help
     var help = fieldset('Help');
     var hrow = el('div', 'row');
@@ -204,8 +205,10 @@
       if (window.startTour) window.startTour();
     });
     var news = pill("What's new");
+    var creditsBtn = pill('Data & credits');
     hrow.appendChild(tour);
     hrow.appendChild(news);
+    hrow.appendChild(creditsBtn);
     help.appendChild(hrow);
     help.appendChild(el('p', 'muted small', 'Version ' + ((window.WHATS_NEW || {}).version || '1')));
     form.appendChild(help);
@@ -225,31 +228,44 @@
       newsDlg.showModal();
     });
 
+    var creditsDlg = buildCredits();
+    creditsBtn.addEventListener('click', function () {
+      dlg.close();
+      creditsDlg.showModal();
+    });
+
     return {
       open: function () {
         var cur = window.ConjugaTheme.get();
         radios.forEach(function (r) { r.checked = r.value === cur; });
         status.textContent = '';
         dlg.showModal();
+      },
+      openCredits: function () {
+        creditsDlg.showModal();
       }
     };
   }
 
-  // cfg: { appName, coffeeUrl }
+  // cfg: { appName }
   window.Settings = {
     init: function (cfg) {
       var ui = build(cfg);
       var btn = document.getElementById('settingsBtn');
       if (btn) btn.addEventListener('click', ui.open);
+      // The footer's "Data & credits" link opens the same sheet.
+      var link = document.getElementById('creditsLink');
+      if (link) link.addEventListener('click', function (e) {
+        e.preventDefault();
+        ui.openCredits();
+      });
     }
   };
 
   function auto() {
-    var coffee = document.getElementById('coffeeBtn');
     var title = document.querySelector('.topbar h1');
     window.Settings.init({
-      appName: title ? title.textContent : 'This app',
-      coffeeUrl: coffee ? coffee.href : '#'
+      appName: title ? title.textContent : 'This app'
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto);

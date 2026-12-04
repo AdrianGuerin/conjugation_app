@@ -337,8 +337,9 @@ se lever, sedersi...); the reflexive ones are not drilled.
 ## Review, stats and settings
 
 - `progress.js` keeps per-language progress in localStorage (`<prefix>_progress_v1`): days practiced, per-step and per-verb right/wrong counts, the to-review list (verb -> missed tenses) and a reviewed counter. The in-session repeat queue (after 4, then 12 other verbs) is memory only.
-- Top bar: language, 📖 (what to practice this session: verbs, tenses, pronouns, strict accents), streak, light/dark, coffee, ⚙ Settings.
-- ⚙ Settings (`settings.js`) copies Repaso's layout: Progress (Stats), Appearance, Your data (backup file of the `conjuga*`, `conjugue*`, `coniuga*`, `verb_tier`, `drill_*` keys), Support, Help (tutorial, What's new, version).
+- Top bar: language, 📖 (what to practice this session: verbs, tenses, pronouns, strict accents), streak, light/dark, ⚙ Settings. (The ☕ tip link was taken out of the top bar, footer and Settings on 2026-12-04 until the data licences are checked: Jehle's Spanish data is CC BY-NC-SA, non-commercial.)
+- Data & credits: `credits.js` holds the list; `settings.js` shows it as a sheet from Settings → Help and from the footer link (`#creditsLink`). When a source changes, update `credits.js`, the build script's `generatedFrom` line and `README.md` together.
+- ⚙ Settings (`settings.js`) copies Repaso's layout: Progress (Stats), Appearance, Your data (backup file of the `conjuga*`, `conjugue*`, `coniuga*`, `verb_tier`, `drill_*` keys), Help (tutorial, What's new, Data & credits, version).
 - `stats.js`: tiles, coverage, accuracy by tense and verb type (regular/irregular, then the language's endings), hardest verbs (4+ answers; tap to practice), reset.
 - Release routine: add a dated entry at the top of `whatsnew.js` and bump its `version`.
 
