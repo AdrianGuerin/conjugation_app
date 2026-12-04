@@ -251,7 +251,8 @@ function setHeaderTag() {
 
 function updateReviewBanner() {
   const n = Progress.reviewCount();
-  els.reviewCount.textContent = n + (n === 1 ? " verb" : " verbs");
+  const t = Progress.reviewStepCount();
+  els.reviewCount.textContent = n + (n === 1 ? " verb" : " verbs") + " · " +t + (t === 1 ? " tense" : " tenses");
   els.reviewBanner.classList.toggle("hidden", n === 0 || isReview());
 }
 

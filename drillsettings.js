@@ -114,9 +114,9 @@
     extrasChip.setAttribute('aria-pressed', extrasOn ? 'true' : 'false');
     if (reviewChip) {
       var rc = window.Progress.reviewCount();
-      reviewBadge.textContent = String(rc);
+      reviewBadge.textContent = String(window.Progress.reviewStepCount());
       reviewChip.classList.toggle('empty', rc === 0);
-      reviewChip.title = rc ? 'Drill the verbs you missed, once' : 'Nothing to review yet';
+      reviewChip.title = rc ? 'Drill what you missed, once: ' + rc + (rc === 1 ? ' verb' : ' verbs') : 'Nothing to review yet';
     }
     var n = filter(allVerbs).length;
     countEl.textContent = n + (n === 1 ? ' verb' : ' verbs');

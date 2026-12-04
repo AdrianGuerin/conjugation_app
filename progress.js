@@ -115,6 +115,11 @@
 
   function reviewList() { return Object.keys(data.review); }
   function reviewCount() { return Object.keys(data.review).length; }
+  function reviewStepCount() {
+    var n = 0;
+    Object.keys(data.review).forEach(function (v) { n += data.review[v].length; });
+    return n;
+  }
   function hasReview(verb) { return Object.prototype.hasOwnProperty.call(data.review, verb); }
   function reviewSteps(verb) { return (data.review[verb] || []).slice(); }
 
@@ -126,6 +131,7 @@
     takeRepeat: takeRepeat,
     reviewList: reviewList,
     reviewCount: reviewCount,
+    reviewStepCount: reviewStepCount,
     hasReview: hasReview,
     reviewSteps: reviewSteps,
     // read-only snapshot for the stats dialog
