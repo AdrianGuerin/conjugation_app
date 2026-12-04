@@ -1,11 +1,12 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> Help). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.2',
+  version: '1.3',
   entries: [
     {
       date: '4 December 2026',
       items: [
+        'Spanish and French conjugations now come from Wiktionary (the French forms are unchanged). Spanish has new, clearer English meanings (for example <em>ser</em>: to be (identity, nature); <em>estar</em>: to be (state, location)).',
         '<strong>Data &amp; credits</strong>: where the conjugations and verb lists come from, with their licences. Open it from Settings → Help or the link at the bottom of the page.',
         'A new app icon.',
         'New <strong>Settings</strong> (⚙) with <strong>Stats</strong>, light/dark choice, a backup file, this list and the tutorial.',

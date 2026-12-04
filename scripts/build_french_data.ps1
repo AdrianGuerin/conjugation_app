@@ -1,13 +1,12 @@
-# Builds data/verbs.french.json from the Verbiste-derived conjugation-fr /
-# verbs-fr datasets (raw_verbs_fr_*.json, downloaded from
-# github.com/gauthier-th/conjugation-fr). That dataset is rule-based: each
-# verb points at a "template" of suffixes relative to a radical (infinitive
-# minus the template's own ending), so forms are computed rather than looked
-# up verbatim -- this is far less error-prone than hand-transcribing ~1500
-# conjugated forms.
+# Builds data/verbs.french.json from English Wiktionary's French conjugation
+# tables, as extracted by kaikki.org (Wiktextract; CC BY-SA 4.0). Each verb's
+# entry is downloaded on first use into raw_verbs_fr_kaikki/ (git-ignored) by
+# scripts/kaikki.ps1. Forms are looked up verbatim from the tagged table.
+# (Until 2026-12-04 this computed forms from Verbiste's templates, via
+# gauthier-th/conjugation-fr, GPL-2.0; scripts/compare_french_kaikki.ps1
+# compared the two before the switch. See NOTES.md.)
 #
-# Passe compose is not itself a template entry (it's a compound tense), so
-# it's built here as [auxiliary present tense] + [masculine singular past
+# Passe compose is built here as [auxiliary present tense] + [past
 # participle]. Third person is drilled as bare "il"/"ils" rather than
 # "il / elle" etc., specifically because the stored participle is masculine
 # and would be wrong for "elle" in etre-verbs (e.g. "elle est allee", not
@@ -16,20 +15,14 @@
 # "falloir" was in this list until a verification pass against Lefff caught
 # it: falloir is impersonal (only exists as "il faut", no je/tu/nous/vous/ils
 # form at all), but the per-pronoun drill structure was asking for one
-# anyway, producing bogus "fa"-fragment answers for every non-3rd-person
-# slot. Not a spelling bug -- the verb just doesn't fit this drill's
-# structure, on any data source. Replaced with "porter" (fully regular).
-# See NOTES.md.
+# anyway. Replaced with "porter" (fully regular). See NOTES.md.
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "kaikki.ps1")
 
 $root = Split-Path -Parent $PSScriptRoot
 $outPath = Join-Path $root "data\verbs.french.json"
 $freqPath = Join-Path $root "raw_verbs_fr_freq.txt"
-
-$verbsFr = Get-Content -Raw -Path (Join-Path $root "raw_verbs_fr_list.json") -Encoding UTF8 | ConvertFrom-Json
-$conjFr = Get-Content -Raw -Path (Join-Path $root "raw_verbs_fr_templates.json") -Encoding UTF8 | ConvertFrom-Json
-
 function CH([int]$code) { return [string][char]$code }
 
 # Verbs with accents, built via char codes to dodge the PowerShell 5.1 /
@@ -187,18 +180,21 @@ foreach ($x in $extra) {
   $verbList[$x] = $extraEnglish[$x]
 }
 
-# A verb is regular if its conjugation template is plain -er, plain -ir
-# (finir type), or an -er template that only changes spelling to keep the sound
-# (manger, commencer, payer, acheter, appeler, repeter, nettoyer), or the plain -re
-# type (vendre, attendre). Everything
-# else (third-group -ir/-re/-oir verbs, aller, envoyer, avoir, etre...) is
-# irregular. This is read off the source's template names, not computed.
-$regularTemplates = @(
-  "aim:er", "fin:ir", "ten:dre", "man:ger", "pla:cer", "pa:yer", "ach:eter", "app:eler",
-  "netto:yer", ("d" + (CH 0x00E9) + "cr:" + (CH 0x00E9) + "ter")
-)
-function Test-IrregularFr($infinitive) {
-  return -not ($regularTemplates -contains $verbsFr.$infinitive.t)
+# Regular = first group (-er, except aller and envoyer; spelling changes that
+# keep the sound, as in manger, commencer, payer, acheter, appeler, repeter,
+# nettoyer, still count as regular), second group (-ir with -issons, like
+# finir), or the vendre type (-dre with -dons and a -du participle: attendre,
+# perdre, repondre...). Everything else (third-group -ir/-re/-oir verbs,
+# prendre, aller, envoyer, avoir, etre...) is irregular.
+function Test-IrregularFr($infinitive, $forms, $participle) {
+  $p1 = $forms[$script:presentKey]["1p"]
+  if ($infinitive -like "*er" -and @("aller", "envoyer") -notcontains $infinitive) { return $false }
+  if ($infinitive -like "*ir" -and $p1 -like "*issons") { return $false }
+  if ($infinitive -like "*dre") {
+    $stem = $infinitive.Substring(0, $infinitive.Length - 2)
+    if ($p1 -eq ($stem + "ons") -and $participle -eq ($stem + "u")) { return $false }
+  }
+  return $true
 }
 
 $etreVerbs = @(
@@ -206,116 +202,68 @@ $etreVerbs = @(
   "devenir", "revenir", "rentrer", "monter", "descendre", $naitre, "mourir"
 )
 
-function Get-Radical($infinitive, $template) {
-  $ending = $template.infinitive.'infinitive-present'.i
-  if ($infinitive.Length -lt $ending.Length) { return $infinitive }
-  return $infinitive.Substring(0, $infinitive.Length - $ending.Length)
+# Where Wiktionary gives two spellings in one cell, which to keep (index into
+# the cell's variants, in table order). payer: "paye" then "paie"; repeter
+# future/conditional: the 1990 spelling "repeterai" (grave accent) then the
+# traditional one (acute). The app keeps paie and the traditional spelling.
+$variantChoice = @{ "payer" = 1; $repeter = 1 }
+
+$script:presentKey = (CH 0x0050) + "r" + (CH 0x00E9) + "sent"
+$personTags = [ordered]@{
+  "1s" = @("first-person", "singular"); "2s" = @("second-person", "singular"); "3s" = @("third-person", "singular")
+  "1p" = @("first-person", "plural"); "2p" = @("second-person", "plural"); "3p" = @("third-person", "plural")
+}
+$tenseTags = [ordered]@{
+  $script:presentKey = @("indicative", "present")
+  "Imparfait" = @("indicative", "imperfect")
+  "Futur" = @("indicative", "future")
+  "Conditionnel" = @("conditional")
 }
 
-# A few forms (e.g. pouvoir's "je peux"/"je puis") store two valid
-# alternatives as an array rather than a single string. Pick the first
-# (the more common/standard one) rather than let PowerShell silently
-# string-join the array into garbage on concatenation.
-function Get-SuffixText($suffixObj) {
-  if ($suffixObj.i -is [array]) { return $suffixObj.i[0] }
-  return $suffixObj.i
+function Get-Form($table, $infinitive, [string[]]$need, [string[]]$not = @()) {
+  $all = Find-KaikkiForms $table $need $not
+  if ($all.Count -eq 0) { throw "No form for $infinitive : $($need -join ',')" }
+  $i = if ($variantChoice.ContainsKey($infinitive)) { [Math]::Min($variantChoice[$infinitive], $all.Count - 1) } else { 0 }
+  return $all[$i]
 }
 
-function Get-Participle($infinitive) {
-  $entry = $verbsFr.$infinitive
-  $tmpl = $conjFr.($entry.t)
-  $radical = Get-Radical $infinitive $tmpl
-  $participleField = $tmpl.participle.'past-participle'
-  $participleSuffix = if ($participleField -is [array]) { Get-SuffixText $participleField[0] } else { Get-SuffixText $participleField }
-  return $radical + $participleSuffix
-}
-
-# Masculine plural variant (index 1 of the 4-way [masc-sing, masc-plur,
-# fem-sing, fem-plur] array) -- needed for etre-verbs' nous/vous/ils passe
-# compose, since the participle agrees in number with the subject there
-# ("nous sommes alles", not "alle"). Avoir-verbs never agree, so this is
-# only ever called for etre-verbs.
-function Get-ParticiplePlural($infinitive) {
-  $entry = $verbsFr.$infinitive
-  $tmpl = $conjFr.($entry.t)
-  $radical = Get-Radical $infinitive $tmpl
-  $participleField = $tmpl.participle.'past-participle'
-  $variant = if ($participleField -is [array]) { $participleField[1] } else { $participleField }
-  return $radical + (Get-SuffixText $variant)
-}
-
-function Get-PresentParticiple($infinitive) {
-  $entry = $verbsFr.$infinitive
-  $tmpl = $conjFr.($entry.t)
-  $radical = Get-Radical $infinitive $tmpl
-  return $radical + (Get-SuffixText $tmpl.participle.'present-participle')
-}
-
-function Get-FormsFor($infinitive) {
-  $entry = $verbsFr.$infinitive
-  if (-not $entry) { throw "Not found in verbs-fr.json: $infinitive" }
-  $tmpl = $conjFr.($entry.t)
-  if (-not $tmpl) { throw "Template not found for $infinitive : $($entry.t)" }
-  $radical = Get-Radical $infinitive $tmpl
-
-  $result = [ordered]@{}
-
-  $tenseMap = [ordered]@{
-    ((CH 0x0050) + "r" + (CH 0x00E9) + "sent") = $tmpl.indicative.present
-    "Imparfait" = $tmpl.indicative.imperfect
-    "Futur" = $tmpl.indicative.future
-    "Conditionnel" = $tmpl.conditional.present
-  }
-  foreach ($tenseName in $tenseMap.Keys) {
-    $suffixes = $tenseMap[$tenseName]
-    $result[$tenseName] = [ordered]@{
-      "1s" = $radical + (Get-SuffixText $suffixes[0])
-      "2s" = $radical + (Get-SuffixText $suffixes[1])
-      "3s" = $radical + (Get-SuffixText $suffixes[2])
-      "1p" = $radical + (Get-SuffixText $suffixes[3])
-      "2p" = $radical + (Get-SuffixText $suffixes[4])
-      "3p" = $radical + (Get-SuffixText $suffixes[5])
-    }
-  }
-
-  # Passe compose: auxiliary present + past participle. Singular persons use
-  # the masculine singular participle; for etre-verbs the plural persons need
-  # the masculine plural variant instead, since the participle agrees in
-  # number with the subject there (avoir-verbs never agree, so this is a
-  # no-op for them -- both variants are the same participle).
-  $isEtreVerb = $etreVerbs -contains $infinitive
-  $participleSing = Get-Participle $infinitive
-  $participlePlur = if ($isEtreVerb) { Get-ParticiplePlural $infinitive } else { $participleSing }
-
-  $auxName = if ($isEtreVerb) { "etre" } else { "avoir" }
-  $auxForms = $script:AUX_PRESENT[$auxName]
-  $passeComposeKey = "Pass" + (CH 0x00E9) + " compos" + (CH 0x00E9)
-  $result[$passeComposeKey] = [ordered]@{
-    "1s" = "$($auxForms[0]) $participleSing"
-    "2s" = "$($auxForms[1]) $participleSing"
-    "3s" = "$($auxForms[2]) $participleSing"
-    "1p" = "$($auxForms[3]) $participlePlur"
-    "2p" = "$($auxForms[4]) $participlePlur"
-    "3p" = "$($auxForms[5]) $participlePlur"
-  }
-
-  return $result
-}
-
-# Computed the same radical+suffix way as everything else, not hardcoded,
-# so avoir/etre's own irregular present tense stays sourced from the dataset.
 function Get-PresentTense($infinitive) {
-  $entry = $verbsFr.$infinitive
-  $tmpl = $conjFr.($entry.t)
-  $radical = Get-Radical $infinitive $tmpl
-  return $tmpl.indicative.present | ForEach-Object { $radical + (Get-SuffixText $_) }
+  $t = Get-KaikkiTable "fr" $infinitive
+  return @($personTags.Keys | ForEach-Object { Get-Form $t $infinitive ($tenseTags[$script:presentKey] + $personTags[$_]) @("subjunctive", "imperative") })
 }
-
 $script:AUX_PRESENT = @{
   "avoir" = Get-PresentTense "avoir"
   "etre" = Get-PresentTense $etre
 }
 
+function Get-VerbData($infinitive) {
+  $table = Get-KaikkiTable "fr" $infinitive
+  $result = [ordered]@{}
+  foreach ($tn in $tenseTags.Keys) {
+    $cell = [ordered]@{}
+    foreach ($k in $personTags.Keys) { $cell[$k] = Get-Form $table $infinitive ($tenseTags[$tn] + $personTags[$k]) @("subjunctive", "imperative") }
+    $result[$tn] = $cell
+  }
+  $participle = Get-Form $table $infinitive @("participle", "past")
+  $gerund = Get-Form $table $infinitive @("participle", "present")
+
+  # Passe compose: auxiliary present + past participle. For etre-verbs the
+  # plural persons take the masculine plural participle, since it agrees in
+  # number with the subject ("nous sommes alles"); avoir-verbs never agree.
+  # Which verbs take etre is our own list above: Wiktionary marks several of
+  # them (partir, sortir, tomber, monter...) as taking either auxiliary.
+  $isEtreVerb = $etreVerbs -contains $infinitive
+  $participlePlur = if ($isEtreVerb -and $participle -notmatch "[sx]$") { $participle + "s" } else { $participle }
+  $auxForms = $script:AUX_PRESENT[$(if ($isEtreVerb) { "etre" } else { "avoir" })]
+  $cell = [ordered]@{}
+  $i = 0
+  foreach ($k in $personTags.Keys) {
+    $cell[$k] = "$($auxForms[$i]) $(if ($k -like '*p') { $participlePlur } else { $participle })"
+    $i++
+  }
+  $result["Pass" + (CH 0x00E9) + " compos" + (CH 0x00E9)] = $cell
+  return @{ forms = $result; participle = $participle; gerund = $gerund }
+}
 # Verb *selection* (which 100 verbs) is still hand-curated -- see README.
 # Rank is not: it comes from summing each verb's actual inflected forms'
 # frequencies in hermitdave/FrequencyWords (OpenSubtitles-derived,
@@ -367,9 +315,10 @@ function Get-FrequencySum($infinitive, $forms) {
 
 $unranked = New-Object System.Collections.Generic.List[object]
 foreach ($infinitive in $verbList.Keys) {
-  $forms = Get-FormsFor $infinitive
-  $gerund = Get-PresentParticiple $infinitive
-  $participle = Get-Participle $infinitive
+  $vd = Get-VerbData $infinitive
+  $forms = $vd.forms
+  $gerund = $vd.gerund
+  $participle = $vd.participle
   $allForms = (Get-AllStrings $forms)
   $allForms.Add($infinitive)
   $allForms.Add($gerund)
@@ -401,7 +350,7 @@ foreach ($v in $ordered) {
     rank = $rank
   }
   if ($essentials.Contains($v.infinitive)) { $entry["essential"] = $essentials[$v.infinitive] }
-  $entry["irregular"] = [bool](Test-IrregularFr $v.infinitive)
+  $entry["irregular"] = [bool](Test-IrregularFr $v.infinitive $v.forms.Indicatif $v.participle)
   $entry["gerund"] = $v.gerund
   $entry["participle"] = $v.participle
   $entry["forms"] = $v.forms
@@ -409,7 +358,7 @@ foreach ($v in $ordered) {
 }
 
 $result = [ordered]@{
-  generatedFrom = "conjugation-fr (Verbiste-derived, GPL-2.0) - forms computed from radical+template rules; ranked by summed inflected-form frequency from hermitdave/FrequencyWords (OpenSubtitles-derived, CC BY-SA 4.0)"
+  generatedFrom = "English Wiktionary conjugation tables via kaikki.org (Wiktextract), CC BY-SA 4.0; English glosses our own; ranked by summed inflected-form frequency from hermitdave/FrequencyWords (OpenSubtitles-derived, CC BY-SA 4.0)"
   verbs = $verbsOut
 }
 

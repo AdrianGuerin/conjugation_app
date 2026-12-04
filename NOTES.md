@@ -5,28 +5,75 @@ hand-modified. Written as a reference for future changes, not user-facing.
 
 ## Spanish (`data/verbs.json`, `data/verbs.sample.json`)
 
-- Source: Fred Jehle's Spanish Verb Database (`jehle_verb_database.csv`), CC BY-NC-SA 3.0.
-- Forms are **looked up verbatim** from the CSV — nothing is computed. Infinitive,
-  English gloss, gerund, past participle, and every mood/tense form for a verb are
-  copied as-is from the source rows.
-- 100 of the CSV's ~638 verbs are included, hand-curated (not a frequency corpus — see
-  the "verb selection" note below). `rank` comes from summed inflected-form frequency
-  (see "Ranking: Spanish and French" below) — no longer just curated-list position.
-- The CSV actually contains many more moods/tenses per verb than the app drills
-  (subjunctive, imperative, perfect tenses); `build_data.ps1` captures all of them into
-  the JSON even though `app.js` only actively uses 5 tenses + gerund + participle, so
-  widening `ACTIVE_TENSES` later doesn't require touching the data pipeline.
+- Source (since 2026-12-04): English Wiktionary's conjugation tables (`es-conj`), as
+  extracted by kaikki.org (Wiktextract), CC BY-SA 4.0. `scripts/kaikki.ps1`
+  downloads one `.jsonl` per verb (plus haber) into `raw_verbs_es_kaikki/` (git-ignored)
+  on first use; `scripts/build_data.ps1` reads them. Before that: Fred Jehle's Spanish Verb Database,
+  CC BY-NC-SA 3.0 (non-commercial), which is why it was replaced.
+- Simple-tense forms, gerund and participle are **looked up verbatim** from the table's
+  tagged forms; compound tenses are haber + masculine singular participle. Skipped tags:
+  `vos-form` (voseo), `imperfect-se` (the app stores the -ra imperfect subjunctive),
+  `combined-form` (pronouns attached). Imperative usted/ustedes = the `formal` forms;
+  negative imperative = "no " + the `negative` form.
+- English glosses are our own (`scripts/english_es.tsv`), like French and Italian.
+- ocurrir is kept third-person only (`$thirdPersonOnly` in the build), as Jehle had it;
+  Wiktionary lists every person.
+- 100 verbs are hand-curated (not a frequency corpus — see the "verb selection" note
+  below), plus the Essentials extras. `rank` comes from summed inflected-form frequency
+  (see "Ranking: Spanish and French" below).
+- Every mood/tense is stored (subjunctive, imperative, perfect tenses), even though
+  `app.js` only drills 5 tenses + gerund + participle, so widening `ACTIVE_TENSES` later
+  doesn't require touching the data pipeline.
+
+### Switch to kaikki (2026-12-04)
+
+`scripts/compare_spanish_kaikki.ps1` compared kaikki with the Jehle-built data form by
+form: all 115 verbs present, 12,420 forms compared, 68 different, all expected:
+ocurrir's non-3rd-person forms (Jehle had none), ir's nosotros imperative (*vamos*
+rather than Jehle's *vayamos*; both exist, *vamos* is the usual one) and ser's negative
+vosotros imperative (*no seáis*; Jehle's *no seais* lacked the accent). After the
+switch, the only data changes were those two imperatives, ocurrir losing its
+tú/vosotros imperatives (third person only now), and ocurrir's rank moving 66 → 75
+(fewer forms to sum). Drilled forms, irregular flags and all other ranks unchanged.
+The comparison scripts now compare against the kaikki-built data, so re-running them
+checks kaikki against UniMorph (or against itself).
+
+### Replacing Jehle: UniMorph checked first (2026-12-04)
+
+Jehle's database is CC BY-NC-SA 3.0 (non-commercial), the only NC source in the
+app. Candidate replacement: UniMorph Spanish (`unimorph/spa`, English-Wiktionary
+derived, CC BY-SA 3.0), downloaded as `raw_verbs_es_unimorph.tsv` (git-ignored).
+`scripts/compare_spanish_unimorph.ps1` compares it with `data/verbs.json` form by
+form (every mood, tense and person, compound tenses built from haber + participle).
+
+- **Missing from UniMorph: 8 of the 115 verbs**, all common: tener, venir, poner,
+  recordar, terminar, escribir, vender (no entry at all) and querer (only as a noun).
+  UniMorph alone can't replace Jehle; these need another licensed source.
+- **For the other 107 verbs, every form matches** (11,664 compared) except:
+  - ocurrir: Jehle has only the 3rd-person forms (it treats it as impersonal);
+    UniMorph has the full table.
+  - ir, affirmative imperative nosotros: Jehle *vayamos*, UniMorph *vamos* (both
+    exist; *vamos* is the usual one). Not drilled.
+  - ser, negative imperative vosotros: Jehle *no seais* (missing accent, a Jehle
+    error), UniMorph *no seáis*. Not drilled.
+- UniMorph lists tu before the voseo form under the same tags (`2;SG;INFM`); taking
+  the first gives tu for every verb checked.
 
 ## French (`data/verbs.french.json`)
 
-- Source: Verbiste's data as republished by `gauthier-th/conjugation-fr` (JSON,
-  GPL-2.0), itself derived from the original Verbiste project.
-- Forms are **computed**, not looked up: the source stores conjugation *templates*
-  (suffixes relative to a radical) rather than full tables per verb. `radical =
-  infinitive minus the template's own infinitive-ending`; each form = `radical +
-  template's stored suffix`.
-- Passé composé is not a template entry (it's a compound tense) — built manually as
-  `[auxiliary's present tense] + [past participle]`.
+- Source (since 2026-12-04): English Wiktionary's French conjugation tables
+  (`fr-conj-auto`), as extracted by kaikki.org (Wiktextract), CC BY-SA 4.0. Downloaded
+  per verb on first use into `raw_verbs_fr_kaikki/` (git-ignored) by
+  `scripts/kaikki.ps1`, the helper both the Spanish and French builds use. Forms are
+  **looked up verbatim**. Before that: Verbiste's templates via
+  `gauthier-th/conjugation-fr` (GPL-2.0), with forms computed as radical + suffix;
+  replaced so that no data source is GPL (see "Switch to kaikki" below).
+- Where a Wiktionary cell has two spellings, `$variantChoice` in the build picks one:
+  payer keeps *paie* (Wiktionary lists *paye* first), répéter's future/conditional
+  keeps the traditional *répéterai* (Wiktionary lists the 1990 *répèterai* first).
+  Both choices match what the app had from Verbiste.
+- Passé composé is built as `[auxiliary's present tense] + [past participle]`
+  (masculine plural = participle + s for être-verbs' plural persons).
   - **Bug, now fixed**: originally used the masculine *singular* participle for every
     person. Être-verbs need the masculine *plural* variant for nous/vous/ils ("sommes
     allés", not "allé"). Avoir-verbs never agree, so they were never affected.
@@ -43,12 +90,24 @@ hand-modified. Written as a reference for future changes, not user-facing.
 - 100 verbs, hand-curated. `rank` comes from summed inflected-form frequency (see
   "Ranking: Spanish and French" below) — no longer just curated-list position.
 
+### Switch to kaikki (2026-12-04)
+
+`scripts/compare_french_kaikki.ps1` compared kaikki with the Verbiste-built data:
+all 111 verbs present, 3,552 forms compared (4 simple tenses, passé composé, both
+participles), 34 different, all spelling variants (payer *paye*/*paie*, répéter
+*répèterai*/*répéterai*; the build keeps the old ones) plus the auxiliary row:
+Wiktionary marks partir, sortir, tomber, monter, descendre and rentrer as taking
+avoir or être, so the être list stays hand-maintained. After the switch the rebuilt
+`verbs.french.json` has the same forms, ranks and irregular flags as before; only
+`generatedFrom` changed. The irregular flag is now computed from the forms (see
+"Irregular means different things per source"), with the same result for all 111.
+
 ### Verified against Lefff — clean result, unlike Italian
 
 A verification pass against Lefff (Lexique des Formes Fléchies du Français,
 Benoît Sagot / INRIA, via `french-verbs-lefff`'s `conjugations.json`, LGPL-LR —
 see "French: a lookup option" below) found **no spelling bugs** in the current
-Verbiste-computed French data. This is a meaningfully different result than
+Verbiste-computed French data (the source until 2026-12-04). This is a meaningfully different result than
 Italian's same kind of check, which found real template-assignment bugs — French
 did not turn up the same "verb listed twice with conflicting templates" problem,
 so there's no equivalent evidence-based case for switching French off Verbiste
@@ -288,7 +347,9 @@ Options toggle. Leave 2 for later.
 Also parked: re-adding Italian gap verbs via Morph-it; deeper homograph audit for
 Spanish/French ranking; Lexique383 license; subjunctive (the Spanish data already
 has it) as extra tense chips; a small "irregular" tag above the card; Spanish
-"cambiar" (missing from the Jehle CSV, so left out of Essentials).
+"cambiar" (missing from the Jehle CSV, so left out of Essentials; kaikki has it, so
+it could be added now: add it to `essentials_es.tsv` and `english_es.tsv`, then fetch
+and rebuild).
 
 ## First-run tutorial
 
@@ -322,22 +383,24 @@ flashcard app's Essentials deck minus phrases and reflexives (hay, il y a, c'è,
 se lever, sedersi...); the reflexive ones are not drilled.
 
 **Irregular means different things per source**, on purpose:
-- Spanish (Jehle forms) and Italian (Morph-it forms): compared with the regular
+- Spanish (Wiktionary forms) and Italian (Morph-it forms): compared with the regular
   -ar/-er/-ir (-are/-ere/-ire) pattern over the five drilled tenses, gerund and
   participle, ignoring accents and pure spelling adjustments (ES pagué/busqué/escojo/
   leyó; IT cerchi/mangerò). Stem-changers (pensar), -zco verbs, -uir verbs and
   irregular stems/participles count as irregular. Italian `perdere` is hand-forced to
   irregular (Morph-it's longest-form pick hides `perso`).
-- French: read off the Verbiste template name. Regular = plain -er, finir-type -ir,
-  vendre-type -re, and spelling-change -er (manger, commencer, payer, acheter,
-  appeler, répéter, nettoyer). Third-group -ir/-oir and the rest are irregular.
+- French: regular = -er verbs except aller and envoyer (so spelling-change -er verbs like
+  manger, commencer, payer, acheter, appeler, répéter, nettoyer count as regular),
+  -ir verbs with -issons (finir type), and -dre verbs with -dons and a -du participle
+  (vendre type). Everything else is irregular. (Until 2026-12-04 this was read off
+  Verbiste's template names; the computed rule gives the same flags.)
 - Impersonal Spanish `ocurrir` has no yo/tú/nosotros forms; the drill now only offers
   pronouns the verb has (before, asking for e.g. its yo form had no answer to check against).
 
 ## Review, stats and settings
 
 - `progress.js` keeps per-language progress in localStorage (`<prefix>_progress_v1`): days practiced, per-step and per-verb right/wrong counts, the to-review list (verb -> missed tenses) and a reviewed counter. The in-session repeat queue (after 4, then 12 other verbs) is memory only.
-- Top bar: language, 📖 (what to practice this session: verbs, tenses, pronouns, strict accents), streak, light/dark, ⚙ Settings. (The ☕ tip link was taken out of the top bar, footer and Settings on 2026-12-04 until the data licences are checked: Jehle's Spanish data is CC BY-NC-SA, non-commercial.)
+- Top bar: language, 📖 (what to practice this session: verbs, tenses, pronouns, strict accents), streak, light/dark, ⚙ Settings. (The ☕ tip link was taken out of the top bar, footer and Settings on 2026-12-04 until the data licences are checked: Jehle's Spanish data was CC BY-NC-SA, non-commercial. Spanish now comes from Wiktionary, CC BY-SA, so no data source is non-commercial; bringing the link back is still to decide.)
 - Data & credits: `credits.js` holds the list; `settings.js` shows it as a sheet from Settings → Help and from the footer link (`#creditsLink`). When a source changes, update `credits.js`, the build script's `generatedFrom` line and `README.md` together.
 - ⚙ Settings (`settings.js`) copies Repaso's layout: Progress (Stats), Appearance, Your data (backup file of the `conjuga*`, `conjugue*`, `coniuga*`, `verb_tier`, `drill_*` keys), Help (tutorial, What's new, Data & credits, version).
 - `stats.js`: tiles, coverage, accuracy by tense and verb type (regular/irregular, then the language's endings), hardest verbs (4+ answers; tap to practice), reset.

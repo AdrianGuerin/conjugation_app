@@ -37,7 +37,7 @@ for ($i = 0; $i -lt $sample.Count; $i++) {
 }
 
 $result = [ordered]@{
-  generatedFrom = "fred-jehle-spanish-verbs (sample)"
+  generatedFrom = "English Wiktionary via kaikki.org, CC BY-SA 4.0 (sample)"
   verbs = $trimmed
 }
 

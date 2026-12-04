@@ -28,10 +28,11 @@ Then open http://localhost:8091/.
 
 The conjugation data comes from these sources. Each generated file in `data/` keeps its source's licence.
 
-- **Spanish** (`data/verbs.json`): conjugations and English meanings from [Fred Jehle's Spanish Verb Database](https://github.com/ghidinelli/fred-jehle-spanish-verbs), CC BY-NC-SA 3.0.
-- **French** (`data/verbs.french.json`): conjugations from [Verbiste](http://sarrazip.com/dev/verbiste.html), via [conjugation-fr](https://github.com/gauthier-th/conjugation-fr), GPL-2.0. Checked against Lefff (LGPL-LR).
+- **Spanish** (`data/verbs.json`): conjugations from [Wiktionary](https://en.wiktionary.org/), CC BY-SA 4.0, as extracted by [kaikki.org](https://kaikki.org/) ([Wiktextract](https://github.com/tatuylonen/wiktextract), Tatu Ylonen). Built with `scripts/build_data.ps1`.
+- **French** (`data/verbs.french.json`): conjugations from [Wiktionary](https://en.wiktionary.org/), CC BY-SA 4.0, as extracted by [kaikki.org](https://kaikki.org/). Built with `scripts/build_french_data.ps1`.
+- Both builds download the kaikki entries they need on first use (`scripts/kaikki.ps1`).
 - **Italian** (`data/verbs.italian.json`): conjugations from [Morph-it!](http://sslmit.unibo.it/morphit) by Marco Baroni and Eros Zanchetta, CC BY-SA 2.0 / LGPL.
 - **Verb order**: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (from OpenSubtitles), CC BY-SA 4.0, for Spanish and French; [LeFFI](https://github.com/matteo-pellegrini/LeFFI), CC BY-SA 4.0, for Italian.
-- The verb lists, and the English meanings for French and Italian, are our own.
+- The verb lists and English meanings are our own.
 
 The same list appears in the app under **Settings → Help → Data & credits**. When a source changes, update `credits.js`, the build script's `generatedFrom` line and this section together.

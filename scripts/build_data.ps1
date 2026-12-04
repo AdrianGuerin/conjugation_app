@@ -1,12 +1,14 @@
-# Builds data/verbs.json from raw_verbs.csv for the curated starter verb list.
-# Captures ALL moods/tenses found in the source for each chosen verb (not just
-# the 5 simple-indicative tenses the v1 app drills) so future expansion to
-# subjunctive/imperative/perfect tenses doesn't require re-processing the CSV.
+# Builds data/verbs.json from English Wiktionary's conjugation tables, as
+# extracted by kaikki.org (raw_verbs_es_kaikki/, downloaded on first use by
+# scripts/kaikki.ps1; CC BY-SA 4.0), for the curated verb list.
+# Stores every mood/tense (not just the 5 indicative tenses the app drills) so
+# adding subjunctive/imperative/perfect drills needs no new data.
+# (Until 2026-12-04 this read Fred Jehle's database, raw_verbs.csv, which is
+# CC BY-NC-SA: non-commercial.)
 
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
-$csvPath = Join-Path $root "raw_verbs.csv"
 $outPath = Join-Path $root "data\verbs.json"
 $freqPath = Join-Path $root "raw_verbs_es_freq.txt"
 
@@ -46,27 +48,114 @@ Get-Content -Encoding UTF8 -Path (Join-Path $PSScriptRoot "essentials_es.tsv") |
 $extra = @($essentials.Keys | Where-Object { $curated -notcontains $_ })
 $all = @($curated) + $extra
 
-$rows = Import-Csv -Path $csvPath -Encoding UTF8
+# English glosses: our own, one per verb (scripts/english_es.tsv).
+$english = @{}
+Get-Content -Encoding UTF8 -Path (Join-Path $PSScriptRoot "english_es.tsv") | ForEach-Object {
+  $p = $_ -split "`t"
+  if ($p.Count -ge 2) { $english[$p[0]] = $p[1] }
+}
+foreach ($v in $all) { if (-not $english.ContainsKey($v)) { throw "Verb '$v' needs an English gloss in scripts/english_es.tsv" } }
+
+# --- Conjugations from kaikki.org -----------------------------------------
+# raw_verbs_es_kaikki/<verb>.jsonl (downloaded on first use by scripts/kaikki.ps1): one JSON
+# entry per line; the verb entry's "forms" hold Wiktionary's es-conj table as
+# {form, tags[]} with source "conjugation". Skipped: vos forms ("vos-form"),
+# the -se imperfect subjunctive ("imperfect-se"; the app stores the -ra one)
+# and forms with pronouns attached ("combined-form"). Compound tenses are
+# haber + the masculine singular past participle. Checked form by form
+# against the previous source (Jehle) with scripts/compare_spanish_kaikki.ps1.
+. (Join-Path $PSScriptRoot "kaikki.ps1")
+# Spanish-only skips, on top of the helper's: voseo and the -se imperfect subjunctive.
+$esSkip = @("vos-form", "imperfect-se")
+function Read-KaikkiTable([string]$inf) { return , (Get-KaikkiTable "es" $inf) }
+function Find-Form($table, [string[]]$need, [string[]]$not = @()) { return Find-KaikkiForm $table $need ($not + $esSkip) }
+
+$pretK = "Pret" + [string][char]0x00E9 + "rito"
+$personTags = [ordered]@{
+  "1s" = @("first-person", "singular"); "2s" = @("second-person", "singular"); "3s" = @("third-person", "singular")
+  "1p" = @("first-person", "plural"); "2p" = @("second-person", "plural"); "3p" = @("third-person", "plural")
+}
+# Imperative: 2s tu, 3s usted, 1p nosotros, 2p vosotros, 3p ustedes (no 1s).
+$impTags = [ordered]@{
+  "1s" = $null; "2s" = @("second-person", "singular"); "3s" = @("formal", "singular")
+  "1p" = @("first-person", "plural"); "2p" = @("second-person", "plural"); "3p" = @("formal", "plural")
+}
+# mood, tense, tags (same order as the app's data has always had)
+$simpleTenses = @(
+  @("Indicativo", "Presente", @("indicative", "present")),
+  @("Indicativo", "Futuro", @("indicative", "future")),
+  @("Indicativo", "Imperfecto", @("indicative", "imperfect")),
+  @("Indicativo", $pretK, @("indicative", "preterite")),
+  @("Indicativo", "Condicional", @("conditional"))
+)
+$compoundInd = @(
+  @(($pretK + " perfecto"), @("indicative", "present")),
+  @("Futuro perfecto", @("indicative", "future")),
+  @("Pluscuamperfecto", @("indicative", "imperfect")),
+  @(($pretK + " anterior"), @("indicative", "preterite")),
+  @("Condicional perfecto", @("conditional"))
+)
+$subjSimple = @(
+  @("Presente", @("subjunctive", "present")),
+  @("Imperfecto", @("subjunctive", "imperfect")),
+  @("Futuro", @("subjunctive", "future"))
+)
+$compoundSubj = @(
+  @(($pretK + " perfecto"), @("subjunctive", "present")),
+  @("Futuro perfecto", @("subjunctive", "future")),
+  @("Pluscuamperfecto", @("subjunctive", "imperfect"))
+)
+# Verbs used in the third person only: the other persons are left empty, as
+# the app has always had them (Wiktionary lists every person).
+$thirdPersonOnly = @("ocurrir")
+
+$haberTable = Read-KaikkiTable "haber"
+$notInd = @("subjunctive", "imperative"); $notSubj = @("imperative")
+
+function Get-Cell($table, $need, $not, $only3) {
+  $cell = [ordered]@{}
+  foreach ($k in $personTags.Keys) {
+    $cell[$k] = if ($only3 -and $k -notlike "3*") { $null } else { Find-Form $table ($need + $personTags[$k]) $not }
+  }
+  return $cell
+}
+function Get-CompoundCell($need, $not, $participle, $only3) {
+  $cell = [ordered]@{}
+  foreach ($k in $personTags.Keys) {
+    $aux = Find-Form $haberTable ($need + $personTags[$k]) $not
+    $cell[$k] = if ($only3 -and $k -notlike "3*") { $null } elseif ($aux) { "$aux $participle" } else { $null }
+  }
+  return $cell
+}
+
 $byVerb = [ordered]@{}
-
-foreach ($v in $all) { $byVerb[$v] = [ordered]@{} }
-
-foreach ($row in $rows) {
-  if (-not $byVerb.Contains($row.infinitive)) { continue }
-
-  $moodKey = $row.mood
-  if (-not $byVerb[$row.infinitive].Contains($moodKey)) {
-    $byVerb[$row.infinitive][$moodKey] = [ordered]@{}
+$extraInfo = @{}
+foreach ($v in $all) {
+  $table = Read-KaikkiTable $v
+  $only3 = $thirdPersonOnly -contains $v
+  $participle = Find-Form $table @("participle", "masculine", "singular")
+  $gerund = Find-Form $table @("gerund")
+  if (-not $participle -or -not $gerund) { throw "No gerund/participle for '$v'" }
+  $ind = [ordered]@{}
+  foreach ($t in $simpleTenses) { $ind[$t[1]] = Get-Cell $table $t[2] $notInd $only3 }
+  foreach ($t in $compoundInd) { $ind[$t[0]] = Get-CompoundCell $t[1] $notInd $participle $only3 }
+  $subj = [ordered]@{}
+  foreach ($t in $subjSimple) { $subj[$t[0]] = Get-Cell $table $t[1] $notSubj $only3 }
+  foreach ($t in $compoundSubj) { $subj[$t[0]] = Get-CompoundCell $t[1] $notSubj $participle $only3 }
+  $impPos = [ordered]@{}; $impNeg = [ordered]@{}
+  foreach ($k in $impTags.Keys) {
+    if (-not $impTags[$k] -or ($only3 -and $k -notlike "3*")) { $impPos[$k] = $null; $impNeg[$k] = $null; continue }
+    $impPos[$k] = Find-Form $table (@("imperative") + $impTags[$k]) @("negative")
+    $neg = Find-Form $table (@("imperative", "negative") + $impTags[$k])
+    $impNeg[$k] = if ($neg) { "no $neg" } else { $null }
   }
-
-  $byVerb[$row.infinitive][$moodKey][$row.tense] = [ordered]@{
-    "1s" = if ($row.form_1s) { $row.form_1s } else { $null }
-    "2s" = if ($row.form_2s) { $row.form_2s } else { $null }
-    "3s" = if ($row.form_3s) { $row.form_3s } else { $null }
-    "1p" = if ($row.form_1p) { $row.form_1p } else { $null }
-    "2p" = if ($row.form_2p) { $row.form_2p } else { $null }
-    "3p" = if ($row.form_3p) { $row.form_3p } else { $null }
+  $byVerb[$v] = [ordered]@{
+    "Indicativo" = $ind
+    "Subjuntivo" = $subj
+    "Imperativo Afirmativo" = [ordered]@{ "Presente" = $impPos }
+    "Imperativo Negativo" = [ordered]@{ "Presente" = $impNeg }
   }
+  $extraInfo[$v] = @{ gerund = $gerund; participle = $participle }
 }
 
 # Recursively collects every leaf string value out of the nested
@@ -173,21 +262,17 @@ function Test-IrregularEs([string]$inf, $moodForms, [string]$gerund, [string]$pa
 $unranked = New-Object System.Collections.Generic.List[object]
 
 foreach ($v in $all) {
-  $firstRow = $rows | Where-Object { $_.infinitive -eq $v } | Select-Object -First 1
-  if (-not $firstRow) {
-    Write-Warning "No rows found for verb: $v"
-    continue
-  }
+  $info = $extraInfo[$v]
   $allForms = (Get-AllStrings $byVerb[$v])
   $allForms.Add($v)
-  $allForms.Add($firstRow.gerund)
-  $allForms.Add($firstRow.pastparticiple)
+  $allForms.Add($info.gerund)
+  $allForms.Add($info.participle)
   $unranked.Add([pscustomobject]@{
     infinitive = $v
-    english = $firstRow.infinitive_english
+    english = $english[$v]
     freq = Get-FrequencySum $allForms
-    gerund = $firstRow.gerund
-    participle = $firstRow.pastparticiple
+    gerund = $info.gerund
+    participle = $info.participle
     forms = $byVerb[$v]
     isExtra = ($extra -contains $v)
   })
@@ -218,7 +303,7 @@ foreach ($v in $ordered) {
 }
 
 $result = [ordered]@{
-  generatedFrom = "fred-jehle-spanish-verbs (jehle_verb_database.csv); ranked by summed inflected-form frequency from hermitdave/FrequencyWords (OpenSubtitles-derived, CC BY-SA 4.0)"
+  generatedFrom = "English Wiktionary conjugation tables via kaikki.org (Wiktextract), CC BY-SA 4.0; English glosses our own; ranked by summed inflected-form frequency from hermitdave/FrequencyWords (OpenSubtitles-derived, CC BY-SA 4.0)"
   verbs = $verbList
 }
 

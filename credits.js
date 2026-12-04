@@ -6,14 +6,14 @@ window.CREDITS = {
     {
       title: 'Spanish',
       items: [
-        'Conjugations and English meanings: <a href="https://github.com/ghidinelli/fred-jehle-spanish-verbs" target="_blank" rel="noopener">Fred Jehle\'s Spanish Verb Database</a> (CC BY-NC-SA 3.0).',
+        'Conjugations: <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0), extracted by <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> (Wiktextract, Tatu Ylonen).',
         'Verb order: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> by Hermit Dave, from OpenSubtitles (CC BY-SA 4.0).'
       ]
     },
     {
       title: 'French',
       items: [
-        'Conjugations: <a href="http://sarrazip.com/dev/verbiste.html" target="_blank" rel="noopener">Verbiste</a>, via <a href="https://github.com/gauthier-th/conjugation-fr" target="_blank" rel="noopener">conjugation-fr</a> (GPL-2.0), checked against Lefff (LGPL-LR).',
+        'Conjugations: <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a> (CC BY-SA 4.0), extracted by <a href="https://kaikki.org/" target="_blank" rel="noopener">kaikki.org</a> (Wiktextract, Tatu Ylonen).',
         'Verb order: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> (CC BY-SA 4.0).'
       ]
     },
@@ -27,7 +27,7 @@ window.CREDITS = {
     {
       title: 'About the data',
       items: [
-        'The verb lists, and the English meanings for French and Italian, are our own. Each data file keeps its source\'s licence.',
+        'The verb lists and English meanings are our own. Each data file keeps its source\'s licence.',
         'Your progress is saved in this browser only. Nothing is sent anywhere.'
       ]
     }
