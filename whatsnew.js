@@ -1,11 +1,12 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> About). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.6',
+  version: '1.7',
   entries: [
     {
       date: '4 December 2026',
       items: [
+        'Opened from your home screen, the logo now stays a moment before the app appears, instead of a quick flash.',
         '<strong>Install it as an app</strong>: Settings → About → Install app, or the one-time tip that offers it. It opens on the language you used last and works offline.',
         'The &#9749; tip link is back, now that every data source allows it.',
         'Spanish and French conjugations now come from Wiktionary (the French forms are unchanged). Spanish has new, clearer English meanings (for example <em>ser</em>: to be (identity, nature); <em>estar</em>: to be (state, location)).',
