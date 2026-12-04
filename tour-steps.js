@@ -55,11 +55,8 @@
       },
       {
         target: firstVisible(['.lang-menu', '#langSwitch']),
-        title: isPhone() ? 'Language' : 'Language and verb list',
-        text: isPhone()
-          ? 'Switch between Spanish, French and Italian here.'
-          : 'Switch language here. Point at a language to also pick how many of the most ' +
-            'common verbs to practice: top 20, 50, 100 or the Essentials list.'
+        title: 'Language',
+        text: 'Switch between Spanish, French and Italian here. Your choices carry over.'
       },
       {
         target: '#optionsToggle',

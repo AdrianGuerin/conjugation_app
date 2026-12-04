@@ -474,8 +474,7 @@ footer a { color: var(--accent); }
   font-size: 0.7rem;
 }
 
-.lang-list,
-.size-list {
+.lang-list {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -497,26 +496,7 @@ footer a { color: var(--accent); }
   display: flex;
 }
 
-.lang-row {
-  position: relative;
-}
-
-/* The sub-list sits flush against the right edge of the language list (no
-   gap), so the mouse can travel from a language into it without leaving the
-   row and closing it. */
-.size-list {
-  position: absolute;
-  top: -0.3rem;
-  left: 100%;
-  z-index: 31;
-}
-
-.lang-row.open .size-list {
-  display: flex;
-}
-
-.lang-item,
-.size-item {
+.lang-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -534,35 +514,18 @@ footer a { color: var(--accent); }
   cursor: pointer;
 }
 
-.lang-item:hover,
-.size-item:hover,
-.lang-row.open > .lang-item {
+.lang-item:hover {
   background: var(--bg);
   color: var(--accent);
 }
 
-.lang-row.current .lang-item-label {
+.lang-item.current .lang-item-label {
   font-weight: 700;
 }
 
 .lang-item-arrow {
-  color: var(--muted);
-}
-
-.size-item {
-  justify-content: flex-start;
-  gap: 0.4rem;
-}
-
-.size-check {
-  display: inline-block;
-  width: 1em;
   color: var(--accent);
   font-weight: 700;
-}
-
-.size-item.active {
-  font-weight: 600;
 }
 
 @media (max-width: 600px) {
@@ -616,17 +579,9 @@ footer a { color: var(--accent); }
   left: auto;
   right: 0;
 }
-.size-list.flip {
-  left: auto;
-  right: 100%;
-}
 
 @media (max-width: 600px) {
-  .size-list {
-    min-width: 0;
-  }
-  .lang-item,
-  .size-item {
+  .lang-item {
     padding: 0.5rem 0.55rem;
   }
 }
