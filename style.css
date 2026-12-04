@@ -590,8 +590,7 @@ footer a { color: var(--accent); }
 
   /* Phone: the cascade is for mouse hover. Instead the plain language <select>
      comes back showing just its flag (its native list, with flag + name, opens
-     when tapped), and the Top N select moves into the Options popup
-     (langmenu.js moves it there). */
+     when tapped); the verb list is chosen in the Options popup. */
   .has-lang-menu .lang-menu {
     display: none;
   }
@@ -601,17 +600,6 @@ footer a { color: var(--accent); }
     padding-left: 0.5rem;
     padding-right: 0.2rem;
     text-overflow: clip;
-  }
-  .options-panel .tier-select {
-    display: block;
-    color: var(--ink);
-    border-radius: 8px;
-  }
-  .tier-row {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--muted);
   }
 }
 
@@ -641,4 +629,106 @@ footer a { color: var(--accent); }
   .size-item {
     padding: 0.5rem 0.55rem;
   }
+}
+
+/* ---- Options popup: verb list and tenses (built by drillsettings.js) ---- */
+.options-panel {
+  width: min(19rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.ds-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.options-panel > :first-child .ds-label:first-child,
+#drillSettings > .ds-label:first-child {
+  margin-top: 0;
+}
+
+.ds-count {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ds-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: -0.2rem;
+}
+
+.ds-chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ds-chip:hover {
+  border-color: var(--accent);
+}
+
+.ds-chip.on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+
+.ds-seg {
+  display: flex;
+  margin-top: 0.1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ds-seg-btn {
+  flex: 1;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  color: var(--muted);
+  background: var(--card);
+  border: 0;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.ds-seg-btn:first-child {
+  border-left: 0;
+}
+
+.ds-seg-btn.on {
+  color: var(--accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+
+.ds-chip:focus-visible,
+.ds-seg-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#drillSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }

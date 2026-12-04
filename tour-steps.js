@@ -22,12 +22,14 @@
     var appName = (document.querySelector('.topbar h1') || {}).textContent || 'the drill';
     var hasVosotros = !!document.getElementById('includeVosotros');
 
-    var optionBits = [];
+    var optionBits = [
+      'choose your verbs (Top 20, 50, 100 or the Essentials list, and all, regular only or irregular only)',
+      'pick which tenses to practise'
+    ];
     if (hasVosotros) optionBits.push('include or skip vosotros');
     optionBits.push('require exact accents');
-    if (isPhone()) optionBits.push('choose how many of the most common verbs to practise');
     var optionsText =
-      'Settings: ' + optionBits.join(', ') + '. You can also replay this tutorial from here.';
+      'Here you can ' + optionBits.join(', ') + '. You can also replay this tutorial from here.';
 
     return [
       {
@@ -54,11 +56,11 @@
       },
       {
         target: firstVisible(['.lang-menu', '#langSwitch']),
-        title: 'Language and verb list',
+        title: isPhone() ? 'Language' : 'Language and verb list',
         text: isPhone()
           ? 'Switch between Spanish, French and Italian here.'
           : 'Switch language here. Point at a language to also pick how many of the most ' +
-            'common verbs to practise: top 20, 50 or 100.'
+            'common verbs to practise: top 20, 50, 100 or the Essentials list.'
       },
       {
         target: '#optionsToggle',

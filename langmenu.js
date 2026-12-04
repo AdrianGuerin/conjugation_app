@@ -7,7 +7,8 @@
 // Choosing a size switches to that language with that size.
 //
 // (On phones CSS hides this menu: the plain language <select> shows flag-only
-// with its native picker, and the Top N select moves into the Options popup.)
+// with its native picker, and the verb list is chosen in the Options popup,
+// see drillsettings.js.)
 //
 // The original <select>s stay in the page, hidden, as the source of truth: the
 // app code listens to their `change` events and reads their values, so
@@ -74,7 +75,7 @@
         b.setAttribute('role', 'menuitemradio');
         b.dataset.value = to.value;
         b.appendChild(el('span', 'size-check', ''));
-        b.appendChild(el('span', null, 'Top ' + to.value + ' verbs'));
+        b.appendChild(el('span', null, /^[0-9]+$/.test(to.value) ? 'Top ' + to.value + ' verbs' : 'Essentials'));
         b.addEventListener('click', function () {
           choose(lo.value, to.value);
         });
@@ -176,27 +177,6 @@
     window.addEventListener('resize', close);
     tierSel.addEventListener('change', syncChecks);
     window.addEventListener('load', syncChecks); // app restores the saved size on start
-
-    // Phone: the Top N select lives in the Options popup (a "Verbs" row), and
-    // the language <select> is shown flag-only by CSS. It's the same element
-    // the app already holds a reference to; only its parent changes.
-    var optionsPanel = document.getElementById('optionsPanel');
-    if (optionsPanel) {
-      var tierRow = el('label', 'tier-row');
-      tierRow.appendChild(el('span', null, 'Verbs'));
-      var phone = window.matchMedia('(max-width: 600px)');
-      var placeTier = function () {
-        if (phone.matches) {
-          tierRow.appendChild(tierSel);
-          optionsPanel.insertBefore(tierRow, optionsPanel.firstChild);
-        } else {
-          tierRow.remove();
-          langSel.insertAdjacentElement('afterend', tierSel);
-        }
-      };
-      placeTier();
-      if (phone.addEventListener) phone.addEventListener('change', placeTier);
-    }
 
     controls.insertBefore(wrap, controls.firstChild);
     document.documentElement.classList.add('has-lang-menu');

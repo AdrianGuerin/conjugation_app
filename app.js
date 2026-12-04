@@ -40,7 +40,6 @@ const EXTRA_FORMS = [
   { key: "gerund", label: "Gerundio" },
   { key: "participle", label: "Participio" },
 ];
-const TOTAL_STEPS = ACTIVE_TENSES.length + EXTRA_FORMS.length;
 
 const PRONOUNS = [
   { key: "1s", label: "yo" },
@@ -138,8 +137,7 @@ function closeOptionsPanel() {
 }
 
 function applyTierSize() {
-  const tier = parseInt(els.verbListSize.value, 10) || DEFAULT_TIER;
-  verbs = allVerbs.filter((v) => v.rank <= tier);
+  verbs = DrillSettings.filter(allVerbs);
 }
 
 function pickWeightedVerb(excludeInfinitive) {
@@ -161,15 +159,21 @@ function pickWeightedVerb(excludeInfinitive) {
   return verbs[verbs.length - 1];
 }
 
-function pickPronoun() {
-  const pool = els.includeVosotros.checked ? PRONOUNS : PRONOUNS.filter((p) => p.key !== "2p");
+// A pronoun is only offered if the verb has a form for it in every drilled tense
+// (an impersonal verb such as "ocurrir" only exists in the third person).
+function pickPronoun(verb) {
+  const base = els.includeVosotros.checked ? PRONOUNS : PRONOUNS.filter((p) => p.key !== "2p");
+  const usable = base.filter((p) =>
+    ACTIVE_TENSES.every((t) => verb.forms[ACTIVE_MOOD][t][p.key])
+  );
+  const pool = usable.length ? usable : base;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function prepareRound() {
   const prevVerb = round ? round.verb.infinitive : null;
   const verb = pickWeightedVerb(prevVerb);
-  const pronoun = pickPronoun();
+  const pronoun = pickPronoun(verb);
   round = { verb, pronoun, tenseIndex: 0, correctCount: 0 };
 
   els.headerVerb.textContent = verb.infinitive;
@@ -188,9 +192,19 @@ function playEnter(el) {
   el.classList.add("enter");
 }
 
+// The tenses to drill come from the Options popup (DrillSettings); gerund and
+// participle are one chip there. Fixed when the verb's drill starts, so a change
+// made mid-verb applies from the next verb.
+function buildSteps() {
+  const sel = DrillSettings.selected();
+  const steps = sel.tenses.map((i) => ({ extra: false, i }));
+  if (sel.extras) EXTRA_FORMS.forEach((_, j) => steps.push({ extra: true, i: j }));
+  return steps;
+}
+
 function buildDots() {
   els.progressDots.innerHTML = "";
-  for (let i = 0; i < TOTAL_STEPS; i++) {
+  for (let i = 0; i < round.steps.length; i++) {
     const dot = document.createElement("span");
     dot.className = "dot";
     els.progressDots.appendChild(dot);
@@ -204,6 +218,7 @@ function updateDot(index, state) {
 }
 
 function startRound() {
+  round.steps = buildSteps();
   els.roundIntro.classList.add("hidden");
   els.drill.classList.remove("hidden");
   buildDots();
@@ -213,8 +228,8 @@ function startRound() {
 
 function showCurrentTense() {
   const idx = round.tenseIndex;
-  els.tenseLabel.textContent =
-    idx < ACTIVE_TENSES.length ? ACTIVE_TENSES[idx] : EXTRA_FORMS[idx - ACTIVE_TENSES.length].label;
+  const step = round.steps[idx];
+  els.tenseLabel.textContent = step.extra ? EXTRA_FORMS[step.i].label : ACTIVE_TENSES[step.i];
   els.feedback.classList.add("hidden");
   els.feedback.innerHTML = "";
   els.answerInput.value = "";
@@ -238,10 +253,11 @@ function checkAnswer(userInput, correctForm, strict) {
 
 function submitAnswer() {
   const idx = round.tenseIndex;
-  const isExtra = idx >= ACTIVE_TENSES.length;
+  const step = round.steps[idx];
+  const isExtra = step.extra;
   const correctForm = isExtra
-    ? round.verb[EXTRA_FORMS[idx - ACTIVE_TENSES.length].key]
-    : round.verb.forms[ACTIVE_MOOD][ACTIVE_TENSES[idx]][round.pronoun.key];
+    ? round.verb[EXTRA_FORMS[step.i].key]
+    : round.verb.forms[ACTIVE_MOOD][ACTIVE_TENSES[step.i]][round.pronoun.key];
   const strict = els.strictAccents.checked;
   const result = checkAnswer(els.answerInput.value, correctForm, strict);
 
@@ -265,14 +281,14 @@ function submitAnswer() {
   if (result.correct) round.correctCount++;
 
   els.answerInput.readOnly = true;
-  const isLast = idx >= TOTAL_STEPS - 1;
+  const isLast = idx >= round.steps.length - 1;
   els.checkBtn.textContent = isLast ? "See results" : "Next tense →";
   waitingToAdvance = true;
 }
 
 function advance() {
   round.tenseIndex++;
-  if (round.tenseIndex >= TOTAL_STEPS) {
+  if (round.tenseIndex >= round.steps.length) {
     finishRound();
   } else {
     showCurrentTense();
@@ -282,7 +298,7 @@ function advance() {
 function finishRound() {
   els.drill.classList.add("hidden");
   els.roundSummary.classList.remove("hidden");
-  els.summaryLine.textContent = `${round.correctCount} / ${TOTAL_STEPS} correct for "${round.verb.infinitive}"`;
+  els.summaryLine.textContent = `${round.correctCount} / ${round.steps.length} correct for "${round.verb.infinitive}"`;
   playEnter(els.roundSummary);
 }
 
@@ -301,6 +317,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (e.key !== "Enter") return;
+  if (els.optionsPanel.contains(e.target)) return;
   if (!els.roundIntro.classList.contains("hidden")) {
     e.preventDefault();
     startRound();
@@ -347,7 +364,7 @@ els.includeVosotros.addEventListener("change", () => {
   // is left alone; "Next verb" already picks fresh anyway.
   const roundInProgress = round && els.roundSummary.classList.contains("hidden");
   if (!els.includeVosotros.checked && roundInProgress && round.pronoun.key === "2p") {
-    round.pronoun = pickPronoun();
+    round.pronoun = pickPronoun(round.verb);
     round.tenseIndex = 0;
     round.correctCount = 0;
     els.headerPronoun.textContent = round.pronoun.label;
@@ -362,8 +379,8 @@ els.langSwitch.addEventListener("change", () => {
   window.location.href = els.langSwitch.value;
 });
 
-els.verbListSize.addEventListener("change", () => {
-  safeSet(TIER_KEY, els.verbListSize.value);
+// The verb pool changed (list size or regular/irregular choice).
+function refreshPool() {
   applyTierSize();
   // Only disrupt the current round if its verb actually fell out of the new
   // (possibly smaller) pool. Expanding the pool (e.g. 20 -> 100) never
@@ -371,6 +388,11 @@ els.verbListSize.addEventListener("change", () => {
   // no reason to jump to a different verb just because more became available.
   const verbStillValid = round && verbs.some((v) => v.infinitive === round.verb.infinitive);
   if (allVerbs.length && !verbStillValid) prepareRound();
+}
+
+els.verbListSize.addEventListener("change", () => {
+  safeSet(TIER_KEY, els.verbListSize.value);
+  refreshPool();
 });
 
 function initWithData(data) {
@@ -378,7 +400,18 @@ function initWithData(data) {
   els.strictAccents.checked = safeGet(STRICT_KEY) === "1";
   els.includeVosotros.checked = safeGet(VOSOTROS_KEY) === "1";
   els.verbListSize.value = safeGet(TIER_KEY) || String(DEFAULT_TIER);
+  DrillSettings.init({
+    tierSelect: els.verbListSize,
+    host: document.getElementById("drillSettings"),
+    tenses: ACTIVE_TENSES,
+    extrasLabel: "Gerundio & participio",
+    getVerbs: () => allVerbs,
+    onChange: (kind) => {
+      if (kind === "verbs") refreshPool();
+    },
+  });
   applyTierSize();
+  DrillSettings.refresh();
   setStreak(getStreak());
   prepareRound();
 }

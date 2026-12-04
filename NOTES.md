@@ -285,8 +285,10 @@ Today each tense takes two actions: Check, then Next. Options discussed:
 Recommendation when revisited: 3 + 1, "Correct only" on by default, with the
 Options toggle. Leave 2 for later.
 
-Also parked: tense-selection menu in Options; re-adding Italian gap verbs via
-Morph-it; deeper homograph audit for Spanish/French ranking; Lexique383 license.
+Also parked: re-adding Italian gap verbs via Morph-it; deeper homograph audit for
+Spanish/French ranking; Lexique383 license; subjunctive (the Spanish data already
+has it) as extra tense chips; a small "irregular" tag above the card; Spanish
+"cambiar" (missing from the Jehle CSV, so left out of Essentials).
 
 ## First-run tutorial
 
@@ -301,3 +303,33 @@ To reuse in another app: copy `tour.js`/`tour.css`, write a steps file
 `Tour.autoStart('<unique key>', steps)`, and add a replay button that calls
 `Tour.start(steps)`. While the tour is open it captures Enter/Esc/arrow keys so
 the app's own key handlers don't fire.
+
+## Verb sets, irregular filter, tense chooser
+
+The Options popup (`drillsettings.js`) has **Verbs** (Top 20 / 50 / 100 / Essentials,
+then All / Regular / Irregular) and **Tenses** (one chip per drilled tense plus one
+"gerund & participle" chip; at least one stays on). All choices are shared across the
+three language pages in localStorage (`verb_tier_v1`, `drill_verbtype_v1`,
+`drill_tenses_v1`). A tense change applies from the next verb; a verb-set change
+re-picks the verb only if the current one dropped out.
+
+**Data fields** (added by the three `scripts/build_*.ps1`, which still reproduce the
+original 100 verbs byte-for-byte): `essential` (tier 1-3, from
+`scripts/essentials_<lang>.tsv`) and `irregular` (bool). Essentials verbs missing
+from the original 100 are appended after them with rank 101+, so Top 20/50/100 are
+unchanged and never include them (ES +14, FR +11, IT +8). The lists were taken from the
+flashcard app's Essentials deck minus phrases and reflexives (hay, il y a, c'è,
+se lever, sedersi...); the reflexive ones are not drilled.
+
+**Irregular means different things per source**, on purpose:
+- Spanish (Jehle forms) and Italian (Morph-it forms): compared with the regular
+  -ar/-er/-ir (-are/-ere/-ire) pattern over the five drilled tenses, gerund and
+  participle, ignoring accents and pure spelling adjustments (ES pagué/busqué/escojo/
+  leyó; IT cerchi/mangerò). Stem-changers (pensar), -zco verbs, -uir verbs and
+  irregular stems/participles count as irregular. Italian `perdere` is hand-forced to
+  irregular (Morph-it's longest-form pick hides `perso`).
+- French: read off the Verbiste template name. Regular = plain -er, finir-type -ir,
+  vendre-type -re, and spelling-change -er (manger, commencer, payer, acheter,
+  appeler, répéter, nettoyer). Third-group -ir/-oir and the rest are irregular.
+- Impersonal Spanish `ocurrir` has no yo/tú/nosotros forms; the drill now only offers
+  pronouns the verb has (before, asking for e.g. its yo form had no answer to check against).

@@ -239,13 +239,103 @@ $verbList = [ordered]@{
   "raccontare" = "to tell, recount"
 }
 
+
+# "Essentials" verbs (scripts/essentials_it.tsv: infinitive<TAB>tier 1-3, from
+# the flashcard app's Essentials deck, minus phrases and reflexives). Those in
+# the list above just get an `essential` tier; the others are appended after
+# the 100 and ranked 101+, so Top 20/50/100 are unchanged.
+$extraEnglish = @{
+  "piacere" = "to like, be pleasing to"
+  "vivere" = "to live"
+  "camminare" = "to walk"
+  "domandare" = "to ask (a question)"
+  "cucinare" = "to cook"
+  "pulire" = "to clean"
+  "viaggiare" = "to travel"
+  "perdere" = "to lose"
+}
+$essentials = [ordered]@{}
+Get-Content -Encoding UTF8 -Path (Join-Path $PSScriptRoot "essentials_it.tsv") | ForEach-Object {
+  $p = $_ -split "`t"
+  if ($p.Count -ge 2) { $essentials[$p[0]] = [int]$p[1] }
+}
+$extra = @($essentials.Keys | Where-Object { -not $verbList.Contains($_) })
+foreach ($x in $extra) {
+  if (-not $extraEnglish.ContainsKey($x)) { throw "Essentials verb '$x' needs an English gloss in `$extraEnglish" }
+  $verbList[$x] = $extraEnglish[$x]
+}
+
+# --- Irregular flag -------------------------------------------------------
+# A verb is irregular if its present, imperfect, future, conditional, gerund
+# or participle differs from the regular -are/-ere/-ire pattern, ignoring
+# accents and the spelling adjustments that keep the sound (cerco/cerchi,
+# mangio/mangi/mangero). -ire verbs may follow either regular type (dormo or
+# finisco). The auxiliary (essere/avere) is not part of this.
+function Remove-Accents([string]$s) {
+  $n = $s.Normalize([System.Text.NormalizationForm]::FormD)
+  $sb = New-Object System.Text.StringBuilder
+  foreach ($c in $n.ToCharArray()) {
+    if ([System.Globalization.CharUnicodeInfo]::GetUnicodeCategory($c) -ne [System.Globalization.UnicodeCategory]::NonSpacingMark) { [void]$sb.Append($c) }
+  }
+  return $sb.ToString()
+}
+$irregularOverrides = @("perdere")
+function Normalize-It([string]$s) {
+  $s = Remove-Accents $s
+  $s = $s -replace '([cg])h(?=[ei])', '$1'   # cerchi -> cerci
+  $s = $s -replace '([cg])i(?=e)', '$1'      # mangiero -> mangero
+  $s = $s -replace 'ii', 'i'                 # studii -> studi
+  return $s
+}
+function Get-RegularIt([string]$inf, [bool]$iscType) {
+  $kind = $inf.Substring($inf.Length - 3)
+  $stem = $inf.Substring(0, $inf.Length - 3)
+  $reg = @{}
+  switch ($kind) {
+    "are" { $pres = @("o","i","a","iamo","ate","ano"); $impf = "av"; $ger = "ando"; $part = "ato" }
+    "ere" { $pres = @("o","i","e","iamo","ete","ono"); $impf = "ev"; $ger = "endo"; $part = "uto" }
+    "ire" {
+      $pres = if ($iscType) { @("isco","isci","isce","iamo","ite","iscono") } else { @("o","i","e","iamo","ite","ono") }
+      $impf = "iv"; $ger = "endo"; $part = "ito"
+    }
+    default { return $null }
+  }
+  $reg["Presente"] = $pres | ForEach-Object { $stem + $_ }
+  $reg["Imperfetto"] = @("o","i","a","amo","ate","ano") | ForEach-Object { $stem + $impf + $_ }
+  $fstem = $stem + $(if ($kind -eq "are") { "er" } elseif ($kind -eq "ere") { "er" } else { "ir" })
+  $reg["Futuro"] = @("o","ai","a","emo","ete","anno") | ForEach-Object { $fstem + $_ }
+  $reg["Condizionale"] = @("ei","esti","ebbe","emmo","este","ebbero") | ForEach-Object { $fstem + $_ }
+  $reg["_gerund"] = $stem + $ger
+  $reg["_participle"] = $stem + $part
+  return $reg
+}
+function Test-IrregularIt([string]$inf, $moodForms, [string]$gerund, [string]$participle) {
+  foreach ($isc in @($false, $true)) {
+    if ($inf.EndsWith("ire") -or -not $isc) {
+      $reg = Get-RegularIt $inf $isc
+      if ($reg -eq $null) { return $true }
+      $ok = $true
+      foreach ($tense in @("Presente","Imperfetto","Futuro","Condizionale")) {
+        $keys = @("1s","2s","3s","1p","2p","3p")
+        for ($i = 0; $i -lt 6; $i++) {
+          if ((Normalize-It ([string]$moodForms[$tense][$keys[$i]])) -ne (Normalize-It $reg[$tense][$i])) { $ok = $false }
+        }
+      }
+      if ((Normalize-It $gerund) -ne (Normalize-It $reg["_gerund"])) { $ok = $false }
+      if ((Normalize-It $participle) -ne (Normalize-It $reg["_participle"])) { $ok = $false }
+      if ($ok) { return $false }
+    }
+  }
+  return $true
+}
+
 # Verbs that take "essere" (not "avere") as the passato prossimo auxiliary --
 # mostly motion/state verbs, mirroring French's etre-verb list. Unlike French
 # (where "etre" takes "avoir": j'ai ete), Italian's "essere" takes itself as
 # auxiliary (sono stato, not ho stato), so it's included here. Not derivable
 # from Morph-it! (it doesn't tag which auxiliary a verb takes), still
 # hand-maintained.
-$essereVerbs = @("essere", "andare", "venire", "arrivare", "entrare", "uscire", "tornare", "diventare", "apparire", "cadere")
+$essereVerbs = @("essere", "andare", "venire", "arrivare", "entrare", "uscire", "tornare", "diventare", "apparire", "cadere", "piacere")
 
 $script:AUX_PRESENT = @{
   "avere" = [ordered]@{}
@@ -285,16 +375,25 @@ if (($unranked | Where-Object { $_.freq -eq -1 }).Count -gt 0) {
 
 $verbsOut = New-Object System.Collections.Generic.List[object]
 $rank = 0
-foreach ($v in ($unranked | Sort-Object -Property freq -Descending)) {
+# The curated 100 keep their LeFFI-frequency order (ranks 1-100); Essentials-
+# only verbs follow, also by frequency, so they never enter Top 20/50/100.
+$ordered = @($unranked | Where-Object { $extra -notcontains $_.infinitive } | Sort-Object -Property freq -Descending) +
+           @($unranked | Where-Object { $extra -contains $_.infinitive } | Sort-Object -Property freq -Descending)
+foreach ($v in $ordered) {
   $rank++
-  $verbsOut.Add([ordered]@{
+  $entry = [ordered]@{
     infinitive = $v.infinitive
     english = $v.english
     rank = $rank
-    gerund = $v.gerund
-    participle = $v.participle
-    forms = $v.forms
-  })
+  }
+  if ($essentials.Contains($v.infinitive)) { $entry["essential"] = $essentials[$v.infinitive] }
+  # perdere: Morph-it lists perduto and perso; the longest (perduto) is picked,
+  # which hides that perdere is a classic irregular (perso, persi).
+  $entry["irregular"] = [bool](($irregularOverrides -contains $v.infinitive) -or (Test-IrregularIt $v.infinitive $v.forms["Indicativo"] $v.gerund $v.participle))
+  $entry["gerund"] = $v.gerund
+  $entry["participle"] = $v.participle
+  $entry["forms"] = $v.forms
+  $verbsOut.Add($entry)
 }
 
 $result = [ordered]@{

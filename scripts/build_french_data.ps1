@@ -157,6 +157,50 @@ $verbList = [ordered]@{
   "exister" = "to exist"
 }
 
+
+# "Essentials" verbs (scripts/essentials_fr.tsv: infinitive<TAB>tier 1-3, from
+# the flashcard app's Essentials deck, minus phrases and reflexives). Those in
+# the list above just get an `essential` tier; the others are appended after
+# the 100 and ranked 101+, so Top 20/50/100 are unchanged. Glosses below.
+$etudier = (CH 0x00E9) + "tudier"
+$extraEnglish = @{
+  "appeler" = "to call"
+  "apporter" = "to bring"
+  "fermer" = "to close"
+  "marcher" = "to walk"
+  "commander" = "to order"
+  "utiliser" = "to use"
+  "laver" = "to wash"
+  "cuisiner" = "to cook"
+  "nettoyer" = "to clean"
+  "voyager" = "to travel"
+  $etudier = "to study"
+}
+$essentials = [ordered]@{}
+Get-Content -Encoding UTF8 -Path (Join-Path $PSScriptRoot "essentials_fr.tsv") | ForEach-Object {
+  $p = $_ -split "`t"
+  if ($p.Count -ge 2) { $essentials[$p[0]] = [int]$p[1] }
+}
+$extra = @($essentials.Keys | Where-Object { -not $verbList.Contains($_) })
+foreach ($x in $extra) {
+  if (-not $extraEnglish.ContainsKey($x)) { throw "Essentials verb '$x' needs an English gloss in `$extraEnglish" }
+  $verbList[$x] = $extraEnglish[$x]
+}
+
+# A verb is regular if its conjugation template is plain -er, plain -ir
+# (finir type), or an -er template that only changes spelling to keep the sound
+# (manger, commencer, payer, acheter, appeler, repeter, nettoyer), or the plain -re
+# type (vendre, attendre). Everything
+# else (third-group -ir/-re/-oir verbs, aller, envoyer, avoir, etre...) is
+# irregular. This is read off the source's template names, not computed.
+$regularTemplates = @(
+  "aim:er", "fin:ir", "ten:dre", "man:ger", "pla:cer", "pa:yer", "ach:eter", "app:eler",
+  "netto:yer", ("d" + (CH 0x00E9) + "cr:" + (CH 0x00E9) + "ter")
+)
+function Test-IrregularFr($infinitive) {
+  return -not ($regularTemplates -contains $verbsFr.$infinitive.t)
+}
+
 $etreVerbs = @(
   "aller", "venir", "entrer", "sortir", "partir", "arriver", "rester", "tomber",
   "devenir", "revenir", "rentrer", "monter", "descendre", $naitre, "mourir"
@@ -345,16 +389,23 @@ if (($unranked | Where-Object { $_.freq -eq 0 }).Count -gt 0) {
 
 $verbsOut = New-Object System.Collections.Generic.List[object]
 $rank = 0
-foreach ($v in ($unranked | Sort-Object -Property freq -Descending)) {
+# The curated 100 keep their frequency order (ranks 1-100); Essentials-only
+# verbs follow, also by frequency, so they never enter Top 20/50/100.
+$ordered = @($unranked | Where-Object { $extra -notcontains $_.infinitive } | Sort-Object -Property freq -Descending) +
+           @($unranked | Where-Object { $extra -contains $_.infinitive } | Sort-Object -Property freq -Descending)
+foreach ($v in $ordered) {
   $rank++
-  $verbsOut.Add([ordered]@{
+  $entry = [ordered]@{
     infinitive = $v.infinitive
     english = $v.english
     rank = $rank
-    gerund = $v.gerund
-    participle = $v.participle
-    forms = $v.forms
-  })
+  }
+  if ($essentials.Contains($v.infinitive)) { $entry["essential"] = $essentials[$v.infinitive] }
+  $entry["irregular"] = [bool](Test-IrregularFr $v.infinitive)
+  $entry["gerund"] = $v.gerund
+  $entry["participle"] = $v.participle
+  $entry["forms"] = $v.forms
+  $verbsOut.Add($entry)
 }
 
 $result = [ordered]@{

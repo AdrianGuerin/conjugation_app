@@ -11,6 +11,7 @@
 <script src="langmenu.js"></script>
 <script src="tour.js"></script>
 <script src="tour-steps.js"></script>
+<script src="drillsettings.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -25,6 +26,7 @@
         <option value="20">Top 20 verbs</option>
         <option value="50" selected>Top 50 verbs</option>
         <option value="100">Top 100 verbs</option>
+        <option value="essentials">Essentials</option>
       </select>
       <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light/dark mode"></button>
       <span id="streak" class="streak" title="Current correct streak">🔥 0</span>
@@ -32,6 +34,8 @@
       <div class="options-wrap">
         <button type="button" id="optionsToggle" class="options-toggle icon-btn" aria-haspopup="true" aria-expanded="false" aria-label="Options" title="Options">⚙</button>
         <div id="optionsPanel" class="options-panel hidden">
+          <div id="drillSettings"></div>
+          <div class="ds-label">Answers</div>
           <label class="strict-toggle">
             <input type="checkbox" id="includeVosotros">
             Include vosotros
@@ -40,7 +44,6 @@
             <input type="checkbox" id="strictAccents">
             Strict accents
           </label>
-          <!-- Future: tense-selection checkboxes go here. -->
           <button type="button" id="tourBtn" class="tour-link">Show tutorial</button>
         </div>
       </div>
