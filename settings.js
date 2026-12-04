@@ -210,8 +210,8 @@
     sup.appendChild(srow);
     form.appendChild(sup);
 
-    // Help
-    var help = fieldset('Help');
+    // About
+    var help = fieldset('About ' + cfg.appName);
     var hrow = el('div', 'row');
     var tour = pill('Show tutorial');
     tour.addEventListener('click', function () {
@@ -220,6 +220,20 @@
     });
     var news = pill("What's new");
     var creditsBtn = pill('Data & credits');
+    // Install as an app (install.js): only shown when this browser can install it.
+    var installBtn = pill('📲 Install app');
+    installBtn.addEventListener('click', function () {
+      if (!window.Install) return;
+      window.Install.seen('conjuga_install_tip_v1');
+      dlg.close();
+      window.Install.prompt();
+    });
+    function showInstall() {
+      installBtn.hidden = !(window.Install && window.Install.available());
+    }
+    showInstall();
+    if (window.Install) window.Install.onChange(showInstall);
+    hrow.appendChild(installBtn);
     hrow.appendChild(tour);
     hrow.appendChild(news);
     hrow.appendChild(creditsBtn);

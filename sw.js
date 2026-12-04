@@ -3,7 +3,7 @@
 // Pages and data files are cached as they are fetched; the shell below is
 // cached on install. Bump CACHE only when the shell list changes.
 
-const CACHE = 'conjuga-v1';
+const CACHE = 'conjuga-v2';
 const SHELL = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   'style.css',
   'tour.css',
   'pwa.js',
+  'install.js',
   'theme.js',
   'mobile.js',
   'langmenu.js',

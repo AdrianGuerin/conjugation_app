@@ -21,6 +21,12 @@
     if (pages.indexOf(file) !== -1) localStorage.setItem(KEY, file);
   } catch (e) { /* storage blocked: just open Spanish */ }
 
+  // The one-time "Install Conjuga" tip (install.js), from the second day used.
+  window.addEventListener('load', function () {
+    if (window.Install) window.Install.tip({ key: 'conjuga_install_tip_v1', appName: 'Conjuga' });
+    if (window.Install) window.Install.appName('Conjuga');
+  });
+
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function (e) {

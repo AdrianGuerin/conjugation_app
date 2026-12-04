@@ -36,4 +36,4 @@ The conjugation data comes from these sources. Each generated file in `data/` ke
 - **Verb order**: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave (from OpenSubtitles), CC BY-SA 4.0, for Spanish and French; [LeFFI](https://github.com/matteo-pellegrini/LeFFI), CC BY-SA 4.0, for Italian.
 - The verb lists and English meanings are our own.
 
-The same list appears in the app under **Settings → Help → Data & credits**. When a source changes, update `credits.js`, the build script's `generatedFrom` line and this section together.
+The same list appears in the app under **Settings → About → Data & credits**. When a source changes, update `credits.js`, the build script's `generatedFrom` line and this section together.

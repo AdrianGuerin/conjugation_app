@@ -1,4 +1,4 @@
-// Data & credits, shown in a sheet from Settings -> Help and from the footer link.
+// Data & credits, shown in a sheet from Settings -> About and from the footer link.
 // One list for all three language pages. When a data source changes, update this,
 // the build script's generatedFrom line and README.md together (see NOTES.md).
 window.CREDITS = {

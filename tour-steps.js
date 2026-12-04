@@ -95,7 +95,7 @@
     else fn();
   }
 
-  // Settings -> Help -> Show tutorial.
+  // Settings -> About -> Show tutorial.
   window.startTour = function () {
     Tour.start(buildSteps());
   };
