@@ -12,6 +12,7 @@
 <script src="tour.js"></script>
 <script src="tour-steps.js"></script>
 <script src="drillsettings.js"></script>
+<script src="progress.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -27,6 +28,7 @@
         <option value="50" selected>Top 50 verbs</option>
         <option value="100">Top 100 verbs</option>
         <option value="essentials">Essentials</option>
+        <option value="review">Review</option>
       </select>
       <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light/dark mode"></button>
       <span id="streak" class="streak" title="Current correct streak">🔥 0</span>
@@ -62,6 +64,10 @@
         <section id="roundIntro" class="card">
           <p class="eyebrow">Ready?</p>
           <button id="startRoundBtn" class="primary">Start drilling</button>
+          <div id="reviewBanner" class="review-banner hidden">
+            <span>↻ <b id="reviewCount">0 verbs</b> to review</span>
+            <button type="button" id="reviewBtn" class="review-go">Review</button>
+          </div>
         </section>
 
         <section id="drill" class="card hidden">
@@ -74,8 +80,9 @@
         </section>
 
         <section id="roundSummary" class="card hidden">
-          <h2>Round complete</h2>
+          <h2 id="summaryTitle">Round complete</h2>
           <p id="summaryLine" class="muted"></p>
+          <button id="retryBtn" type="button" class="secondary hidden">Retry missed</button>
           <button id="nextRoundBtn" class="primary">Next verb</button>
         </section>
       </div>

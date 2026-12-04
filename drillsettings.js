@@ -44,11 +44,14 @@
   var tenseChips = [];
   var extrasChip = null;
   var countEl = null;
+  var reviewChip = null;
+  var reviewBadge = null;
   var allVerbs = [];
 
   function tierMatches(verb) {
     var v = tierSel.value;
     if (v === 'essentials') return !!verb.essential;
+    if (v === 'review') return window.Progress.hasReview(verb.infinitive);
     return verb.rank <= (parseInt(v, 10) || 50);
   }
 
@@ -109,11 +112,18 @@
     });
     extrasChip.classList.toggle('on', extrasOn);
     extrasChip.setAttribute('aria-pressed', extrasOn ? 'true' : 'false');
+    if (reviewChip) {
+      var rc = window.Progress.reviewCount();
+      reviewBadge.textContent = String(rc);
+      reviewChip.classList.toggle('empty', rc === 0);
+      reviewChip.title = rc ? 'Drill the verbs you missed, once' : 'Nothing to review yet';
+    }
     var n = filter(allVerbs).length;
     countEl.textContent = n + (n === 1 ? ' verb' : ' verbs');
   }
 
   function tierLabel(value) {
+    if (value === 'review') return 'Review';
     return /^\d+$/.test(value) ? 'Top ' + value : 'Essentials';
   }
 
@@ -132,8 +142,14 @@
       b.type = 'button';
       b.setAttribute('role', 'radio');
       b.dataset.value = o.value;
+      if (o.value === 'review') {
+        reviewBadge = el('span', 'ds-badge', '0');
+        b.appendChild(reviewBadge);
+        reviewChip = b;
+      }
       b.addEventListener('click', function () {
         if (tierSel.value === o.value) return;
+        if (o.value === 'review' && !window.Progress.reviewCount()) return; // nothing to review
         tierSel.value = o.value;
         tierSel.dispatchEvent(new Event('change', { bubbles: true }));
       });

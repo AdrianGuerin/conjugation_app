@@ -70,6 +70,7 @@
       var sub = el('div', 'size-list');
       sub.setAttribute('role', 'menu');
       Array.prototype.forEach.call(tierSel.options, function (to) {
+        if (to.value === 'review') return; // a pass over your missed verbs, not a verb list per language
         var b = el('button', 'size-item');
         b.type = 'button';
         b.setAttribute('role', 'menuitemradio');

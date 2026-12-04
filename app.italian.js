@@ -112,6 +112,8 @@ let allVerbs = [];
 let verbs = []; // allVerbs filtered down to the selected tier size
 let round = null; // { verb, pronoun, tenseIndex, correctCount }
 let waitingToAdvance = false;
+let reviewPass = null; // { prevTier, done:Set, cleared } while a review pass is running
+let lastTier = null; // the verb-list choice to return to after a review pass
 
 const els = {
   headerVerb: document.getElementById("headerVerb"),
@@ -128,6 +130,11 @@ const els = {
   roundSummary: document.getElementById("roundSummary"),
   summaryLine: document.getElementById("summaryLine"),
   nextRoundBtn: document.getElementById("nextRoundBtn"),
+  retryBtn: document.getElementById("retryBtn"),
+  summaryTitle: document.getElementById("summaryTitle"),
+  reviewBanner: document.getElementById("reviewBanner"),
+  reviewCount: document.getElementById("reviewCount"),
+  reviewBtn: document.getElementById("reviewBtn"),
   strictAccents: document.getElementById("strictAccents"),
   checkBtn: document.getElementById("checkBtn"),
   langSwitch: document.getElementById("langSwitch"),
@@ -175,20 +182,80 @@ function pickPronoun(verb) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+function isReview() {
+  return els.verbListSize.value === "review";
+}
+
+// Next verb from the to-review list that this pass hasn't covered yet.
+function nextReviewVerb() {
+  const left = verbs.filter(
+    (v) => Progress.hasReview(v.infinitive) && !(reviewPass && reviewPass.done.has(v.infinitive))
+  );
+  return left.length ? left[Math.floor(Math.random() * left.length)] : null;
+}
+
+// Returns false when a review pass has just ended (the results card is showing).
 function prepareRound() {
   const prevVerb = round ? round.verb.infinitive : null;
-  const verb = pickWeightedVerb(prevVerb);
+  let verb;
+  let kind = "normal";
+  let repeatStage;
+  if (isReview()) {
+    verb = nextReviewVerb();
+    if (!verb) {
+      finishReviewPass();
+      return false;
+    }
+    kind = "review";
+  } else {
+    // A verb missed earlier comes back after a few others (see progress.js).
+    const rep = Progress.takeRepeat(verbs.map((v) => v.infinitive), prevVerb);
+    if (rep) {
+      verb = verbs.find((v) => v.infinitive === rep.verb);
+      repeatStage = rep.stage;
+    } else {
+      verb = pickWeightedVerb(prevVerb);
+    }
+  }
   const pronoun = pickPronoun(verb);
-  round = { verb, pronoun, tenseIndex: 0, correctCount: 0 };
+  round = {
+    verb,
+    pronoun,
+    kind,
+    mode: kind,
+    repeatStage,
+    tenseIndex: 0,
+    correctCount: 0,
+    missed: [],
+  };
 
   els.headerVerb.textContent = verb.infinitive;
   els.headerPronoun.textContent = pronoun.label;
-  els.headerEnglish.textContent = verb.english;
+  setHeaderTag();
+  updateReviewBanner();
 
   els.roundSummary.classList.add("hidden");
   els.drill.classList.add("hidden");
   els.roundIntro.classList.remove("hidden");
   playEnter(els.roundIntro);
+  return true;
+}
+
+// English gloss, plus a small tag while reviewing or retrying.
+function setHeaderTag() {
+  els.headerEnglish.textContent = round.verb.english;
+  if (round.kind !== "normal") {
+    const tag = document.createElement("span");
+    tag.className = "round-tag";
+    tag.textContent = round.kind === "retry" ? "Retry" : "Review";
+    els.headerEnglish.appendChild(tag);
+  }
+}
+
+function updateReviewBanner() {
+  const n = Progress.reviewCount();
+  els.reviewCount.textContent = n + (n === 1 ? " verb" : " verbs");
+  els.reviewBanner.classList.toggle("hidden", n === 0 || isReview());
 }
 
 function playEnter(el) {
@@ -204,6 +271,24 @@ function buildSteps() {
   const sel = DrillSettings.selected();
   const steps = sel.tenses.map((i) => ({ extra: false, i }));
   if (sel.extras) EXTRA_FORMS.forEach((_, j) => steps.push({ extra: true, i: j }));
+  return steps;
+}
+
+// Step <-> name, so the review list can remember which tenses were missed.
+function stepKey(step) {
+  return step.extra ? EXTRA_FORMS[step.i].key : ACTIVE_TENSES[step.i];
+}
+function stepsFromKeys(keys) {
+  const steps = [];
+  keys.forEach((k) => {
+    const ti = ACTIVE_TENSES.indexOf(k);
+    if (ti >= 0) {
+      steps.push({ extra: false, i: ti });
+    } else {
+      const ei = EXTRA_FORMS.findIndex((e) => e.key === k);
+      if (ei >= 0) steps.push({ extra: true, i: ei });
+    }
+  });
   return steps;
 }
 
@@ -223,7 +308,8 @@ function updateDot(index, state) {
 }
 
 function startRound() {
-  round.steps = buildSteps();
+  round.steps = round.kind === "review" ? stepsFromKeys(Progress.reviewSteps(round.verb.infinitive)) : [];
+  if (!round.steps.length) round.steps = buildSteps();
   els.roundIntro.classList.add("hidden");
   els.drill.classList.remove("hidden");
   buildDots();
@@ -267,6 +353,8 @@ function submitAnswer() {
   const result = checkAnswer(els.answerInput.value, correctForm, strict);
 
   recordResult(round.verb.infinitive, result.correct);
+  Progress.record(stepKey(step), result.correct);
+  if (!result.correct) round.missed.push(stepKey(step));
   setStreak(result.correct ? getStreak() + 1 : 0);
 
   els.feedback.classList.remove("hidden", "correct", "incorrect");
@@ -301,17 +389,74 @@ function advance() {
 }
 
 function finishRound() {
+  const inf = round.verb.infinitive;
+  Progress.roundDone(inf, round.missed, round.kind, round.repeatStage);
+  if (round.kind === "review" && reviewPass) {
+    reviewPass.done.add(inf);
+    if (!round.missed.length) reviewPass.cleared++;
+  }
   els.drill.classList.add("hidden");
   els.roundSummary.classList.remove("hidden");
-  els.summaryLine.textContent = `${round.correctCount} / ${round.steps.length} correct for "${round.verb.infinitive}"`;
+  els.summaryTitle.textContent = "Round complete";
+  let line = `${round.correctCount} / ${round.steps.length} correct for "${inf}"`;
+  if (round.kind === "review") {
+    line += round.missed.length ? " · stays on your review list" : " · cleared from review";
+  }
+  els.summaryLine.textContent = line;
+  els.retryBtn.textContent = `Retry missed (${round.missed.length})`;
+  els.retryBtn.classList.toggle("hidden", round.missed.length === 0);
+  DrillSettings.refresh();
   playEnter(els.roundSummary);
 }
+
+// Re-drill just the tenses missed in the round that just ended, same verb and
+// pronoun. It doesn't change the review list: the original round already did.
+function retryMissed() {
+  const steps = stepsFromKeys(round.missed);
+  if (!steps.length) return;
+  round = { ...round, kind: "retry", steps, tenseIndex: 0, correctCount: 0, missed: [] };
+  setHeaderTag();
+  els.roundSummary.classList.add("hidden");
+  els.drill.classList.remove("hidden");
+  buildDots();
+  showCurrentTense();
+  playEnter(els.drill);
+}
+
+function finishReviewPass() {
+  const cleared = reviewPass ? reviewPass.cleared : 0;
+  const stillOpen = reviewPass ? reviewPass.done.size - cleared : 0;
+  const back = reviewPass && reviewPass.prevTier && reviewPass.prevTier !== "review" ? reviewPass.prevTier : String(DEFAULT_TIER);
+  reviewPass = null;
+  els.verbListSize.value = back;
+  lastTier = back;
+  applyTierSize();
+  DrillSettings.refresh();
+  els.drill.classList.add("hidden");
+  els.roundIntro.classList.add("hidden");
+  els.roundSummary.classList.remove("hidden");
+  els.summaryTitle.textContent = "Review complete";
+  els.summaryLine.textContent =
+    `${cleared} cleared` + (stillOpen ? `, ${stillOpen} still to review` : "") + ".";
+  els.retryBtn.classList.add("hidden");
+  playEnter(els.roundSummary);
+}
+
+// The start-card banner: begin a review pass of the verbs you missed.
+function startReview() {
+  if (!isReview()) lastTier = els.verbListSize.value;
+  els.verbListSize.value = "review";
+  els.verbListSize.dispatchEvent(new Event("change", { bubbles: true }));
+  if (round && round.mode === "review" && !els.roundIntro.classList.contains("hidden")) startRound();
+}
+els.reviewBtn.addEventListener("click", startReview);
+els.retryBtn.addEventListener("click", retryMissed);
 
 els.startRoundBtn.addEventListener("click", startRound);
 // "Next verb" goes straight into the next round; only the very first verb waits
 // behind the "Start drilling" button.
 function nextVerb() {
-  prepareRound();
+  if (prepareRound() === false) return;
   startRound();
 }
 els.nextRoundBtn.addEventListener("click", nextVerb);
@@ -376,19 +521,33 @@ function refreshPool() {
   // (possibly smaller) pool. Expanding the pool (e.g. 20 -> 100) never
   // invalidates the current selection, so it should stay exactly as-is --
   // no reason to jump to a different verb just because more became available.
-  const verbStillValid = round && verbs.some((v) => v.infinitive === round.verb.infinitive);
+  const verbStillValid =
+    round &&
+    verbs.some((v) => v.infinitive === round.verb.infinitive) &&
+    (round.mode === "review") === isReview();
   if (allVerbs.length && !verbStillValid) prepareRound();
 }
 
 els.verbListSize.addEventListener("change", () => {
-  safeSet(TIER_KEY, els.verbListSize.value);
+  const v = els.verbListSize.value;
+  if (v === "review") {
+    // Review is a one-off pass: remember what to go back to, and don't save it as the choice.
+    if (!reviewPass) reviewPass = { prevTier: lastTier, done: new Set(), cleared: 0 };
+  } else {
+    reviewPass = null;
+    lastTier = v;
+    safeSet(TIER_KEY, v);
+  }
   refreshPool();
 });
 
 function initWithData(data) {
   allVerbs = data.verbs;
   els.strictAccents.checked = safeGet(STRICT_KEY) === "1";
+  Progress.init("coniuga_it");
   els.verbListSize.value = safeGet(TIER_KEY) || String(DEFAULT_TIER);
+  if (els.verbListSize.value === "review" || !els.verbListSize.value) els.verbListSize.value = String(DEFAULT_TIER);
+  lastTier = els.verbListSize.value;
   DrillSettings.init({
     tierSelect: els.verbListSize,
     host: document.getElementById("drillSettings"),
