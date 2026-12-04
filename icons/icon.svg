@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Conjuga / Conjugue / Coniuga: a cube turning from "er" (infinitive) to "o" (conjugated). -->
+  <rect width="512" height="512" rx="112" fill="#c1502e"/>
+  <polygon points="110,150 220,118 220,394 110,362" fill="#f4ede4"/>
+  <polygon points="220,118 404,150 404,362 220,394" fill="#ffffff"/>
+  <g transform="translate(110 150) skewY(-16.2) scale(.55 1)">
+    <text x="100" y="146" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="170" text-anchor="middle" fill="#b5a99c">er</text>
+  </g>
+  <g transform="translate(220 118) skewY(9.9)">
+    <text x="92" y="190" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="230" text-anchor="middle" fill="#2f7d4f">o</text>
+  </g>
+</svg>

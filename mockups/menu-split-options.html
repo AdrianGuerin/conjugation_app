@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuga: two menus, no gear under a gear</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#faf7f2;color:#2a2420}
+h1{font-size:18px;margin:0 0 4px;text-align:center}
+h2{font-size:16px;margin:0 0 2px}
+.sub{font-size:13px;color:#837a70;margin:0 0 10px}
+.intro{max-width:700px;margin:0 auto 16px;font-size:13px;color:#837a70;text-align:center}
+.opt{background:#efe9df;border-radius:12px;padding:14px;margin:0 auto 18px;max-width:800px}
+.opt.rec{outline:2px solid #c1502e}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.tag{font-size:11px;color:#a39a90;letter-spacing:.05em;margin:0 0 4px}
+.ph{background:#faf7f2;border:1px solid #eae3d8;border-radius:16px;padding:10px;font-size:14px;position:relative;overflow:hidden;width:330px;min-height:470px;box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bar b{font-size:15px;margin-right:auto}
+.ic{border:1px solid #d8cfc2;border-radius:999px;padding:3px 8px;font-size:12px;color:#837a70;background:transparent}
+.ic.on{color:#c1502e;border-color:#c1502e}
+.ic.sm{padding:3px 6px}
+.bar.small{margin:0;padding:8px 10px;background:#faf7f2;border:1px solid #eae3d8;border-radius:12px;width:310px}
+.hdr{text-align:center;margin:20px 0 8px}.hdr b{font-size:20px}.hdr i{display:block;font-size:12px;color:#837a70;font-style:normal}
+.card{background:#fff;border:1px solid #eae3d8;border-radius:14px;padding:14px;text-align:center}
+.eyebrow{font-size:11px;color:#a39a90;letter-spacing:.05em}
+.btn{display:inline-block;background:#c1502e;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:13px;margin-top:8px}
+.pop{position:absolute;right:8px;top:44px;width:300px;background:#fff;border:1px solid #eae3d8;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2;box-sizing:border-box}
+.lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#837a70;margin:10px 0 4px;display:flex;justify-content:space-between}
+.lab:first-child{margin-top:0}.lab span{font-weight:400;text-transform:none;letter-spacing:0}
+.chip{display:inline-block;border:1px solid #eae3d8;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:3px 3px 0 0;color:#837a70;background:#fff}
+.chip.on{background:#f6e3da;color:#a2401f;border-color:#c1502e}
+.seg{display:flex;border:1px solid #d8cfc2;border-radius:8px;overflow:hidden;font-size:12px;margin-top:6px}
+.seg span{flex:1;text-align:center;padding:5px 0;color:#837a70;border-left:1px solid #d8cfc2;background:#fff}
+.seg span:first-child{border-left:0}.seg span.on{background:#f6e3da;color:#a2401f;font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.box{width:15px;height:15px;border:1.5px solid #b9afa2;border-radius:4px;display:inline-block;flex:none}
+.rowl{border-top:1px solid #eae3d8;margin-top:8px;padding-top:7px;font-size:12.5px;color:#837a70;display:flex;justify-content:space-between}
+.rowl b{color:#2a2420;font-weight:500}
+.dim{position:absolute;inset:0;background:rgba(20,14,10,.45);z-index:3}
+.dlg{position:absolute;left:10px;right:10px;top:22px;bottom:22px;background:#fff;border:1px solid #eae3d8;border-radius:14px;z-index:4;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.dlg-h{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid #eae3d8}
+.dlg-h b{font-size:15px;margin-right:auto}
+.x{width:24px;height:24px;border:1px solid #eae3d8;border-radius:50%;text-align:center;line-height:24px;font-size:11px}
+.dlg-b{padding:4px 14px 10px}
+fieldset{border:0;border-top:1px solid #eae3d8;margin:8px 0 0;padding:6px 0 0}
+fieldset:first-child{border-top:0;margin-top:0}
+legend{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#837a70;padding:0 6px 0 0}
+.pill{display:inline-block;border:1px solid #d8cfc2;border-radius:999px;padding:4px 11px;font-size:12px;margin:3px 3px 0 0;color:#2a2420;background:#fff}
+.muted{color:#837a70;font-size:12px;margin:3px 0}
+.dlg-f{position:absolute;left:0;right:0;bottom:0;padding:9px 14px;border-top:1px solid #eae3d8;background:#fff}
+.done{display:block;text-align:center;background:#c1502e;color:#fff;border-radius:999px;padding:7px;font-size:13px}
+.note{font-size:12px;color:#837a70;margin:8px 0 0;max-width:330px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.small{min-height:0;padding:10px}
+.pp{position:relative;width:300px;background:#fff;border:1px solid #eae3d8;border-radius:10px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.1);box-sizing:border-box}
+</style>
+</head>
+<body>
+<h1>Two menus, no gear under a gear</h1>
+<p class="intro">A 📖 menu for choosing what to practice in this session, and ⚙ for Settings (Repaso-style dialog). Nothing is built. Outlined = my pick.</p>
+
+<div class="opt rec">
+  <h2>1 · Top bar: where the new icon fits</h2>
+  <p class="sub">Six icons are too many for a phone, so I'd move rarely-used ones into Settings. Shown at phone width.</p>
+  <div class="stack">
+    <div><p class="tag">T1 · flag, 📖, streak, ⚙ — coffee and light/dark move into Settings (recommended)</p>
+      <div class="bar small"><b>Conjuga</b><span class="ic">ES ▾</span><span class="ic">📖</span><span class="ic">🔥 3</span><span class="ic">⚙</span></div></div>
+    <div><p class="tag">T2 · keeps light/dark in the bar; only coffee moves</p>
+      <div class="bar small"><b>Conjuga</b><span class="ic">ES ▾</span><span class="ic">☾</span><span class="ic">📖</span><span class="ic">🔥 3</span><span class="ic">⚙</span></div></div>
+    <div><p class="tag">T3 · nothing moves (tight at 320px wide)</p>
+      <div class="bar small"><b>Conjuga</b><span class="ic sm">ES▾</span><span class="ic sm">☾</span><span class="ic sm">🔥3</span><span class="ic sm">☕</span><span class="ic sm">📖</span><span class="ic sm">⚙</span></div></div>
+  </div>
+  <p class="note" style="max-width:none">T1 matches Repaso, which has a Support section and Appearance inside Settings. The icon: 📖 reads as "verbs" (also fine: a sliders icon ⚟, or "Aa"). Both icons get tooltips and the tutorial points at each.</p>
+</div>
+
+<div class="opt rec">
+  <h2>2 · The 📖 menu: what you practice this session</h2>
+  <p class="sub">Verbs, Tenses, and a place for vosotros. Strict accents becomes the only item under "Answers". Pick a pronoun style:</p>
+  <div class="row">
+    <div>
+      <p class="tag">P2 · one "Pronouns" row with a vosotros chip (Spanish only) (recommended)</p>
+      <div class="pp">
+        <div class="lab">Verbs<span>50 verbs</span></div>
+        <span class="chip">Top 20</span><span class="chip on">Top 50</span><span class="chip">Top 100</span><span class="chip">Essentials</span><span class="chip">Review 12</span>
+        <div class="seg"><span class="on">All</span><span>Regular</span><span>Irregular</span></div>
+        <div class="lab">Tenses</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip on">Condicional</span><span class="chip on">Gerundio &amp; participio</span>
+        <div class="lab">Pronouns</div>
+        <span class="chip">Include vosotros</span>
+        <div class="lab">Answers</div>
+        <div class="chk"><span class="box"></span>Strict accents</div>
+      </div>
+    </div>
+    <div>
+      <p class="tag">P1 · one chip per pronoun, like tenses (all languages)</p>
+      <div class="pp">
+        <div class="lab">Tenses</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">…</span>
+        <div class="lab">Pronouns</div>
+        <span class="chip on">yo</span><span class="chip on">tú</span><span class="chip on">él / ella</span><span class="chip on">nosotros</span><span class="chip">vosotros</span><span class="chip on">ellos</span>
+        <div class="lab">Answers</div>
+        <div class="chk"><span class="box"></span>Strict accents</div>
+        <p class="muted" style="margin-top:8px">French: je · tu · il · nous · vous · ils. Italian: io · tu · lui · noi · voi · loro. Lets anyone skip, say, the formal or plural forms. One pronoun always stays on.</p>
+      </div>
+    </div>
+    <div>
+      <p class="tag">P3 · rename the section "Tenses &amp; forms" and add the chip there</p>
+      <div class="pp">
+        <div class="lab">Tenses &amp; forms</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip on">Condicional</span><span class="chip on">Gerundio &amp; participio</span><span class="chip">+ vosotros</span>
+        <div class="lab">Answers</div>
+        <div class="chk"><span class="box"></span>Strict accents</div>
+        <p class="muted" style="margin-top:8px">Fewest sections, but mixes tenses with a pronoun, which is what you flagged.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="max-width:none">P2 keeps today's behavior and French/Italian simply show no pronoun row. P1 is more flexible and consistent with the tense chips but adds two chip rows to a menu that is already tall. Whichever you pick, Review stays a chip under Verbs.</p>
+</div>
+
+<div class="opt rec">
+  <h2>3 · ⚙ Settings (Repaso-style dialog)</h2>
+  <p class="sub">Rarely changed things, with Stats at the top because it's a place to look rather than a setting.</p>
+  <div class="row">
+    <div class="ph" style="min-height:560px">
+      <div class="bar"><b>Conjuga</b><span class="ic">ES ▾</span><span class="ic">📖</span><span class="ic">🔥 3</span><span class="ic on">⚙</span></div>
+      <div class="dim"></div>
+      <div class="dlg">
+        <div class="dlg-h"><b>Settings</b><span class="x">✕</span></div>
+        <div class="dlg-b">
+          <fieldset><legend>Progress</legend><span class="pill">📊 Stats</span></fieldset>
+          <fieldset><legend>Appearance</legend><span class="chip on">Match device</span><span class="chip">Light</span><span class="chip">Dark</span></fieldset>
+          <fieldset><legend>Answers</legend><div class="chk"><span class="box"></span>Strict accents <span style="color:#a39a90;font-size:11px">(or in 📖)</span></div></fieldset>
+          <fieldset><legend>Your data</legend><span class="pill">Download backup</span><span class="pill">Restore from file</span></fieldset>
+          <fieldset><legend>Support Conjuga</legend><span class="pill">☕ Buy me a coffee</span></fieldset>
+          <fieldset><legend>Help</legend><span class="pill">Show tutorial</span><span class="pill">What's new</span><p class="muted">Version 1.2</p></fieldset>
+        </div>
+        <div class="dlg-f"><span class="done">Done</span></div>
+      </div>
+    </div>
+    <div style="max-width:330px">
+      <p class="tag">Where does Strict accents live?</p>
+      <p class="muted">• <b>In 📖</b> (as drawn above): one tap away, since it changes how your answers are marked right now.<br>
+      • <b>In Settings:</b> it's usually set once and forgotten, so the 📖 menu is shorter and "Answers" disappears from it.<br>
+      I'd keep it in 📖 for now; it is cheap to move later.</p>
+      <p class="tag" style="margin-top:12px">What moves where</p>
+      <p class="muted">📖: Verbs (+ Review), Tenses, Pronouns, Strict accents.<br>⚙: Stats, Appearance, backup, Support, Help (tutorial, What's new, version).<br>Removed from the top bar in T1: ☕ and ☾.</p>
+    </div>
+  </div>
+</div>
+
+<p class="intro">Tell me the top bar (T1/T2/T3), pronoun style (P1/P2/P3) and where Strict accents lives, and whether the backup file comes now or later.</p>
+</body>
+</html>

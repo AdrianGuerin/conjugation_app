@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuga: options menu styles</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#faf7f2;color:#2a2420}
+h1{font-size:18px;margin:0 0 4px;text-align:center}
+h2{font-size:16px;margin:0 0 2px}
+.sub{font-size:13px;color:#837a70;margin:0 0 10px}
+.intro{max-width:680px;margin:0 auto 16px;font-size:13px;color:#837a70;text-align:center}
+.opt{background:#efe9df;border-radius:12px;padding:14px;margin:0 auto 18px;max-width:760px}
+.opt.rec{outline:2px solid #c1502e}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.tag{font-size:11px;color:#a39a90;letter-spacing:.05em;margin:0 0 4px}
+.ph{background:#faf7f2;border:1px solid #eae3d8;border-radius:16px;padding:10px;font-size:14px;position:relative;overflow:hidden;width:330px;min-height:430px;box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bar b{font-size:15px;margin-right:auto}
+.ic{border:1px solid #d8cfc2;border-radius:999px;padding:3px 8px;font-size:12px;color:#837a70;background:transparent}
+.ic.on{color:#c1502e;border-color:#c1502e}
+.hdr{text-align:center;margin:26px 0 8px}.hdr b{font-size:20px}.hdr i{display:block;font-size:12px;color:#837a70;font-style:normal}
+.card{background:#fff;border:1px solid #eae3d8;border-radius:14px;height:90px;display:flex;align-items:center;justify-content:center;color:#a39a90;font-size:12px}
+.pop{position:absolute;right:8px;top:44px;width:292px;background:#fff;border:1px solid #eae3d8;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2;box-sizing:border-box}
+.lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#837a70;margin:10px 0 4px}
+.lab:first-child{margin-top:0}
+.chip{display:inline-block;border:1px solid #eae3d8;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:3px 3px 0 0;color:#837a70;background:#fff}
+.chip.on{background:#f6e3da;color:#a2401f;border-color:#c1502e}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0;color:#2a2420}
+.box{width:15px;height:15px;border:1.5px solid #b9afa2;border-radius:4px;flex:none;display:inline-block;text-align:center;font-size:11px;line-height:13px;color:#fff}
+.box.on{background:#c1502e;border-color:#c1502e}
+.sw{width:30px;height:17px;border-radius:9px;background:#d8cfc2;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.sw.on{background:#c1502e}.sw.on:after{left:15px}
+.sp{margin-left:auto;color:#837a70;font-size:12px}
+.link{border-top:1px solid #eae3d8;margin-top:8px;padding-top:7px;color:#837a70;font-size:12.5px}
+.acc{border-top:1px solid #eae3d8;padding:8px 0;font-size:13px;display:flex;align-items:center}
+.acc:first-child{border-top:0;padding-top:0}
+.acc b{font-weight:600}.acc .sp{font-size:11.5px}
+.acc-body{padding:2px 0 8px}
+.dim{position:absolute;inset:0;background:rgba(20,14,10,.45);z-index:1}
+.dlg{position:absolute;left:12px;right:12px;top:30px;bottom:30px;background:#fff;border:1px solid #eae3d8;border-radius:14px;z-index:2;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.dlg-h{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #eae3d8}
+.dlg-h b{font-size:15px;margin-right:auto}
+.x{width:26px;height:26px;border:1px solid #eae3d8;border-radius:50%;text-align:center;line-height:26px;font-size:12px;color:#2a2420}
+.dlg-b{padding:10px 14px}
+.dlg-f{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;border-top:1px solid #eae3d8;background:#fff}
+.done{display:block;text-align:center;background:#c1502e;color:#fff;border-radius:999px;padding:7px;font-size:13px}
+.note{font-size:12px;color:#837a70;margin:8px 0 0;max-width:330px}
+.seg{display:flex;border:1px solid #d8cfc2;border-radius:8px;overflow:hidden;font-size:12px}
+.seg span{flex:1;text-align:center;padding:5px 0;color:#837a70;border-left:1px solid #d8cfc2;background:#fff}
+.seg span:first-child{border-left:0}
+.seg span.on{background:#f6e3da;color:#a2401f;font-weight:600}
+.tcol{width:330px}
+.mini{background:#fff;border:1px solid #eae3d8;border-radius:12px;padding:10px 12px;font-size:13px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.d{width:9px;height:9px;border-radius:50%;background:#eae3d8}.d.g{background:#3f8f5a}.d.r{background:#c0392b}.d.c{background:#2a2420;transform:scale(1.25)}
+.badge{display:inline-block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border:1px solid #d8cfc2;border-radius:999px;padding:1px 7px;color:#837a70;vertical-align:middle;margin-left:6px}
+.badge.acc2{color:#a2401f;border-color:#c1502e;background:#f6e3da}
+</style>
+</head>
+<body>
+<h1>Options menu styles</h1>
+<p class="intro">Phone width shown (desktop is the same panel, anchored under the ⚙ at top-right). Every option holds the same new controls: verb set (Top 20/50/100 + Essentials), an Irregular-only switch, tense chooser, plus the existing accents/vosotros toggles. Outlined = my pick.</p>
+
+<!-- ================= PANEL LAYOUT ================= -->
+<div class="opt rec">
+  <h2>1 · Panel layout &mdash; A: one grouped popup (recommended)</h2>
+  <p class="sub">Same popup as today, with small section labels (like Repaso's language labels) and chips. Everything visible at once; nothing to open. About 12 rows tall, scrolls if short.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>hablar · yo</b><i>to speak</i></div><div class="card">drill card</div>
+      <div class="pop">
+        <div class="lab">Verbs</div>
+        <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip on">Top 100</span><span class="chip">Essentials</span>
+        <div class="chk" style="margin-top:8px"><span class="sw on"></span>Irregular verbs only<span class="sp">34</span></div>
+        <div class="lab">Tenses</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip">Condicional</span><span class="chip">Gerund &amp; participle</span>
+        <div class="lab">Answers</div>
+        <div class="chk"><span class="box on">✓</span>Include vosotros</div>
+        <div class="chk"><span class="box"></span>Strict accents</div>
+        <div class="link">Show tutorial</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>1 · Panel layout &mdash; B: collapsible sections</h2>
+  <p class="sub">Compact popup: three headers with a summary on the right. Tap one to expand. Shortest by default, but takes an extra tap to see or change anything.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>hablar · yo</b><i>to speak</i></div><div class="card">drill card</div>
+      <div class="pop">
+        <div class="acc"><b>Verbs</b><span class="sp">Top 100 · irregular ▾</span></div>
+        <div class="acc-body">
+          <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip on">Top 100</span><span class="chip">Essentials</span>
+          <div class="chk" style="margin-top:8px"><span class="sw on"></span>Irregular verbs only</div>
+        </div>
+        <div class="acc"><b>Tenses</b><span class="sp">4 of 5 ▸</span></div>
+        <div class="acc"><b>Answers</b><span class="sp">vosotros ▸</span></div>
+        <div class="link" style="margin-top:0">Show tutorial</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>1 · Panel layout &mdash; C: Settings dialog (like Repaso)</h2>
+  <p class="sub">⚙ opens a centered dialog with a sticky title and ✕, a dimmed background and a Done button. Roomiest and most room to grow (e.g. subjunctive tenses later), but heavier: a full interruption each time you tweak one thing.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>hablar · yo</b><i>to speak</i></div><div class="card">drill card</div>
+      <div class="dim"></div>
+      <div class="dlg">
+        <div class="dlg-h"><b>Options</b><span class="x">✕</span></div>
+        <div class="dlg-b">
+          <div class="lab">Verbs</div>
+          <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip on">Top 100</span><span class="chip">Essentials</span>
+          <div class="chk" style="margin-top:8px"><span class="sw on"></span>Irregular verbs only</div>
+          <div class="lab">Tenses</div>
+          <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip">Condicional</span><span class="chip">Gerund &amp; participle</span>
+          <div class="lab">Answers</div>
+          <div class="chk"><span class="box on">✓</span>Include vosotros</div>
+          <div class="chk"><span class="box"></span>Strict accents</div>
+          <div class="link">Show tutorial</div>
+        </div>
+        <div class="dlg-f"><span class="done">Done</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VERB SET ================= -->
+<div class="opt rec">
+  <h2>2 · Verb set control</h2>
+  <p class="sub">Essentials becomes a fourth size beside Top 20/50/100; Irregular only is a separate switch that filters whichever set is chosen. So &ldquo;Essentials + irregular only&rdquo; works too.</p>
+  <div class="row">
+    <div class="tcol"><p class="tag">a · chips (recommended)</p>
+      <div class="mini"><span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip on">Top 100</span><span class="chip">Essentials</span>
+      <div class="chk" style="margin-top:8px"><span class="sw on"></span>Irregular verbs only<span class="sp">34</span></div></div></div>
+    <div class="tcol"><p class="tag">b · segmented control</p>
+      <div class="mini"><div class="seg"><span>20</span><span>50</span><span class="on">100</span><span>Essentials</span></div>
+      <div class="chk" style="margin-top:8px"><span class="box on">✓</span>Irregular verbs only <span class="sp">34</span></div></div></div>
+    <div class="tcol"><p class="tag">c · dropdown (what phones have now)</p>
+      <div class="mini"><div style="border:1px solid #d8cfc2;border-radius:8px;padding:6px 9px;display:flex;justify-content:space-between">Top 100 verbs <span>▾</span></div>
+      <div class="chk" style="margin-top:8px"><span class="box on">✓</span>Irregular verbs only</div></div></div>
+  </div>
+  <p class="note">The language menu on desktop keeps its hover list (Top 20/50/100); Essentials gets added there as a fourth row, and Irregular-only lives in Options. The count next to the switch shows how many verbs remain (if too few, it says so and refuses).</p>
+</div>
+
+<!-- ================= TENSES ================= -->
+<div class="opt rec">
+  <h2>3 · Tense chooser</h2>
+  <p class="sub">The dots under the card shrink to match what's selected. At least one tense must stay on. Applies to the next verb.</p>
+  <div class="row">
+    <div class="tcol"><p class="tag">a · chips (recommended)</p>
+      <div class="mini"><span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip">Condicional</span><span class="chip">Gerund &amp; participle</span>
+      <div class="dots"><span class="d g"></span><span class="d g"></span><span class="d c"></span><span class="d"></span><span class="d"></span></div></div></div>
+    <div class="tcol"><p class="tag">b · checklist + shortcuts</p>
+      <div class="mini">
+        <div class="chk"><span class="box on">✓</span>Presente</div>
+        <div class="chk"><span class="box on">✓</span>Pretérito</div>
+        <div class="chk"><span class="box on">✓</span>Imperfecto</div>
+        <div class="chk"><span class="box on">✓</span>Futuro</div>
+        <div class="chk"><span class="box"></span>Condicional</div>
+        <div class="chk"><span class="box on">✓</span>Gerund &amp; participle</div>
+        <div class="link" style="margin-top:6px">All &nbsp;·&nbsp; Only present &nbsp;·&nbsp; Past tenses</div>
+      </div></div>
+  </div>
+  <p class="note">Chips are shortest and match the Top-N chips. The checklist is clearer if we later add subjunctive and more tenses (the data already has them), and it fits shortcut links. Chips can add a &ldquo;More tenses&rdquo; row for that too.</p>
+</div>
+
+<!-- ================= IRREGULAR BADGE ================= -->
+<div class="opt">
+  <h2>4 · Show that a verb is irregular?</h2>
+  <p class="sub">Useful when mixing regular and irregular verbs; skip it if you want zero extra clutter above the card.</p>
+  <div class="row">
+    <div class="tcol"><p class="tag">a · none (today)</p>
+      <div class="mini hdr" style="margin:0"><b>hablar · yo</b><i>to speak</i></div></div>
+    <div class="tcol"><p class="tag">b · quiet tag next to the English</p>
+      <div class="mini hdr" style="margin:0"><b>tener · yo</b><i>to have <span class="badge">irregular</span></i></div></div>
+    <div class="tcol"><p class="tag">c · accent tag</p>
+      <div class="mini hdr" style="margin:0"><b>tener · yo</b><i>to have <span class="badge acc2">irregular</span></i></div></div>
+  </div>
+</div>
+
+<p class="intro">Tell me which letter you want per section, e.g. &ldquo;1A, 2a, 3a, 4b&rdquo;.</p>
+</body>
+</html>

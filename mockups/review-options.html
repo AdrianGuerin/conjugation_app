@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuga: review set options</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#faf7f2;color:#2a2420}
+h1{font-size:18px;margin:0 0 4px;text-align:center}
+h2{font-size:16px;margin:0 0 2px}
+.sub{font-size:13px;color:#837a70;margin:0 0 10px}
+.intro{max-width:700px;margin:0 auto 16px;font-size:13px;color:#837a70;text-align:center}
+.opt{background:#efe9df;border-radius:12px;padding:14px;margin:0 auto 18px;max-width:780px}
+.opt.rec{outline:2px solid #c1502e}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.tag{font-size:11px;color:#a39a90;letter-spacing:.05em;margin:0 0 4px}
+.ph{background:#faf7f2;border:1px solid #eae3d8;border-radius:16px;padding:10px;font-size:14px;position:relative;overflow:hidden;width:330px;min-height:400px;box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bar b{font-size:15px;margin-right:auto}
+.ic{border:1px solid #d8cfc2;border-radius:999px;padding:3px 8px;font-size:12px;color:#837a70}
+.ic.on{color:#c1502e;border-color:#c1502e}
+.hdr{text-align:center;margin:22px 0 8px}.hdr b{font-size:20px}.hdr i{display:block;font-size:12px;color:#837a70;font-style:normal}
+.card{background:#fff;border:1px solid #eae3d8;border-radius:14px;padding:14px;text-align:center}
+.card .eyebrow{font-size:11px;color:#a39a90;letter-spacing:.05em}
+.btn{display:inline-block;background:#c1502e;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:13px;margin-top:8px}
+.btn.ghost{background:transparent;color:#2a2420;border:1px solid #d8cfc2;font-weight:500}
+.pop{position:absolute;right:8px;top:44px;width:292px;background:#fff;border:1px solid #eae3d8;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2;box-sizing:border-box}
+.lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#837a70;margin:10px 0 4px;display:flex;justify-content:space-between}
+.lab:first-child{margin-top:0}.lab span{font-weight:400;text-transform:none;letter-spacing:0}
+.chip{display:inline-block;border:1px solid #eae3d8;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:3px 3px 0 0;color:#837a70;background:#fff}
+.chip.on{background:#f6e3da;color:#a2401f;border-color:#c1502e}
+.chip .n{display:inline-block;min-width:16px;text-align:center;background:#c1502e;color:#fff;border-radius:9px;font-size:11px;padding:0 5px;margin-left:5px}
+.chip.empty{opacity:.55}
+.seg{display:flex;border:1px solid #d8cfc2;border-radius:8px;overflow:hidden;font-size:12px;margin-top:6px}
+.seg span{flex:1;text-align:center;padding:5px 0;color:#837a70;border-left:1px solid #d8cfc2;background:#fff}
+.seg span:first-child{border-left:0}.seg span.on{background:#f6e3da;color:#a2401f;font-weight:600}
+.banner{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c1502e;border-radius:12px;padding:9px 11px;margin-top:12px;font-size:13px}
+.banner b{color:#a2401f}.banner .go{margin-left:auto;background:#c1502e;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.tagpill{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;border:1px solid #c1502e;background:#f6e3da;color:#a2401f;border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:6px}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.d{width:9px;height:9px;border-radius:50%;background:#eae3d8}.d.g{background:#3f8f5a}.d.r{background:#c0392b}
+.wl{margin-top:2px}
+.wrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eae3d8;font-size:13px}
+.wrow:first-child{border-top:0}
+.wrow b{min-width:78px}.wrow .en{color:#837a70;font-size:12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist{display:flex;gap:3px}.hist i{width:8px;height:8px;border-radius:50%;background:#3f8f5a}.hist i.r{background:#c0392b}.hist i.n{background:#eae3d8}
+.due{font-size:10.5px;color:#a2401f;background:#f6e3da;border-radius:8px;padding:0 6px}
+.note{font-size:12px;color:#837a70;margin:8px 0 0;max-width:330px}
+.res{text-align:center}.res .big{font-size:18px;font-weight:600;margin:10px 0 2px}
+.tl{background:#fff;border:1px solid #eae3d8;border-radius:12px;padding:12px;font-size:12px;max-width:700px}
+.track{display:flex;align-items:center;gap:4px;margin:8px 0;flex-wrap:wrap}
+.v{border:1px solid #eae3d8;border-radius:8px;padding:3px 7px;background:#faf7f2;color:#837a70}
+.v.miss{background:#f6d5cf;border-color:#c0392b;color:#8a2a1f;font-weight:600}
+.v.back{background:#f6e3da;border-color:#c1502e;color:#a2401f;font-weight:600}
+.v.ok{background:#dcefe2;border-color:#3f8f5a;color:#2a6a40;font-weight:600}
+.arrow{color:#a39a90}
+.legend{color:#837a70;margin:2px 0 0}
+</style>
+</head>
+<body>
+<h1>Review set: how it could look</h1>
+<p class="intro">Nothing is built. These show where "review" could live and how the repeat schedule works. They aren't exclusive: A + C + the schedule below is one coherent package. Outlined = my pick.</p>
+
+<!-- ========== WHERE IT LIVES ========== -->
+<div class="opt rec">
+  <h2>1 · A: "Review" chip beside the verb sets</h2>
+  <p class="sub">One more chip in Options → Verbs. The badge counts verbs due for review; at 0 it is dimmed and says so. It combines with All / Regular / Irregular, so you can review just your irregulars.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div><div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="pop">
+        <div class="lab">Verbs<span>12 verbs</span></div>
+        <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip">Top 100</span><span class="chip">Essentials</span><span class="chip on">Review<span class="n">12</span></span>
+        <div class="seg"><span class="on">All</span><span>Regular</span><span>Irregular</span></div>
+        <div class="lab">Tenses</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip on">Condicional</span>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div><div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="pop">
+        <div class="lab">Verbs<span>nothing to review yet</span></div>
+        <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip">Top 100</span><span class="chip">Essentials</span><span class="chip empty">Review<span class="n" style="background:#b9afa2">0</span></span>
+        <div class="seg"><span class="on">All</span><span>Regular</span><span>Irregular</span></div>
+        <div class="lab">Tenses</div>
+        <span class="chip on">Presente</span><span class="chip on">Pretérito</span><span class="chip on">Imperfecto</span><span class="chip on">Futuro</span><span class="chip on">Condicional</span>
+      </div>
+    </div>
+  </div>
+  <p class="note">Left: 12 verbs due. Right: a new user, or everything is fixed, so the chip is dimmed and does nothing.</p>
+</div>
+
+<div class="opt rec">
+  <h2>1 · C: "Due for review" banner on the start screen</h2>
+  <p class="sub">When something is due, the start card offers it directly: one tap, no digging in Options. During a review round a small tag marks it. Disappears when nothing is due.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div>
+      <div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="banner">↻ <span><b>12 verbs</b> due for review</span><span class="go">Review</span></div>
+    </div>
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 4</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="hdr"><b>ir · nosotros</b><i>to go <span class="tagpill">Review</span></i></div>
+      <div class="card"><div class="eyebrow">PRETÉRITO</div><div style="font-size:12px;color:#a39a90;margin:14px 0">answer box</div>
+        <div class="dots"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div></div>
+      <p class="note">During review: a quiet "Review" tag by the English, same style as the idea of an irregular tag.</p>
+    </div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>1 · B: "Weakest verbs" list in Options</h2>
+  <p class="sub">A list showing your last results per verb as dots. Tap a verb to drill just that one, or "Review all". Most informative, but long, so it would be a separate section or dialog rather than part of the popup.</p>
+  <div class="row">
+    <div class="ph">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div><div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="pop" style="top:44px">
+        <div class="lab">Weakest verbs<span>last 5 results</span></div>
+        <div class="wl">
+          <div class="wrow"><b>conseguir</b><span class="en">to get, achieve</span><span class="hist"><i class="r"></i><i class="r"></i><i></i><i class="r"></i><i class="r"></i></span><span class="due">due</span></div>
+          <div class="wrow"><b>oír</b><span class="en">to hear</span><span class="hist"><i></i><i class="r"></i><i class="r"></i><i></i><i class="r"></i></span><span class="due">due</span></div>
+          <div class="wrow"><b>suponer</b><span class="en">to suppose</span><span class="hist"><i class="r"></i><i></i><i class="r"></i><i></i><i></i></span><span class="due">due</span></div>
+          <div class="wrow"><b>traer</b><span class="en">to bring</span><span class="hist"><i></i><i></i><i class="r"></i><i></i><i></i></span></div>
+          <div class="wrow"><b>pedir</b><span class="en">to ask for</span><span class="hist"><i class="n"></i><i></i><i></i><i class="r"></i><i></i></span></div>
+        </div>
+        <div style="text-align:center;margin-top:8px"><span class="btn">Review all 12</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESULTS SCREEN ========== -->
+<div class="opt rec">
+  <h2>2 · Results screen: retry right away (optional)</h2>
+  <p class="sub">After a round with misses, an optional "Retry missed" re-drills only those tenses for the same verb while it is fresh. It's a button, not forced; "Next verb" stays the main action. It's quick reinforcement, not spaced learning: that comes from the schedule below.</p>
+  <div class="row">
+    <div class="ph" style="min-height:300px">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 0</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div>
+      <div class="card res"><div class="big">5 / 7 correct</div>
+        <div class="dots"><span class="d g"></span><span class="d r"></span><span class="d g"></span><span class="d g"></span><span class="d r"></span><span class="d g"></span><span class="d g"></span></div>
+        <div style="font-size:12px;color:#837a70">Missed: Pretérito, Futuro</div>
+        <div style="margin-top:6px"><span class="btn ghost">Retry missed (2)</span> <span class="btn">Next verb</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCHEDULE ========== -->
+<div class="opt rec">
+  <h2>3 · How the repeat schedule works</h2>
+  <p class="sub">Light spaced repetition, driven only by what you got wrong. Spacing is counted in verbs within a session, and in days across sessions. You never have to manage it.</p>
+  <div class="tl">
+    <b>Same session</b> (counted in verbs, not minutes)
+    <div class="track"><span class="v miss">oír ✗</span><span class="arrow">→</span><span class="v">ver</span><span class="v">dar</span><span class="v">salir</span><span class="v back">oír</span><span class="arrow">→</span><span class="v">hacer</span><span class="v">poner</span><span class="v">ir</span><span class="v">ser</span><span class="v">leer</span><span class="v">venir</span><span class="v">decir</span><span class="v ok">oír ✓</span></div>
+    <div class="legend">Missed → back after about 4 verbs → if right, again after about 12 → then it leaves the session queue. A second miss resets it to the short gap.</div>
+    <div style="margin-top:12px"><b>Across sessions</b> (what feeds the Review chip and banner)</div>
+    <div class="track"><span class="v miss">miss today</span><span class="arrow">→ due</span><span class="v back">tomorrow</span><span class="arrow">✓ → due</span><span class="v back">in 3 days</span><span class="arrow">✓ → due</span><span class="v back">in a week</span><span class="arrow">✓ →</span><span class="v ok">cleared</span></div>
+    <div class="legend">A miss at any step sends it back to "tomorrow". Verbs you never miss never enter review; the existing weighting keeps nudging you toward weak verbs in normal drilling.</div>
+    <div style="margin-top:10px;color:#837a70">Tracked per verb, and per tense for the "missed" detail. Stored in this browser only, separately per language, as today.</div>
+  </div>
+</div>
+
+<p class="intro">Tell me which of A / B / C you want for section 1, and whether you want the retry button (2) and the schedule (3).</p>
+</body>
+</html>

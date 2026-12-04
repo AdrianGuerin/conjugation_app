@@ -341,3 +341,7 @@ se lever, sedersi...); the reflexive ones are not drilled.
 - ⚙ Settings (`settings.js`) copies Repaso's layout: Progress (Stats), Appearance, Your data (backup file of the `conjuga*`, `conjugue*`, `coniuga*`, `verb_tier`, `drill_*` keys), Support, Help (tutorial, What's new, version).
 - `stats.js`: tiles, coverage, accuracy by tense and verb type (regular/irregular, then the language's endings), hardest verbs (4+ answers; tap to practice), reset.
 - Release routine: add a dated entry at the top of `whatsnew.js` and bump its `version`.
+
+### Parked: review options (assess later)
+
+Review currently asks a missed verb and tense with a random pronoun (Retry missed keeps the same one). Ideas: keep the pronoun you missed, or review every pronoun for a missed tense (up to six answers per tense, so much longer).

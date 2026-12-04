@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon options — Conjuga / Conjugue / Coniuga</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #faf7f2; color: #2a2420; margin: 0; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { color: #837a70; margin: 0 0 24px; max-width: 640px; }
+  .opt { background: #fff; border: 1px solid #eae3d8; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+  .opt h2 { font-size: 16px; margin: 0 0 4px; }
+  .opt p { color: #837a70; margin: 0 0 14px; font-size: 14px; }
+  .row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-end; }
+  figure { margin: 0; text-align: center; font-size: 12px; color: #837a70; }
+  figure svg { display: block; width: 96px; height: 96px; margin-bottom: 6px; }
+  figure.small svg { width: 40px; height: 40px; }
+  .sep { width: 1px; align-self: stretch; background: #eae3d8; }
+</style>
+</head>
+<body>
+<h1>Icon options for the conjugation apps</h1>
+<p class="lead">Same terracotta rounded tile and white-card style as Repaso, so the two apps sit together on a home screen. Each option shows Spanish, French, Italian, a small (tab-size) version, and Repaso alongside.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="repaso" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="150" y="118" width="232" height="300" rx="34" fill="#f4d9cc" transform="rotate(10 266 268)"/>
+      <rect x="130" y="104" width="232" height="300" rx="34" fill="#ffffff" transform="rotate(-6 246 254)"/>
+      <path d="M206 262l34 34 70-80" fill="none" stroke="#2f7d4f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 246 254)"/>
+    </symbol>
+
+    <!-- A: conjugation table -->
+    <symbol id="a" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="104" y="104" width="304" height="304" rx="36" fill="#fff"/>
+      <rect x="148" y="156" width="150" height="26" rx="13" fill="#eae3d8"/>
+      <rect x="148" y="214" width="190" height="26" rx="13" fill="#eae3d8"/>
+      <rect x="132" y="262" width="248" height="52" rx="18" fill="#e6f1ea"/>
+      <rect x="148" y="275" width="130" height="26" rx="13" fill="#2f7d4f"/>
+      <path d="M314 288l14 14 28-30" fill="none" stroke="#2f7d4f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="148" y="336" width="170" height="26" rx="13" fill="#eae3d8"/>
+    </symbol>
+
+    <!-- B: verb ending on a card, type caret -->
+    <symbol id="b-es" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <text x="236" y="290" font-family="Georgia, serif" font-size="104" text-anchor="end" fill="#c9bfb3">-ar</text>
+      <text x="250" y="290" font-family="Georgia, serif" font-size="104" fill="#2f7d4f">-o</text>
+      <rect x="364" y="206" width="12" height="104" rx="7" fill="#2a2420"/>
+    </symbol>
+    <symbol id="b-fr" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <text x="236" y="290" font-family="Georgia, serif" font-size="104" text-anchor="end" fill="#c9bfb3">-er</text>
+      <text x="250" y="290" font-family="Georgia, serif" font-size="104" fill="#2f7d4f">-e</text>
+      <rect x="364" y="206" width="12" height="104" rx="7" fill="#2a2420"/>
+    </symbol>
+    <symbol id="b-it" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <text x="244" y="290" font-family="Georgia, serif" font-size="88" text-anchor="end" fill="#c9bfb3">-are</text>
+      <text x="256" y="290" font-family="Georgia, serif" font-size="104" fill="#2f7d4f">-o</text>
+      <rect x="364" y="206" width="12" height="104" rx="7" fill="#2a2420"/>
+    </symbol>
+
+    <!-- C: monogram letter on card with tick, language letter -->
+    <symbol id="c-es" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="150" y="118" width="232" height="300" rx="34" fill="#f4d9cc" transform="rotate(10 266 268)"/>
+      <rect x="130" y="104" width="232" height="300" rx="34" fill="#ffffff" transform="rotate(-6 246 254)"/>
+      <g transform="rotate(-6 246 254)">
+        <text x="246" y="300" font-family="Georgia, serif" font-weight="700" font-size="190" text-anchor="middle" fill="#c1502e">yo</text>
+      </g>
+    </symbol>
+    <symbol id="c-fr" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="150" y="118" width="232" height="300" rx="34" fill="#f4d9cc" transform="rotate(10 266 268)"/>
+      <rect x="130" y="104" width="232" height="300" rx="34" fill="#ffffff" transform="rotate(-6 246 254)"/>
+      <g transform="rotate(-6 246 254)">
+        <text x="246" y="300" font-family="Georgia, serif" font-weight="700" font-size="190" text-anchor="middle" fill="#c1502e">je</text>
+      </g>
+    </symbol>
+    <symbol id="c-it" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="150" y="118" width="232" height="300" rx="34" fill="#f4d9cc" transform="rotate(10 266 268)"/>
+      <rect x="130" y="104" width="232" height="300" rx="34" fill="#ffffff" transform="rotate(-6 246 254)"/>
+      <g transform="rotate(-6 246 254)">
+        <text x="246" y="300" font-family="Georgia, serif" font-weight="700" font-size="190" text-anchor="middle" fill="#c1502e">io</text>
+      </g>
+    </symbol>
+
+    <!-- T1: split-flap er -> o -->
+    <symbol id="t1" viewBox="0 0 512 512">
+      <defs>
+        <clipPath id="t1top"><rect x="0" y="0" width="512" height="252"/></clipPath>
+        <clipPath id="t1bot"><rect x="0" y="260" width="512" height="252"/></clipPath>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="116" y="104" width="280" height="148" rx="30" fill="#fff"/>
+      <rect x="116" y="260" width="280" height="148" rx="30" fill="#f4ede4"/>
+      <g clip-path="url(#t1top)"><text x="256" y="342" font-family="Georgia, serif" font-weight="700" font-size="360" text-anchor="middle" fill="#2f7d4f">o</text></g>
+      <g clip-path="url(#t1bot)"><text x="256" y="311" font-family="Georgia, serif" font-weight="700" font-size="230" text-anchor="middle" fill="#b5a99c">er</text></g>
+      <rect x="104" y="250" width="304" height="12" rx="6" fill="#2a2420" opacity=".85"/>
+    </symbol>
+
+    <!-- T2: odometer roll: er rolling up and out, o rolling in -->
+    <symbol id="t2" viewBox="0 0 512 512">
+      <defs>
+        <clipPath id="t2clip"><rect x="116" y="116" width="280" height="280" rx="34"/></clipPath>
+        <linearGradient id="t2fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+          <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".75" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".6"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="116" y="116" width="280" height="280" rx="34" fill="#fff"/>
+      <g clip-path="url(#t2clip)">
+        <text x="256" y="196" font-family="Georgia, serif" font-weight="700" font-size="200" text-anchor="middle" fill="#b5a99c">er</text>
+        <text x="256" y="384" font-family="Georgia, serif" font-weight="700" font-size="220" text-anchor="middle" fill="#2f7d4f">o</text>
+        <rect x="116" y="116" width="280" height="280" fill="url(#t2fade)"/>
+      </g>
+      <path d="M430 300v-90m-18 18l18-18 18 18" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- T3: proofreader's correction: er struck out, o written above -->
+    <symbol id="t3" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="104" y="104" width="304" height="304" rx="36" fill="#fff"/>
+      <text x="256" y="236" font-family="Georgia, serif" font-weight="700" font-size="170" text-anchor="middle" fill="#2f7d4f">o</text>
+      <text x="256" y="366" font-family="Georgia, serif" font-weight="700" font-size="170" text-anchor="middle" fill="#b5a99c">er</text>
+      <path d="M160 326l192 -14" stroke="#c1402e" stroke-width="16" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- T4: diagonal peel: er card peeling away to reveal o -->
+    <symbol id="t4" viewBox="0 0 512 512">
+      <defs>
+        <clipPath id="t4front"><polygon points="0,0 512,0 0,512"/></clipPath>
+        <clipPath id="t4back"><polygon points="512,0 512,512 0,512"/></clipPath>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <g clip-path="url(#t4back)">
+        <rect x="104" y="104" width="304" height="304" rx="36" fill="#e6f1ea"/>
+        <text x="256" y="344" font-family="Georgia, serif" font-weight="700" font-size="300" text-anchor="middle" fill="#2f7d4f">o</text>
+      </g>
+      <g clip-path="url(#t4front)">
+        <rect x="104" y="104" width="304" height="304" rx="36" fill="#fff"/>
+        <text x="256" y="328" font-family="Georgia, serif" font-weight="700" font-size="220" text-anchor="middle" fill="#b5a99c">er</text>
+      </g>
+      <polygon points="296,216 386,126 386,216" fill="#f4d9cc"/>
+      <path d="M118 394L394 118" stroke="#2a2420" stroke-width="6" stroke-linecap="round" opacity=".25"/>
+    </symbol>
+
+    <!-- T5: turning cube: er face turning away, o face turning to front -->
+    <symbol id="t5" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <polygon points="110,150 220,118 220,394 110,362" fill="#f4ede4"/>
+      <polygon points="220,118 404,150 404,362 220,394" fill="#fff"/>
+      <g transform="translate(110 150) skewY(-16.2) scale(.55 1)">
+        <text x="100" y="146" font-family="Georgia, serif" font-weight="700" font-size="170" text-anchor="middle" fill="#b5a99c">er</text>
+      </g>
+      <g transform="translate(220 118) skewY(9.9)">
+        <text x="92" y="190" font-family="Georgia, serif" font-weight="700" font-size="230" text-anchor="middle" fill="#2f7d4f">o</text>
+      </g>
+    </symbol>
+
+    <!-- T6: crossfade with motion: er sliding left and fading, o arriving -->
+    <symbol id="t6" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="140" width="344" height="232" rx="36" fill="#fff"/>
+      <text x="168" y="310" font-family="Georgia, serif" font-weight="700" font-size="150" text-anchor="middle" fill="#b5a99c" opacity=".25">er</text>
+      <text x="190" y="310" font-family="Georgia, serif" font-weight="700" font-size="150" text-anchor="middle" fill="#b5a99c" opacity=".5">er</text>
+      <text x="340" y="318" font-family="Georgia, serif" font-weight="700" font-size="210" text-anchor="middle" fill="#2f7d4f">o</text>
+    </symbol>
+
+    <!-- M1: morph strip a -> blend -> o -->
+    <symbol id="m1" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="64" y="150" width="384" height="212" rx="36" fill="#fff"/>
+      <text x="146" y="300" font-family="Georgia, serif" font-size="140" text-anchor="middle" fill="#c9bfb3">a</text>
+      <text x="256" y="300" font-family="Georgia, serif" font-size="140" text-anchor="middle" fill="#a89a89" opacity=".45">a</text>
+      <text x="256" y="300" font-family="Georgia, serif" font-size="140" text-anchor="middle" fill="#5f9a76" opacity=".55">o</text>
+      <text x="366" y="300" font-family="Georgia, serif" font-weight="700" font-size="140" text-anchor="middle" fill="#2f7d4f">o</text>
+    </symbol>
+
+    <!-- M2: split-flap: top half of one letter, bottom half of another -->
+    <symbol id="m2" viewBox="0 0 512 512">
+      <defs>
+        <clipPath id="m2top"><rect x="0" y="0" width="512" height="252"/></clipPath>
+        <clipPath id="m2bot"><rect x="0" y="260" width="512" height="252"/></clipPath>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="136" y="104" width="240" height="148" rx="30" fill="#fff"/>
+      <rect x="136" y="260" width="240" height="148" rx="30" fill="#f4ede4"/>
+      <g clip-path="url(#m2top)"><text x="256" y="352" font-family="Georgia, serif" font-weight="700" font-size="400" text-anchor="middle" fill="#2f7d4f">e</text></g>
+      <g clip-path="url(#m2bot)"><text x="256" y="352" font-family="Georgia, serif" font-weight="700" font-size="400" text-anchor="middle" fill="#b5a99c">a</text></g>
+      <rect x="124" y="250" width="264" height="12" rx="6" fill="#2a2420" opacity=".85"/>
+    </symbol>
+
+    <!-- M3: card mid-flip: front squashed showing a, card behind showing o -->
+    <symbol id="m3" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="196" y="116" width="220" height="280" rx="32" fill="#fff"/>
+      <text x="306" y="320" font-family="Georgia, serif" font-weight="700" font-size="220" text-anchor="middle" fill="#2f7d4f">o</text>
+      <g transform="translate(96 0) skewY(-8) scale(.5 1)" transform-origin="0 256">
+        <rect x="0" y="136" width="220" height="280" rx="32" fill="#f4d9cc"/>
+        <text x="110" y="340" font-family="Georgia, serif" font-weight="700" font-size="220" text-anchor="middle" fill="#c1502e" opacity=".6">a</text>
+      </g>
+    </symbol>
+
+    <!-- M4: reel / dial of endings, middle one locked in -->
+    <symbol id="m4" viewBox="0 0 512 512">
+      <defs>
+        <clipPath id="m4clip"><rect x="146" y="112" width="220" height="288" rx="32"/></clipPath>
+        <linearGradient id="m4fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+          <stop offset=".22" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".7" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="146" y="112" width="220" height="288" rx="32" fill="#fff"/>
+      <g clip-path="url(#m4clip)">
+        <rect x="146" y="206" width="220" height="100" fill="#e6f1ea"/>
+        <text x="256" y="186" font-family="Georgia, serif" font-size="120" text-anchor="middle" fill="#a89a89">a</text>
+        <text x="256" y="290" font-family="Georgia, serif" font-weight="700" font-size="130" text-anchor="middle" fill="#2f7d4f">o</text>
+        <text x="256" y="404" font-family="Georgia, serif" font-size="120" text-anchor="middle" fill="#a89a89">e</text>
+        <rect x="146" y="112" width="220" height="288" fill="url(#m4fade)"/>
+      </g>
+      <path d="M392 236l-20 20 20 20M120 236l20 20-20 20" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- M5: warped letter, wavy on the left, settling to clean on the right -->
+    <symbol id="m5" viewBox="0 0 512 512">
+      <defs>
+        <filter id="m5warp" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="turbulence" baseFrequency="0.02 0.06" numOctaves="2" seed="3"/>
+          <feDisplacementMap in="SourceGraphic" scale="40"/>
+        </filter>
+        <clipPath id="m5l"><rect x="0" y="0" width="256" height="512"/></clipPath>
+        <clipPath id="m5r"><rect x="256" y="0" width="256" height="512"/></clipPath>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="104" y="116" width="304" height="280" rx="34" fill="#fff"/>
+      <g clip-path="url(#m5l)"><text x="256" y="336" font-family="Georgia, serif" font-weight="700" font-size="260" text-anchor="middle" fill="#c1502e" filter="url(#m5warp)">e</text></g>
+      <g clip-path="url(#m5r)"><text x="256" y="336" font-family="Georgia, serif" font-weight="700" font-size="260" text-anchor="middle" fill="#2f7d4f">e</text></g>
+    </symbol>
+
+    <!-- M6: accent marks swapping over a vowel -->
+    <symbol id="m6" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="130" y="104" width="252" height="304" rx="34" fill="#fff"/>
+      <text x="256" y="364" font-family="Georgia, serif" font-weight="700" font-size="260" text-anchor="middle" fill="#2a2420">e</text>
+      <path d="M200 178l26-42" stroke="#c9bfb3" stroke-width="16" stroke-linecap="round"/>
+      <path d="M312 178l-26-42" stroke="#c9bfb3" stroke-width="16" stroke-linecap="round"/>
+      <path d="M244 184l32-52" stroke="#2f7d4f" stroke-width="20" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- B1: stem bar + green ending + caret -->
+    <symbol id="b1" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <rect x="128" y="232" width="150" height="48" rx="24" fill="#c9bfb3"/>
+      <rect x="292" y="232" width="56" height="48" rx="24" fill="#2f7d4f"/>
+      <rect x="362" y="206" width="12" height="100" rx="6" fill="#2a2420"/>
+    </symbol>
+    <!-- B2: grey ending -> green ending -->
+    <symbol id="b2" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <rect x="122" y="232" width="84" height="48" rx="24" fill="#c9bfb3"/>
+      <path d="M226 256h44m-18-20l20 20-20 20" fill="none" stroke="#837a70" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="290" y="232" width="84" height="48" rx="24" fill="#2f7d4f"/>
+    </symbol>
+    <!-- B3: fill-in-the-blank -->
+    <symbol id="b3" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <rect x="128" y="236" width="140" height="44" rx="22" fill="#c9bfb3"/>
+      <rect x="282" y="290" width="104" height="14" rx="7" fill="#2f7d4f"/>
+      <rect x="290" y="206" width="12" height="76" rx="6" fill="#2a2420"/>
+    </symbol>
+    <!-- B4: before / after rows -->
+    <symbol id="b4" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <rect x="128" y="196" width="140" height="36" rx="18" fill="#eae3d8"/>
+      <rect x="276" y="196" width="60" height="36" rx="18" fill="#eae3d8"/>
+      <rect x="128" y="276" width="140" height="40" rx="20" fill="#c9bfb3"/>
+      <rect x="276" y="276" width="60" height="40" rx="20" fill="#2f7d4f"/>
+      <rect x="350" y="262" width="12" height="68" rx="6" fill="#2a2420"/>
+    </symbol>
+    <!-- B5: "-?" -> green ending + caret -->
+    <symbol id="b5" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <rect x="84" y="150" width="344" height="212" rx="36" fill="#fff"/>
+      <text x="180" y="296" font-family="Georgia, serif" font-size="120" text-anchor="middle" fill="#c9bfb3">-?</text>
+      <path d="M240 256h40m-16-18l18 18-18 18" fill="none" stroke="#837a70" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="302" y="232" width="56" height="48" rx="24" fill="#2f7d4f"/>
+      <rect x="372" y="206" width="12" height="100" rx="6" fill="#2a2420"/>
+    </symbol>
+
+    <!-- D: big serif initial, flag stripe -->
+    <symbol id="d-es" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#c1502e"/>
+      <text x="256" y="350" font-family="Georgia, serif" font-weight="700" font-size="300" text-anchor="middle" fill="#fff">C</text>
+      <rect x="156" y="392" width="200" height="22" rx="11" fill="#f4d9cc"/>
+      <rect x="156" y="392" width="66" height="22" rx="11" fill="#2f7d4f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="opt" style="border-color:#c1502e">
+  <h2>"er" → "o", six transitions</h2>
+  <p>The -er infinitive ending appears in all three languages (comer, parler, credere), and -o is the yo/io form in Spanish and Italian. Grey = before, green = the answer.</p>
+  <div class="row">
+    <figure><svg><use href="#t1"/></svg>T1 · split-flap</figure>
+    <figure><svg><use href="#t2"/></svg>T2 · odometer roll</figure>
+    <figure><svg><use href="#t3"/></svg>T3 · struck &amp; corrected</figure>
+    <figure><svg><use href="#t4"/></svg>T4 · diagonal peel</figure>
+    <figure><svg><use href="#t5"/></svg>T5 · turning cube</figure>
+    <figure><svg><use href="#t6"/></svg>T6 · slide &amp; fade</figure>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <figure class="small"><svg><use href="#t1"/></svg>T1</figure>
+    <figure class="small"><svg><use href="#t2"/></svg>T2</figure>
+    <figure class="small"><svg><use href="#t3"/></svg>T3</figure>
+    <figure class="small"><svg><use href="#t4"/></svg>T4</figure>
+    <figure class="small"><svg><use href="#t5"/></svg>T5</figure>
+    <figure class="small"><svg><use href="#t6"/></svg>T6</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>B cards, transforming letters</h2>
+  <p>B's white card with a letter that changes. The letters are plain vowels (a, e, o) every language shares, not a real ending from one language, so one icon covers all three.</p>
+  <div class="row">
+    <figure><svg><use href="#m1"/></svg>M1 · morph a → o</figure>
+    <figure><svg><use href="#m2"/></svg>M2 · split-flap</figure>
+    <figure><svg><use href="#m3"/></svg>M3 · card flipping</figure>
+    <figure><svg><use href="#m4"/></svg>M4 · ending reel</figure>
+    <figure><svg><use href="#m5"/></svg>M5 · warped → clean</figure>
+    <figure><svg><use href="#m6"/></svg>M6 · accent swap</figure>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <figure class="small"><svg><use href="#m1"/></svg>M1</figure>
+    <figure class="small"><svg><use href="#m2"/></svg>M2</figure>
+    <figure class="small"><svg><use href="#m3"/></svg>M3</figure>
+    <figure class="small"><svg><use href="#m4"/></svg>M4</figure>
+    <figure class="small"><svg><use href="#m5"/></svg>M5</figure>
+    <figure class="small"><svg><use href="#m6"/></svg>M6</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>B, language-neutral (shapes)</h2>
+  <p>Same idea as B (word → changed ending → you type it), with shapes instead of letters, so one icon fits Conjuga, Conjugue and Coniuga. Grey = stem, green = the ending you get right.</p>
+  <div class="row">
+    <figure><svg><use href="#b1"/></svg>B1 · stem + ending</figure>
+    <figure><svg><use href="#b2"/></svg>B2 · ending → ending</figure>
+    <figure><svg><use href="#b3"/></svg>B3 · fill the blank</figure>
+    <figure><svg><use href="#b4"/></svg>B4 · before / after</figure>
+    <figure><svg><use href="#b5"/></svg>B5 · "-?" → ending</figure>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <figure class="small"><svg><use href="#b1"/></svg>B1</figure>
+    <figure class="small"><svg><use href="#b2"/></svg>B2</figure>
+    <figure class="small"><svg><use href="#b3"/></svg>B3</figure>
+    <figure class="small"><svg><use href="#b4"/></svg>B4</figure>
+    <figure class="small"><svg><use href="#b5"/></svg>B5</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>A · Conjugation table</h2>
+  <p>A card of pronoun rows with one row answered correctly. Says "drill the table". One icon for all three languages; the app name tells them apart.</p>
+  <div class="row">
+    <figure><svg><use href="#a"/></svg>Conjuga</figure>
+    <figure><svg><use href="#a"/></svg>Conjugue</figure>
+    <figure><svg><use href="#a"/></svg>Coniuga</figure>
+    <figure class="small"><svg><use href="#a"/></svg>small</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>B · Ending swap with typing caret</h2>
+  <p>Infinitive ending → conjugated ending, with a cursor for "type the answer". Each language gets its own ending (-ar→-o, -er→-e, -are→-o).</p>
+  <div class="row">
+    <figure><svg><use href="#b-es"/></svg>Conjuga</figure>
+    <figure><svg><use href="#b-fr"/></svg>Conjugue</figure>
+    <figure><svg><use href="#b-it"/></svg>Coniuga</figure>
+    <figure class="small"><svg><use href="#b-es"/></svg>small</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>C · Repaso's card stack, with a pronoun</h2>
+  <p>Closest family resemblance: Repaso's tilted cards, but the tick is replaced by the first-person pronoun (yo / je / io). Reads as "same maker, different app".</p>
+  <div class="row">
+    <figure><svg><use href="#c-es"/></svg>Conjuga</figure>
+    <figure><svg><use href="#c-fr"/></svg>Conjugue</figure>
+    <figure><svg><use href="#c-it"/></svg>Coniuga</figure>
+    <figure class="small"><svg><use href="#c-es"/></svg>small</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>D · Serif "C" monogram</h2>
+  <p>Simplest and most logo-like; all three names start with C, so one mark covers them. Progress bar underneath hints at drilling. Least descriptive.</p>
+  <div class="row">
+    <figure><svg><use href="#d-es"/></svg>Conjuga / Conjugue / Coniuga</figure>
+    <figure class="small"><svg><use href="#d-es"/></svg>small</figure>
+    <div class="sep"></div>
+    <figure><svg><use href="#repaso"/></svg>Repaso</figure>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjuga: review flow and stats</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#faf7f2;color:#2a2420}
+h1{font-size:18px;margin:0 0 4px;text-align:center}
+h2{font-size:16px;margin:0 0 2px}
+.sub{font-size:13px;color:#837a70;margin:0 0 10px}
+.intro{max-width:700px;margin:0 auto 16px;font-size:13px;color:#837a70;text-align:center}
+.opt{background:#efe9df;border-radius:12px;padding:14px;margin:0 auto 18px;max-width:780px}
+.opt.rec{outline:2px solid #c1502e}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.tag{font-size:11px;color:#a39a90;letter-spacing:.05em;margin:0 0 4px}
+.ph{background:#faf7f2;border:1px solid #eae3d8;border-radius:16px;padding:10px;font-size:14px;position:relative;overflow:hidden;width:330px;min-height:400px;box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bar b{font-size:15px;margin-right:auto}
+.ic{border:1px solid #d8cfc2;border-radius:999px;padding:3px 8px;font-size:12px;color:#837a70}
+.ic.on{color:#c1502e;border-color:#c1502e}
+.hdr{text-align:center;margin:20px 0 8px}.hdr b{font-size:20px}.hdr i{display:block;font-size:12px;color:#837a70;font-style:normal}
+.card{background:#fff;border:1px solid #eae3d8;border-radius:14px;padding:14px;text-align:center}
+.eyebrow{font-size:11px;color:#a39a90;letter-spacing:.05em}
+.btn{display:inline-block;background:#c1502e;color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;font-size:13px;margin-top:8px}
+.banner{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c1502e;border-radius:12px;padding:9px 11px;margin-top:12px;font-size:13px}
+.banner b{color:#a2401f}.banner .go{margin-left:auto;background:#c1502e;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.pop{position:absolute;right:8px;top:44px;width:292px;background:#fff;border:1px solid #eae3d8;border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:2;box-sizing:border-box}
+.lab{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#837a70;margin:10px 0 4px;display:flex;justify-content:space-between}
+.lab:first-child{margin-top:0}.lab span{font-weight:400;text-transform:none;letter-spacing:0}
+.chip{display:inline-block;border:1px solid #eae3d8;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:3px 3px 0 0;color:#837a70;background:#fff}
+.chip.on{background:#f6e3da;color:#a2401f;border-color:#c1502e}
+.chip .n{display:inline-block;min-width:16px;text-align:center;background:#c1502e;color:#fff;border-radius:9px;font-size:11px;padding:0 5px;margin-left:5px}
+.link{border-top:1px solid #eae3d8;margin-top:8px;padding-top:7px;color:#837a70;font-size:12.5px;display:flex;gap:14px}
+.dim{position:absolute;inset:0;background:rgba(20,14,10,.45);z-index:3}
+.dlg{position:absolute;left:10px;right:10px;top:22px;bottom:22px;background:#fff;border:1px solid #eae3d8;border-radius:14px;z-index:4;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.dlg-h{display:flex;align-items:center;padding:9px 14px;border-bottom:1px solid #eae3d8}
+.dlg-h b{font-size:15px;margin-right:auto}
+.x{width:24px;height:24px;border:1px solid #eae3d8;border-radius:50%;text-align:center;line-height:24px;font-size:11px}
+.dlg-b{padding:10px 14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:#faf7f2;border:1px solid #eae3d8;border-radius:10px;padding:7px 4px;text-align:center}
+.tile b{display:block;font-size:17px}.tile span{font-size:10.5px;color:#837a70}
+.bars{font-size:12px}
+.brow{display:flex;align-items:center;gap:8px;margin:4px 0}
+.brow .nm{width:78px;color:#2a2420}.brow .tr{flex:1;height:9px;background:#eae3d8;border-radius:5px;overflow:hidden}
+.brow .fl{display:block;height:100%;background:#3f8f5a}.brow .fl.lo{background:#c0392b}.brow .fl.mid{background:#d9902f}
+.brow .pc{width:34px;text-align:right;color:#837a70}
+.cal{display:flex;gap:4px;margin-top:2px}
+.cal i{flex:1;height:16px;border-radius:4px;background:#eae3d8}.cal i.a{background:#e7b9a6}.cal i.b{background:#c1502e}
+.cal-l{display:flex;justify-content:space-between;font-size:10px;color:#a39a90;margin-top:2px}
+.hv{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 0;border-top:1px solid #eae3d8}
+.hv:first-child{border-top:0}.hv b{min-width:76px}.hv .en{flex:1;color:#837a70;font-size:11.5px}
+.hv .pc{color:#8a2a1f;font-weight:600}
+.note{font-size:12px;color:#837a70;margin:8px 0 0;max-width:330px}
+.tl{background:#fff;border:1px solid #eae3d8;border-radius:12px;padding:12px;font-size:12px;max-width:720px}
+.track{display:flex;align-items:center;gap:4px;margin:8px 0;flex-wrap:wrap}
+.v{border:1px solid #eae3d8;border-radius:8px;padding:3px 7px;background:#faf7f2;color:#837a70}
+.v.miss{background:#f6d5cf;border-color:#c0392b;color:#8a2a1f;font-weight:600}
+.v.back{background:#f6e3da;border-color:#c1502e;color:#a2401f;font-weight:600}
+.v.ok{background:#dcefe2;border-color:#3f8f5a;color:#2a6a40;font-weight:600}
+.arrow{color:#a39a90}.legend{color:#837a70;margin:2px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+.tl h3{font-size:13px;margin:0 0 2px}
+</style>
+</head>
+<body>
+<h1>Review flow and stats</h1>
+<p class="intro">Nothing is built. Review wording is now "to review", and the schedule is simplified as you described. Stats is new: here is what it could show and where the button could live.</p>
+
+<!-- ========== REVIEW FLOW ========== -->
+<div class="opt rec">
+  <h2>1 · Review, simplified</h2>
+  <p class="sub">No due dates. Two separate things:</p>
+  <div class="tl">
+    <div class="cols">
+      <div>
+        <h3>① Comes back in the normal queue</h3>
+        <div class="legend">Miss a verb and it reappears later in the same session, at set gaps.</div>
+        <div class="track"><span class="v miss">oír ✗</span><span class="arrow">→</span><span class="v">ver</span><span class="v">dar</span><span class="v">salir</span><span class="v back">oír</span><span class="arrow">→</span><span class="v">…8 more…</span><span class="v ok">oír ✓</span></div>
+        <div class="legend">After about 4 verbs, then about 12 more. Then it stops, so it can't nag forever.</div>
+      </div>
+      <div>
+        <h3>② One formal review pass</h3>
+        <div class="legend">Every verb you missed is also put on your <b>to review</b> list. The Review chip / banner drills that list once, only the tenses you missed.</div>
+        <div class="track"><span class="v miss">oír</span><span class="v miss">suponer</span><span class="v miss">conseguir</span><span class="arrow">→ one pass →</span><span class="v ok">cleared</span></div>
+        <div class="legend">Right on all its missed tenses = removed from the list. Wrong again = stays on it for next time.</div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="ph">
+      <p class="tag">Start screen (C), wording changed</p>
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div>
+      <div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="banner">↻ <span><b>12 verbs</b> to review</span><span class="go">Review</span></div>
+    </div>
+    <div class="ph">
+      <p class="tag">Options (A), wording changed</p>
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="hdr"><b>tener · yo</b><i>to have</i></div><div class="card"><div class="eyebrow">READY?</div><span class="btn">Start drilling</span></div>
+      <div class="pop">
+        <div class="lab">Verbs<span>12 to review</span></div>
+        <span class="chip">Top 20</span><span class="chip">Top 50</span><span class="chip">Top 100</span><span class="chip">Essentials</span><span class="chip on">Review<span class="n">12</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STATS ========== -->
+<div class="opt rec">
+  <h2>2 · Stats dialog</h2>
+  <p class="sub">A single scrollable dialog, same style as Options. Everything below can be computed from a small activity log kept in this browser. Per language, with a "reset stats" at the bottom.</p>
+  <div class="row">
+    <div class="ph" style="min-height:520px">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="dim"></div>
+      <div class="dlg">
+        <div class="dlg-h"><b>Your stats · Español</b><span class="x">✕</span></div>
+        <div class="dlg-b">
+          <div class="tiles">
+            <div class="tile"><b>9</b><span>days practiced</span></div>
+            <div class="tile"><b>3</b><span>day streak</span></div>
+            <div class="tile"><b>412</b><span>answers</span></div>
+            <div class="tile"><b>78%</b><span>correct</span></div>
+            <div class="tile"><b>41</b><span>verbs seen</span></div>
+            <div class="tile"><b>7</b><span>verbs reviewed</span></div>
+          </div>
+          <div class="lab">Accuracy by tense</div>
+          <div class="bars">
+            <div class="brow"><span class="nm">Pretérito</span><span class="tr"><span class="fl lo" style="width:58%"></span></span><span class="pc">58%</span></div>
+            <div class="brow"><span class="nm">Futuro</span><span class="tr"><span class="fl mid" style="width:71%"></span></span><span class="pc">71%</span></div>
+            <div class="brow"><span class="nm">Condicional</span><span class="tr"><span class="fl mid" style="width:74%"></span></span><span class="pc">74%</span></div>
+            <div class="brow"><span class="nm">Imperfecto</span><span class="tr"><span class="fl" style="width:86%"></span></span><span class="pc">86%</span></div>
+            <div class="brow"><span class="nm">Presente</span><span class="tr"><span class="fl" style="width:91%"></span></span><span class="pc">91%</span></div>
+          </div>
+          <div class="lab">Accuracy: regular vs irregular</div>
+          <div class="bars">
+            <div class="brow"><span class="nm">Regular</span><span class="tr"><span class="fl" style="width:90%"></span></span><span class="pc">90%</span></div>
+            <div class="brow"><span class="nm">Irregular</span><span class="tr"><span class="fl lo" style="width:64%"></span></span><span class="pc">64%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ph" style="min-height:520px">
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic">⚙</span></div>
+      <div class="dim"></div>
+      <div class="dlg">
+        <div class="dlg-h"><b>Your stats · Español</b><span class="x">✕</span></div>
+        <div class="dlg-b">
+          <div class="lab" style="margin-top:0">Hardest verbs<span>tap to practice</span></div>
+          <div class="hv"><b>conseguir</b><span class="en">to get, achieve</span><span class="pc">38%</span></div>
+          <div class="hv"><b>oír</b><span class="en">to hear</span><span class="pc">45%</span></div>
+          <div class="hv"><b>suponer</b><span class="en">to suppose</span><span class="pc">52%</span></div>
+          <div class="hv"><b>traer</b><span class="en">to bring</span><span class="pc">60%</span></div>
+          <div class="hv"><b>pedir</b><span class="en">to ask for</span><span class="pc">63%</span></div>
+          <div class="lab">Coverage</div>
+          <div class="bars">
+            <div class="brow"><span class="nm">Top 20</span><span class="tr"><span class="fl" style="width:100%"></span></span><span class="pc">20/20</span></div>
+            <div class="brow"><span class="nm">Top 50</span><span class="tr"><span class="fl" style="width:72%"></span></span><span class="pc">36/50</span></div>
+            <div class="brow"><span class="nm">Top 100</span><span class="tr"><span class="fl" style="width:41%"></span></span><span class="pc">41/100</span></div>
+            <div class="brow"><span class="nm">Essentials</span><span class="tr"><span class="fl" style="width:55%"></span></span><span class="pc">37/67</span></div>
+          </div>
+          <div class="lab">Accuracy by verb ending</div>
+          <div class="bars">
+            <div class="brow"><span class="nm">-ar verbs</span><span class="tr"><span class="fl" style="width:88%"></span></span><span class="pc">88%</span></div>
+            <div class="brow"><span class="nm">-er verbs</span><span class="tr"><span class="fl mid" style="width:74%"></span></span><span class="pc">74%</span></div>
+            <div class="brow"><span class="nm">-ir verbs</span><span class="tr"><span class="fl lo" style="width:66%"></span></span><span class="pc">66%</span></div>
+          </div>
+          <div style="margin-top:12px;color:#837a70;font-size:12px;border-top:1px solid #eae3d8;padding-top:8px">Reset stats</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Left: overview, accuracy by tense, regular vs irregular. Right: hardest verbs, coverage of each set, verb endings. In the real thing it is one scrolling dialog.</p>
+</div>
+
+<div class="opt rec">
+  <h2>3 · Where the Stats button goes</h2>
+  <p class="sub">The top bar is already full on a phone, so no new icon.</p>
+  <div class="row">
+    <div class="ph" style="min-height:280px">
+      <p class="tag">A Stats row in Options</p>
+      <div class="bar"><b>Conjuga</b><span class="ic">🇪🇸</span><span class="ic">☾</span><span class="ic">🔥 3</span><span class="ic">☕</span><span class="ic on">⚙</span></div>
+      <div class="pop">
+        <div class="lab">Verbs<span>50 verbs</span></div>
+        <span class="chip on">Top 50</span><span class="chip">…</span>
+        <div class="lab">Answers</div>
+        <div style="font-size:13px;margin:4px 0;color:#837a70">☐ Include vosotros &nbsp; ☐ Strict accents</div>
+        <div class="link"><span>📊 Stats</span><span>Show tutorial</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">One new row next to Show tutorial; the top bar stays as it is.</p>
+</div>
+
+<div class="opt">
+  <h2>What the stats can and can't show</h2>
+  <p class="sub">Honest limits so nothing here is a surprise:</p>
+  <div class="tl">
+    <ul style="margin:0;padding-left:18px;line-height:1.6">
+      <li>Today the app stores only per-verb totals. <b>Days practiced and per-tense accuracy start counting from the day this ships</b>; old history can't be split by tense or day.</li>
+      <li>"Regular vs irregular" and "verb endings" need no extra tracking: they come from the verb data.</li>
+      <li>Stats are per language and stored in this browser only: clearing browser data or switching device starts over.</li>
+      <li>Other possible items: accuracy by pronoun (e.g. plural forms), time of day, slowest answers. I'd skip them: they add clutter without changing what you'd practice.</li>
+    </ul>
+  </div>
+</div>
+
+<p class="intro">Tell me which stats blocks you want (all of the above, or a subset), the button placement, and whether a right answer clears a verb from the review list.</p>
+</body>
+</html>
