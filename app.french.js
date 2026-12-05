@@ -333,7 +333,7 @@ function showCurrentTense() {
   els.feedback.classList.add("hidden");
   els.feedback.innerHTML = "";
   els.answerInput.value = "";
-  els.answerInput.readOnly = false;
+  els.answerInput.removeAttribute("data-locked"); // see mobile.js: not readOnly, so the keyboard stays open
   els.answerInput.focus();
   els.checkBtn.textContent = "Check";
   updateDot(round.tenseIndex, "current");
@@ -382,7 +382,7 @@ function submitAnswer() {
   updateDot(idx, result.correct ? "done-correct" : "done-incorrect");
   if (result.correct) round.correctCount++;
 
-  els.answerInput.readOnly = true;
+  els.answerInput.setAttribute("data-locked", els.answerInput.value);
   const isLast = idx >= round.steps.length - 1;
   els.checkBtn.textContent = isLast ? "See results" : "Next tense →";
   waitingToAdvance = true;

@@ -1,12 +1,12 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> About). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.9',
+  version: '1.10',
   entries: [
     {
       date: '5 December 2026',
       items: [
-        'In the installed app, the keyboard now slides over the page instead of shrinking it, so no white band shows while it opens.'
+        'The keyboard stays open from one tense to the next, so you can keep typing without tapping the answer box again (and no white band flashes while it reopens).'
       ]
     },
     {

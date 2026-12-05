@@ -35,6 +35,33 @@
     watchDrill();
   }
 
+  // --- Keep the keyboard up from one tense to the next. ---
+  // While the answer is being shown, the input is locked (data-locked holds
+  // the answer, set by the drill) rather than readOnly: a read-only field
+  // makes Android close the keyboard, and reopening it on the next tense is
+  // when the installed app flashed a white band. And tapping Check / Next
+  // tense doesn't take the focus off the input (which would close it too).
+  function keepKeyboard() {
+    var input = document.getElementById('answerInput');
+    var btn = document.getElementById('checkBtn');
+    if (!input) return;
+    input.addEventListener('beforeinput', function (e) {
+      if (input.hasAttribute('data-locked') && e.cancelable) e.preventDefault();
+    });
+    input.addEventListener('input', function () {
+      // Some keyboards type through beforeinput (composition): put it back.
+      if (input.hasAttribute('data-locked')) input.value = input.getAttribute('data-locked');
+    });
+    if (btn) btn.addEventListener('pointerdown', function (e) {
+      if (document.activeElement === input) e.preventDefault();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', keepKeyboard);
+  } else {
+    keepKeyboard();
+  }
+
   // Once compacted the content fits in the visible strip. Scroll back to the
   // top so the header isn't left pushed off-screen, but keep the Check
   // button reachable if the strip is still too short.
@@ -54,25 +81,6 @@
         if (bottom > limit) window.scrollBy(0, bottom - limit);
       }
     });
-  }
-
-  // --- Installed app (Android): the keyboard slides over the page. ---
-  // Normally Android shrinks the app's window as the keyboard opens, and for a
-  // moment the strip it gives up shows the window's own background (the
-  // manifest's light background_color), a white band in dark mode. Asking for
-  // the keyboard to overlay the page instead means nothing is resized; the
-  // VirtualKeyboard API tells us where it is, and style.css pads the page by
-  // env(keyboard-inset-height) so everything can still scroll above it.
-  var vk = navigator.virtualKeyboard;
-  var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-  if (vk && standalone && 'overlaysContent' in vk) {
-    vk.overlaysContent = true;
-    root.classList.add('kb-overlay');
-    vk.addEventListener('geometrychange', function () {
-      var h = vk.boundingRect.height;
-      keyboardChanged(h > 150, function () { return window.innerHeight - h; });
-    });
-    return;
   }
 
   // --- Keyboard open: the visual viewport gets much shorter. ---
