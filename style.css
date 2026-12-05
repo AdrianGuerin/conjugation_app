@@ -407,6 +407,15 @@ footer {
 
 footer a { color: var(--accent); }
 
+/* Installed app: the keyboard overlays the page (mobile.js). A spacer as tall
+   as the keyboard keeps everything scrollable above it. */
+html.kb-overlay body::after {
+  content: "";
+  display: block;
+  flex: none;
+  height: env(keyboard-inset-height, 0px);
+}
+
 /* On a phone during a drill (see mobile.js), drop the footer and
    tighten the spacing so the verb header, tense card, input and Check button
    all fit in the small strip above the keyboard. */

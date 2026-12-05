@@ -1,12 +1,18 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> About). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.8',
+  version: '1.9',
   entries: [
+    {
+      date: '5 December 2026',
+      items: [
+        'In the installed app, the keyboard now slides over the page instead of shrinking it, so no white band shows while it opens.'
+      ]
+    },
     {
       date: '4 December 2026',
       items: [
-        'In dark mode, the installed app no longer shows a white strip while the keyboard opens, and the status bar follows your light/dark choice.',
+        'The status bar follows your light/dark choice in the installed app.',
         'Opening from your home screen shows just Android&rsquo;s own launch screen again, without the extra logo step after it.',
         '<strong>Install it as an app</strong>: Settings → About → Install app, or the one-time tip that offers it. It opens on the language you used last and works offline.',
         'The &#9749; tip link is back, now that every data source allows it.',
