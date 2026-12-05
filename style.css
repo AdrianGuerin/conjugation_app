@@ -46,6 +46,11 @@
 
 * { box-sizing: border-box; }
 
+/* The page background on <html> too (not only body), so any strip of window
+   the page doesn't cover (as the keyboard slides up in the installed app) is
+   the theme's colour rather than the browser's white. */
+html { background: var(--bg); }
+
 body {
   margin: 0;
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
