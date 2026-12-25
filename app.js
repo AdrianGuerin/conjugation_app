@@ -482,6 +482,11 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key !== "Enter") return;
   if (els.optionsPanel.contains(e.target)) return;
+  // Settings, Stats etc. are open: Enter belongs to them.
+  if (document.querySelector("dialog[open]")) return;
+  // A button or link reached with Tab does its own thing (e.g. "Review").
+  const control = e.target.closest("button, a, select");
+  if (control && control.matches(":focus-visible")) return;
   if (!els.roundIntro.classList.contains("hidden")) {
     e.preventDefault();
     startRound();

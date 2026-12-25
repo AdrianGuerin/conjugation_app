@@ -1,8 +1,16 @@
 // What's new, newest first. Add an entry at the top for each release, and bump
 // `version` (shown under Settings -> About). Dates are written the way people say them.
 window.WHATS_NEW = {
-  version: '1.10',
+  version: '1.11',
   entries: [
+    {
+      date: '25 December 2026',
+      items: [
+        'Italian: the everyday forms are now the expected answers: <em>ho visto</em>, <em>ho perso</em>, <em>devono</em> (<em>ho veduto</em>, <em>ho perduto</em> and <em>debbono</em> still count). Accents fixed in <em>è</em>, <em>do</em> and <em>dai</em>, and <em>restare</em> and <em>sembrare</em> now take <em>essere</em> (<em>sono restato</em>).',
+        'Pressing Enter on a button in Settings no longer starts a drill behind it.',
+        'Updating Repaso no longer removes the offline copy of this app.'
+      ]
+    },
     {
       date: '5 December 2026',
       items: [

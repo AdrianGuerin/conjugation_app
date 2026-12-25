@@ -334,8 +334,16 @@ function showCurrentTense() {
   waitingToAdvance = false;
 }
 
+// Less common spellings that are also right: count them as the standard form.
+function standardForm(s) {
+  return s
+    .replace(/\bperdut([oi])\b/, "pers$1")
+    .replace(/\bvedut([oi])\b/, "vist$1")
+    .replace(/\bdebb(o|ono)\b/, "dev$1");
+}
+
 function checkAnswer(userInput, correctForm, strict) {
-  const rawUser = userInput.trim().toLowerCase();
+  const rawUser = standardForm(userInput.trim().toLowerCase());
   const rawCorrect = correctForm.trim().toLowerCase();
   if (rawUser === rawCorrect) return { correct: true, accentPerfect: true };
   if (strict) return { correct: false, accentPerfect: false };
@@ -487,6 +495,11 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key !== "Enter") return;
   if (els.optionsPanel.contains(e.target)) return;
+  // Settings, Stats etc. are open: Enter belongs to them.
+  if (document.querySelector("dialog[open]")) return;
+  // A button or link reached with Tab does its own thing (e.g. "Review").
+  const control = e.target.closest("button, a, select");
+  if (control && control.matches(":focus-visible")) return;
   if (!els.roundIntro.classList.contains("hidden")) {
     e.preventDefault();
     startRound();

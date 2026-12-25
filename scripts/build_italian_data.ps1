@@ -43,8 +43,8 @@ $lines = $iso88591.GetString($bytes) -split "`r?`n"
 
 # lemma|tag -> candidate spellings. Morph-it! sometimes lists more than one
 # for a cell (e.g. an apocopated variant alongside the standard form, like
-# "dan" beside "danno") -- Get-MorphitForm below picks the longest, which
-# matched the standard/modern form in every case checked during verification
+# "dan" beside "danno") -- Get-MorphitForm below drops the shortened ones
+# and stops the build if more than one full spelling is left
 # (danno>dan, chiedono>chiedon, vorranno>vorran, berrebbero>berrebber).
 $index = @{}
 foreach ($line in $lines) {
@@ -65,20 +65,39 @@ Write-Host "Indexed $($index.Count) (lemma, tag) verb entries."
 # project's other build_*.ps1 scripts for why (PowerShell 5.1 misreads
 # literal accented characters in non-BOM-UTF8 .ps1 source).
 $o_grave = [string][char]0x00F2
+$a_grave = [string][char]0x00E0
+$e_grave = [string][char]0x00E8
 $overrides = @{
   "prendere|ind+fut+1+s" = "prender$o_grave"
   "rispondere|ind+fut+1+s" = "risponder$o_grave"
   "temere|ind+fut+1+s" = "temer$o_grave"
   "accendere|ind+fut+1+s" = "accender$o_grave"
+  # Morph-it! lists two spellings; this is the standard one.
+  "essere|ind+pres+3+s" = $e_grave
+  "essere|ger+pres" = "essendo"
+  "dare|ind+pres+1+s" = "do"
+  "dare|ind+pres+2+s" = "dai"
+  "dovere|ind+pres+3+p" = "devono"
+  "perdere|part+past+s+m" = "perso"
+  # Morph-it! has only "veduto"; "visto" is the everyday form.
+  "vedere|part+past+s+m" = "visto"
 }
 
 function Get-MorphitForm($infinitive, $tagSuffix) {
-  $overrideKey = "$infinitive|$tagSuffix"
-  if ($overrides.ContainsKey($overrideKey)) { return $overrides[$overrideKey] }
   $key = "$infinitive|$tagSuffix"
+  if ($overrides.ContainsKey($key)) { return $overrides[$key] }
   if (-not $index.ContainsKey($key)) { throw "Not found in Morph-it!: $infinitive ($tagSuffix)" }
-  $candidates = $index[$key]
-  return ($candidates | Sort-Object Length -Descending | Select-Object -First 1)
+  # Drop shortened variants ("dan" beside "danno", "dev'" beside "deve"). If
+  # more than one spelling is left, stop: guessing by length once shipped
+  # "debbono", "perduto" and an acute accent on "e" as the only right answers.
+  $all = @($index[$key] | Select-Object -Unique)
+  $full = @($all | Where-Object {
+    $c = $_
+    $short = $c.TrimEnd("'")
+    -not ($all | Where-Object { $_ -cne $c -and $_.Length -gt $short.Length -and $_.StartsWith($short, [StringComparison]::Ordinal) })
+  })
+  if ($full.Count -ne 1) { throw "Several spellings for $infinitive ($tagSuffix): $($full -join ', ') -- pick the standard one in `$overrides." }
+  return $full[0]
 }
 
 $personMap = [ordered]@{ "1s" = "1+s"; "2s" = "2+s"; "3s" = "3+s"; "1p" = "1+p"; "2p" = "2+p"; "3p" = "3+p" }
@@ -279,7 +298,6 @@ function Remove-Accents([string]$s) {
   }
   return $sb.ToString()
 }
-$irregularOverrides = @("perdere")
 function Normalize-It([string]$s) {
   $s = Remove-Accents $s
   $s = $s -replace '([cg])h(?=[ei])', '$1'   # cerchi -> cerci
@@ -335,7 +353,7 @@ function Test-IrregularIt([string]$inf, $moodForms, [string]$gerund, [string]$pa
 # auxiliary (sono stato, not ho stato), so it's included here. Not derivable
 # from Morph-it! (it doesn't tag which auxiliary a verb takes), still
 # hand-maintained.
-$essereVerbs = @("essere", "andare", "venire", "arrivare", "entrare", "uscire", "tornare", "diventare", "apparire", "cadere", "piacere")
+$essereVerbs = @("essere", "andare", "venire", "arrivare", "entrare", "uscire", "tornare", "diventare", "apparire", "cadere", "piacere", "restare", "sembrare")
 
 $script:AUX_PRESENT = @{
   "avere" = [ordered]@{}
@@ -387,9 +405,7 @@ foreach ($v in $ordered) {
     rank = $rank
   }
   if ($essentials.Contains($v.infinitive)) { $entry["essential"] = $essentials[$v.infinitive] }
-  # perdere: Morph-it lists perduto and perso; the longest (perduto) is picked,
-  # which hides that perdere is a classic irregular (perso, persi).
-  $entry["irregular"] = [bool](($irregularOverrides -contains $v.infinitive) -or (Test-IrregularIt $v.infinitive $v.forms["Indicativo"] $v.gerund $v.participle))
+  $entry["irregular"] = [bool](Test-IrregularIt $v.infinitive $v.forms["Indicativo"] $v.gerund $v.participle)
   $entry["gerund"] = $v.gerund
   $entry["participle"] = $v.participle
   $entry["forms"] = $v.forms

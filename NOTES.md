@@ -140,8 +140,10 @@ harmless:
   `-Encoding` only accepts a fixed named-encoding enum, not an arbitrary
   `[System.Text.Encoding]`).
 - Some Morph-it! cells list more than one spelling (e.g. an apocopated variant
-  alongside the standard one, like "dan" beside "danno"); the build picks the
-  longest, which matched the standard/modern form in every case checked.
+  alongside the standard one, like "dan" beside "danno"); the build drops
+  shortened ones and stops if more than one full spelling is left, so a person picks
+  it in `$overrides` (picking the longest once shipped *debbono*, *perduto* and *é*).
+  `standardForm` in `app.italian.js` still accepts *perduto*, *veduto* and *debbo(no)*.
 - **Morph-it! itself has a confirmed bug**: it duplicates "prenderà" under both 1s
   and 3s future tags, missing "prenderò" entirely. Same pattern hit rispondere,
   temere, and accendere. `build_italian_data.ps1` hand-overrides these 4 specific
@@ -387,8 +389,8 @@ se lever, sedersi...); the reflexive ones are not drilled.
   -ar/-er/-ir (-are/-ere/-ire) pattern over the five drilled tenses, gerund and
   participle, ignoring accents and pure spelling adjustments (ES pagué/busqué/escojo/
   leyó; IT cerchi/mangerò). Stem-changers (pensar), -zco verbs, -uir verbs and
-  irregular stems/participles count as irregular. Italian `perdere` is hand-forced to
-  irregular (Morph-it's longest-form pick hides `perso`).
+  irregular stems/participles count as irregular. Italian `perdere` counts
+  through its participle `perso`.
 - French: regular = -er verbs except aller and envoyer (so spelling-change -er verbs like
   manger, commencer, payer, acheter, appeler, répéter, nettoyer count as regular),
   -ir verbs with -issons (finir type), and -dre verbs with -dons and a -du participle
